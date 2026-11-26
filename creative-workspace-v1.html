@@ -1,0 +1,254 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Creative Workspace Prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left rail + one working column; brands are strips of gaffer tape, progress is a six-segment edit track. Phone: bottom bar, one stage at a time. */
+:root{
+  --bg:#e9efec;--surface:#fafcfb;--sunk:#dde6e2;--ink:#13231e;--muted:#50645d;--line:#c5d2cc;
+  --accent:#0a6653;--accent-ink:#ffffff;--late:#a8321c;
+  --tape-ink:#17201d;--tape-yellow:#f3c53c;--tape-coral:#f48a74;--tape-blue:#8fb4f5;--tape-mint:#82d1b1;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--surface:#18241f;--sunk:#0a110f;--ink:#e8f1ed;--muted:#9db1a9;--line:#30423a;--accent:#63d0b0;--accent-ink:#06231b;--late:#ff9a84;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1815;--surface:#18241f;--sunk:#0a110f;--ink:#e8f1ed;--muted:#9db1a9;--line:#30423a;--accent:#63d0b0;--accent-ink:#06231b;--late:#ff9a84;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em}h2{font-size:19px}h3{font-size:16px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:13px}.late{color:var(--late);font-weight:600}
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:184px minmax(0,1fr);gap:32px;padding-block:24px 48px}
+.rail{display:flex;flex-direction:column;gap:20px;align-self:start;position:sticky;top:24px}
+.name{font:700 19px/1.05 var(--display)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{padding:8px 10px;color:var(--muted);text-decoration:none;border-radius:4px;font-weight:500}
+nav a:hover{color:var(--ink)}nav a[aria-current]{background:var(--sunk);color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:5px;font-weight:500;min-height:40px}
+.btn:hover{border-color:var(--ink)}.btn.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.link{border:0;background:none;padding:4px 0;color:var(--accent);font-weight:500;text-align:left;min-height:32px}
+.link:hover{text-decoration:underline}
+main{min-width:0;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tape{display:inline-block;padding:1px 9px;font-size:12px;font-weight:600;color:var(--tape-ink);clip-path:polygon(0 0,100% 0,calc(100% - 3px) 25%,100% 50%,calc(100% - 3px) 75%,100% 100%,0 100%,3px 75%,0 50%,3px 25%)}
+.yellow{background:var(--tape-yellow)}.coral{background:var(--tape-coral)}.blue{background:var(--tape-blue)}.mint{background:var(--tape-mint)}
+.track{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:96px}
+.track i{height:5px;background:var(--line)}.track i.on{background:var(--accent)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 16px}
+.item+.item{border-top:1px solid var(--line)}
+.title{border:0;background:none;padding:0;font:600 16px/1.3 var(--body);text-align:left;overflow-wrap:anywhere}
+.title:hover{color:var(--accent)}
+.today-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-height:40px;max-width:100%}
+textarea{resize:vertical;display:block;width:100%}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--muted);min-width:0}
+label.f input,label.f select,label.f textarea{color:var(--ink);font-size:15px;font-weight:400;width:100%}
+.board{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--sunk);border-radius:6px;padding:10px;min-height:280px;display:flex;flex-direction:column;gap:8px}
+.col.over,.day.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.col h3{display:flex;justify-content:space-between;font-size:14px;padding:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:11px;display:flex;flex-direction:column;gap:8px;align-items:start}
+.card[draggable]{cursor:grab}.card .title{font-size:14.5px}.card select{font-size:13px;min-height:34px;padding:4px 6px;width:100%}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.next{background:var(--sunk);padding:14px 16px;border-radius:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.script{font-size:18px!important;line-height:1.65;min-height:290px}
+.task{display:flex;gap:10px;align-items:center;min-height:42px}.task input{width:20px;height:20px;min-height:0;accent-color:var(--accent);flex:none}.task.done span{text-decoration:line-through;color:var(--muted)}
+.platform{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line);gap:1px}
+.dow{background:var(--bg);padding:6px 8px;font-size:12px;color:var(--muted)}
+.day{background:var(--surface);min-height:104px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.week .day{min-height:300px}.day.out{background:var(--bg)}.day time{font:500 12px var(--mono);color:var(--muted)}.day.now time{background:var(--accent);color:var(--accent-ink);align-self:start;padding:1px 6px;border-radius:3px}
+.post{border:0;text-align:left;padding:4px 6px;border-radius:3px;font-size:12px;line-height:1.25;color:var(--tape-ink);overflow-wrap:anywhere;width:100%}
+.post.done{text-decoration:line-through}
+.agenda{display:none}.mobile-stage{display:none}.bottom{display:none}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px));max-height:85vh;overflow:auto}
+dialog::backdrop{background:rgb(5 15 12/.5)}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:5px;max-width:calc(100vw - 32px);z-index:30}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.empty{padding:22px 16px;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono);background:var(--sunk);padding:12px;border-radius:5px;margin:0;user-select:all}
+@media(max-width:780px){
+ .app{display:block;padding-block:18px 110px}.rail .name,.rail nav,.rail>.go{display:none}.rail{position:static;margin-bottom:12px}.rail .link{align-self:flex-end}
+ h1{font-size:26px}.today-grid,.two{grid-template-columns:1fr}.item{grid-template-columns:1fr}
+ .board{display:block}.board .col:not(.shown){display:none}.mobile-stage{display:block;width:100%}
+ .cal{display:none}.agenda{display:flex}
+ .bottom{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset:auto 0 0;background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));z-index:20}
+ .bottom a,.bottom button{font-size:11.5px;min-height:48px;display:grid;place-items:center;text-decoration:none;color:var(--muted);border:0;background:none;padding:0;font-weight:500}
+ .bottom a[aria-current]{color:var(--accent);font-weight:600}.bottom button{background:var(--accent);color:var(--accent-ink);border-radius:5px;font-size:24px;line-height:1}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<div class="app">
+ <aside class="rail"><div class="name">Creative<br>Workspace</div><button class="btn go" data-act="capture">Capture idea</button><nav id="nav" aria-label="Main"></nav><button class="link small" data-act="tests">Try 5 tasks</button></aside>
+ <main id="main"></main>
+</div>
+<div class="bottom" id="bottom"></div>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+(() => {
+const STAGES=['Planning','Filming','Editing','Feedback','Ready','Posted'];
+const FALL={Planning:'Finish the script',Filming:'Complete the shot list',Editing:'Finish a draft',Feedback:'Make changes or approve',Ready:'Post on the planned date',Posted:'Record what you learned'};
+const TODAY='2026-11-25', PLATS=['Instagram','TikTok','YouTube','LinkedIn'];
+const task=(t,done=false,kind='task')=>({t,done,kind});
+const plat=(name,date='',caption='',status='planned')=>({name,date,caption,status,url:''});
+const seed=()=>({
+ brands:[
+  {id:'b1',name:'My channel',color:'yellow',audience:'New video editors',voice:'Clear, warm, a little playful',pillars:'Editing tips, process, gear',tags:'#videoediting #editortips',rules:'Show the result first. Avoid jargon.'},
+  {id:'b2',name:'Juno Bakery',color:'coral',audience:'People who live nearby',voice:'Friendly and unhurried',pillars:'Fresh bakes, team, weekend specials',tags:'#freshbread #smallbakery',rules:'Use natural sound. Never call it cheap.'},
+  {id:'b3',name:'Pace Run Club',color:'blue',audience:'Beginner runners',voice:'Encouraging and direct',pillars:'Training, members, routes',tags:'#runclub #beginnerrunner',rules:'Show every pace. No weight-loss talk.'}],
+ ideas:[
+  {id:'i1',title:'Three cuts that make a talking video feel faster',note:'Show the same clip before and after.',url:'',fav:true,arch:false},
+  {id:'i2',title:'A day that starts at 4am in the bakery',note:'Follow one tray from dough to window.',url:'',fav:false,arch:false},
+  {id:'i3',title:'What I deleted from my editing setup',note:'',url:'',fav:false,arch:false},
+  {id:'i4',title:'Your first 5 km, told by members',note:'Ask everyone the same question.',url:'',fav:true,arch:false}],
+ cards:[
+  {id:'c1',idea:'i1',brand:'b1',title:'Cut faster without jump cuts',stage:'Editing',due:'2026-11-25',next:'',brief:'Teach three simple cuts using one clip.',hook:'Your video is slow before anyone hears your point.',script:'Start with the slow version.\n\nPause.\n\nNow show the same clip with a J-cut. The next voice arrives before the next picture.',notes:'',tasks:[task('Finish first edit'),task('Add captions'),task('Wide shot at desk',true,'shot'),task('Timeline close-up',false,'shot')],links:[],plats:[plat('TikTok','2026-11-27','Three cuts. One faster story.'),plat('YouTube','2026-11-28','Three ways to make a talking video feel faster.')]},
+  {id:'c2',idea:null,brand:'b2',title:'Weekend cinnamon rolls',stage:'Feedback',due:'2026-11-26',next:'Get Juno to approve the caption',brief:'Announce the weekend bake.',hook:'The first tray leaves the oven at seven.',script:'',notes:'',tasks:[task('Export draft',true)],links:[],plats:[plat('Instagram','2026-11-28','First tray at seven. Come early.')]},
+  {id:'c3',idea:'i4',brand:'b3',title:'Meet the back of the pack',stage:'Filming',due:'2026-11-24',next:'',brief:'Make slower runners feel expected.',hook:'Nobody finishes alone here.',script:'Interview three members at the finish.',notes:'',tasks:[task('Confirm three members'),task('Feet at start line',false,'shot')],links:[],plats:[plat('Instagram','2026-12-02'),plat('TikTok','2026-12-03')]},
+  {id:'c4',idea:null,brand:'b1',title:'My proxy folder setup',stage:'Ready',due:'2026-11-26',next:'',brief:'',hook:'This folder saved my old laptop.',script:'',notes:'',tasks:[],links:[],plats:[plat('YouTube','2026-11-26','The proxy folder setup I use on every edit.')]},
+  {id:'c5',idea:null,brand:'b2',title:'Why the loaf needs two days',stage:'Planning',due:'2026-11-30',next:'',brief:'',hook:'',script:'',notes:'',tasks:[task('Ask the baker about proving')],links:[],plats:[]},
+  {id:'c6',idea:null,brand:'b3',title:'Tuesday route preview',stage:'Posted',due:'2026-11-23',next:'',brief:'',hook:'',script:'',notes:'',lesson:'',tasks:[],links:[],plats:[{...plat('Instagram','2026-11-23','Flat, lit and finished by seven.','posted')}]}],
+ n:20,tab:'Plan',q:'',view:'board',brand:'',platform:'',mstage:'Planning',cal:'month',anchor:TODAY,arch:false,
+ tests:{capture:false,turn:false,script:false,schedule:false,posted:false}
+});
+let S=seed();
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brand=id=>S.brands.find(b=>b.id===id), card=id=>S.cards.find(c=>c.id===id);
+const d=x=>new Date(x+'T00:00:00Z'), iso=x=>x.toISOString().slice(0,10), add=(x,n)=>{const a=d(x);a.setUTCDate(a.getUTCDate()+n);return iso(a)};
+const fmt=(x,o={day:'numeric',month:'short'})=>d(x).toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+const step=c=>c.next||c.tasks.find(t=>!t.done)?.t||(c.stage==='Planning'&&c.script?'Plan the shots':FALL[c.stage]);
+const tape=id=>{const b=brand(id);return b?`<span class="tape ${b.color}">${esc(b.name)}</span>`:'<span class="small muted">No brand</span>'};
+const track=c=>`<span class="track" role="img" aria-label="Stage: ${c.stage}">${STAGES.map((_,i)=>`<i class="${i<=STAGES.indexOf(c.stage)?'on':''}"></i>`).join('')}</span>`;
+const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const bopt=v=>`<option value="">No brand</option>`+S.brands.map(b=>`<option value="${b.id}" ${b.id===v?'selected':''}>${esc(b.name)}</option>`).join('');
+const route=()=>location.hash.slice(1)||'today';
+const go=r=>{if(route()===r)render();else location.hash=r};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)};
+const pass=k=>{if(!S.tests[k]){S.tests[k]=true;if(Object.values(S.tests).every(Boolean))setTimeout(()=>toast('All 5 tasks done. What felt slow or unclear?'),900)}};
+const due=x=>!x?'':x<TODAY?`<span class="late small">Overdue, ${fmt(x)}</span>`:x===TODAY?'<span class="small"><b>Due today</b></span>':`<span class="small muted">Due ${fmt(x)}</span>`;
+
+function row(c,done=true){return `<div class="item"><div class="stack" style="gap:5px"><div class="row">${tape(c.brand)}${track(c)}${due(c.due)}</div><button class="title" data-act="open" data-id="${c.id}">${esc(c.title)}</button><span class="muted">Next: ${esc(step(c))}</span></div><div class="row">${done?`<button class="btn" data-act="finish" data-id="${c.id}">Step done</button>`:''}<button class="btn go" data-act="open" data-id="${c.id}">Continue</button></div></div>`}
+const box=(t,a,e)=>`<section class="stack"><h2>${t}</h2><div class="list">${a.length?a.join(''):`<p class="empty">${e}</p>`}</div></section>`;
+function today(){
+ const act=S.cards.filter(c=>c.stage!=='Posted').sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ const now=act.filter(c=>c.due&&c.due<=TODAY&&c.stage!=='Feedback'), wait=act.filter(c=>c.stage==='Feedback'), rest=act.filter(c=>!now.includes(c)&&!wait.includes(c));
+ const posts=S.cards.flatMap(c=>c.plats.map(p=>({c,p}))).filter(x=>x.p.status==='planned'&&x.p.date&&x.p.date<=add(TODAY,6)).sort((a,b)=>a.p.date.localeCompare(b.p.date));
+ const learn=S.cards.filter(c=>c.stage==='Posted'&&!c.lesson);
+ return `<div class="top"><div><h1>${fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})}</h1><p class="muted">${now.length?`${now.length} ${now.length===1?'piece needs':'pieces need'} you now.`:'Nothing is due. Pick whatever is next.'}</p></div></div>
+ <div class="today-grid"><div class="stack" style="gap:24px">${box('Move these first',now.map(c=>row(c)),'Nothing overdue or due today.')}${box('Next up',rest.map(c=>row(c)),'Turn an idea into content to see it here.')}</div>
+ <div class="stack" style="gap:24px">${box('Waiting for someone',wait.map(c=>row(c,false)),'Nobody is holding anything up.')}${box('Posting soon',posts.map(({c,p})=>`<div class="item"><div class="stack" style="gap:3px"><button class="title" data-act="publish" data-id="${c.id}">${esc(c.title)}</button><span class="small ${p.date<TODAY?'late':'muted'}">${esc(p.name)}, ${fmt(p.date,{weekday:'short',day:'numeric',month:'short'})}</span></div></div>`),'No posts planned in the next week.')}${learn.length?box('What did you learn?',learn.map(c=>`<div class="item"><button class="title" data-act="publish" data-id="${c.id}">${esc(c.title)}</button></div>`),''):''}</div></div>`}
+function ideas(){
+ const a=S.ideas.filter(i=>i.arch===S.arch&&(i.title+' '+i.note).toLowerCase().includes(S.q.toLowerCase())).sort((x,y)=>y.fav-x.fav);
+ return `<div class="top"><h1>Ideas</h1><div class="row"><input id="search" data-ui="q" type="search" aria-label="Search ideas" placeholder="Search ideas" value="${esc(S.q)}"><button class="btn" data-act="arch">${S.arch?'Show inbox':'Show archive'}</button></div></div>
+ <div class="list">${a.map(i=>{const n=S.cards.filter(c=>c.idea===i.id).length;return `<div class="item"><div class="stack" style="gap:4px"><b style="font-size:16px">${esc(i.title)}</b>${i.note?`<span class="muted">${esc(i.note)}</span>`:''}${/^https?:\/\//.test(i.url)?`<a href="${esc(i.url)}" style="color:var(--accent);overflow-wrap:anywhere">${esc(i.url)}</a>`:''}<span class="small muted">${n?`Used in ${n} ${n===1?'piece':'pieces'}`:'Not used yet'}</span></div><div class="row"><button class="btn" data-act="fav" data-id="${i.id}" aria-pressed="${i.fav}">${i.fav?'★ Favourite':'☆ Favourite'}</button><button class="btn" data-act="archive" data-id="${i.id}">${i.arch?'Restore':'Archive'}</button><button class="btn go" data-act="turn" data-id="${i.id}">Turn into content</button></div></div>`}).join('')||`<p class="empty">${S.q?'No ideas match that search.':'Save something you want to make.'}</p>`}</div>`}
+function content(){
+ const a=S.cards.filter(c=>(!S.brand||c.brand===S.brand)&&(!S.platform||c.plats.some(p=>p.name===S.platform)));
+ const mc=c=>`<article class="card" draggable="true" data-drag="${c.id}">${tape(c.brand)}<button class="title" data-act="open" data-id="${c.id}">${esc(c.title)}</button><span class="small muted">${esc(step(c))}</span>${due(c.stage==='Posted'?'':c.due)}<select id="mv-${c.id}" data-move="${c.id}" aria-label="Move ${esc(c.title)} to stage">${opt(STAGES,c.stage)}</select></article>`;
+ return `<div class="top"><h1>Content</h1><div class="row"><select id="fb" data-ui="brand" aria-label="Filter by brand"><option value="">All brands</option>${S.brands.map(b=>`<option value="${b.id}" ${S.brand===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select><select id="fp" data-ui="platform" aria-label="Filter by platform"><option value="">All platforms</option>${opt(PLATS,S.platform)}</select><button class="btn" data-act="view">${S.view==='board'?'Show as list':'Show as board'}</button><button class="btn go" data-act="new">New content</button></div></div>`+
+ (S.view==='list'?`<div class="list">${a.map(c=>row(c,false)).join('')||'<p class="empty">Nothing matches these filters.</p>'}</div>`:`<select id="ms" class="mobile-stage" data-ui="mstage" aria-label="Stage shown">${STAGES.map(s=>`<option value="${s}" ${s===S.mstage?'selected':''}>${s} (${a.filter(c=>c.stage===s).length})</option>`).join('')}</select><div class="board">${STAGES.map(s=>{const x=a.filter(c=>c.stage===s);return `<section class="col ${s===S.mstage?'shown':''}" data-stage="${s}"><h3>${s}<span class="muted">${x.length}</span></h3>${x.map(mc).join('')}</section>`}).join('')}</div>`)}
+function calendar(){
+ const first=S.cal==='month'?S.anchor.slice(0,8)+'01':S.anchor, off=(d(first).getUTCDay()+6)%7, start=add(first,-off);
+ const last=iso(new Date(Date.UTC(+S.anchor.slice(0,4),+S.anchor.slice(5,7),0)));
+ const n=S.cal==='week'?7:Math.ceil((off+ +last.slice(8))/7)*7, days=Array.from({length:n},(_,i)=>add(start,i));
+ const posts=S.cards.flatMap(c=>c.plats.map((p,i)=>({c,p,i}))).filter(x=>x.p.status!=='skipped');
+ const post=x=>`<button class="post ${brand(x.c.brand)?.color||'mint'} ${x.p.status==='posted'?'done':''}" ${x.p.status==='planned'?'draggable="true"':''} data-drag="${x.c.id}:${x.i}" data-act="publish" data-id="${x.c.id}"><b>${esc(x.p.name)}</b> ${esc(x.c.title)}</button>`;
+ const un=posts.filter(x=>!x.p.date), agenda=days.filter(y=>posts.some(x=>x.p.date===y));
+ return `<div class="top"><h1>${S.cal==='month'?fmt(first,{month:'long',year:'numeric'}):`${fmt(start)} to ${fmt(add(start,6))}`}</h1><div class="row"><button class="btn" data-act="prev" aria-label="Previous ${S.cal}">‹</button><button class="btn" data-act="now">Today</button><button class="btn" data-act="nextp" aria-label="Next ${S.cal}">›</button><button class="btn" data-act="cal">${S.cal==='month'?'Show week':'Show month'}</button></div></div>
+ <div class="cal ${S.cal}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('')}${days.map(y=>`<div class="day ${y===TODAY?'now':''} ${S.cal==='month'&&y.slice(0,7)!==S.anchor.slice(0,7)?'out':''}" data-day="${y}"><time datetime="${y}">${+y.slice(8)}</time>${posts.filter(x=>x.p.date===y).map(post).join('')}</div>`).join('')}</div>
+ <div class="agenda stack">${agenda.map(y=>`<section class="stack" style="gap:6px"><h3>${fmt(y,{weekday:'long',day:'numeric',month:'short'})}</h3>${posts.filter(x=>x.p.date===y).map(post).join('')}</section>`).join('')||'<p class="muted">Nothing planned here yet.</p>'}</div>
+ <section class="stack"><h2>No date yet</h2>${un.length?`<div class="row">${un.map(post).join('')}</div>`:'<p class="muted">Every planned post has a date.</p>'}<p class="small muted">Drag a post to a new day, or open it and change the date.</p></section>`}
+function brands(){return `<div class="top"><h1>Brands</h1><button class="btn go" data-act="brand">Add brand</button></div><div class="brand-grid">${S.brands.map(b=>`<article class="platform"><div>${tape(b.id)}</div><h2>${esc(b.name)}</h2><p><b>Audience</b><br>${esc(b.audience)||'Not set'}</p><p><b>Voice</b><br>${esc(b.voice)||'Not set'}</p><p><b>Content pillars</b><br>${esc(b.pillars)||'Not set'}</p><p><b>Do and don't</b><br>${esc(b.rules)||'Not set'}</p><p class="small muted" style="font-family:var(--mono)">${esc(b.tags)}</p><div class="row"><button class="btn" data-act="brand" data-id="${b.id}">Edit</button><button class="btn" data-act="bwork" data-id="${b.id}">See its content</button></div></article>`).join('')}</div>`}
+function detail(c){
+ const f=(k,l,tag='textarea',cls='',rows=3)=>`<label class="f">${l}${tag==='textarea'?`<textarea id="f-${k}" data-f="${k}" class="${cls}" rows="${rows}">${esc(c[k])}</textarea>`:`<input id="f-${k}" data-f="${k}" type="${tag}" value="${esc(c[k])}">`}</label>`;
+ const tasks=k=>`<section class="stack"><h2>${k==='shot'?'Shot list':'Tasks'}</h2><div>${c.tasks.map((t,i)=>t.kind===k?`<label class="task ${t.done?'done':''}"><input id="t-${i}" type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.t)}</span></label>`:'').join('')||`<p class="muted">Nothing here yet.</p>`}</div><form class="row" data-form="task" data-kind="${k}"><input id="add-${k}" name="t" required aria-label="New ${k}" placeholder="Add a ${k}"><button class="btn">Add</button></form></section>`;
+ let b='';
+ if(S.tab==='Plan')b=`<div class="two"><label class="f">Brand<select id="f-brand" data-f="brand">${bopt(c.brand)}</select></label>${f('due','Finish by','date')}</div>${f('brief','What is this piece for?')}${f('hook','Hook')}${f('next','Your next step (blank uses the first task)','text')}${f('notes','Notes')}`;
+ if(S.tab==='Script')b=`<div class="row" style="justify-content:space-between"><p class="muted">Hook: ${esc(c.hook)||'not written yet'}</p><button class="btn" data-act="prompt" data-id="${c.id}">Make an AI prompt</button></div>${f('script','Script','textarea','script',12)}<p class="small muted" id="len"></p>`;
+ if(S.tab==='Production')b=`<div class="two">${tasks('task')}${tasks('shot')}</div><section class="stack"><h2>Files and references</h2>${c.links.map(l=>`<a href="${esc(l.url)}" style="color:var(--accent);overflow-wrap:anywhere">${esc(l.title)}</a>`).join('')||'<p class="muted">Keep footage in Drive or Dropbox and paste its link here.</p>'}<form class="row" data-form="link"><input id="lt" name="t" required aria-label="Link name" placeholder="Link name"><input id="lu" name="u" type="url" pattern="https?://.*" required aria-label="Link address" placeholder="https://"><button class="btn">Add link</button></form></section>`;
+ if(S.tab==='Publish'){const left=PLATS.filter(x=>!c.plats.some(p=>p.name===x));b=`${c.plats.map((p,i)=>`<section class="platform"><div class="row" style="justify-content:space-between"><h2>${esc(p.name)}</h2><label class="f"><span>Status</span><select id="ps-${i}" data-p="${i}" data-k="status">${['planned','posted','skipped'].map(s=>`<option value="${s}" ${s===p.status?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></label></div><label class="f">Caption<textarea id="pc-${i}" data-p="${i}" data-k="caption" rows="3">${esc(p.caption)}</textarea></label><div class="two"><label class="f">Date<input id="pd-${i}" type="date" data-p="${i}" data-k="date" value="${p.date}"></label><label class="f">Live link<input id="pu-${i}" type="url" data-p="${i}" data-k="url" value="${esc(p.url)}" placeholder="https://"></label></div><div class="row"><button class="btn" data-act="copycap" data-i="${i}">Copy caption</button>${p.status==='planned'?`<button class="btn go" data-act="posted" data-i="${i}">Mark as posted</button>`:''}</div></section>`).join('')||'<p class="muted">Choose where this piece will go.</p>'}${left.length?`<div class="row"><span class="muted">Add</span>${left.map(x=>`<button class="btn" data-act="addplat" data-name="${x}">${x}</button>`).join('')}</div>`:''}${c.stage==='Posted'?`<section class="stack"><h2>What did you learn?</h2><div class="two">${f('views','Views so far','number')}${f('lesson','One sentence for next time')}</div><button class="btn" style="align-self:start" data-act="lesson">Save lesson as an idea</button></section>`:''}`}
+ return `<div><button class="link" data-act="back">‹ Content</button></div><div class="stack"><div class="row">${tape(c.brand)}${track(c)}<select id="stage" data-move="${c.id}" aria-label="Stage">${opt(STAGES,c.stage)}</select></div><textarea id="f-title" data-f="title" aria-label="Title" rows="2" style="font:700 26px/1.2 var(--display);background:transparent;border-color:transparent;padding:4px 0;field-sizing:content;resize:none">${esc(c.title)}</textarea></div>
+ <div class="next"><div><span class="small muted">Next step</span><br><b id="next">${esc(step(c))}</b></div><button class="btn go" data-act="finish" data-id="${c.id}">${c.stage==='Posted'?'Record lesson':'Step done'}</button></div>
+ <div class="tabs" role="tablist">${['Plan','Script','Production','Publish'].map(t=>`<button role="tab" id="tab-${t}" aria-selected="${t===S.tab}" data-act="tab" data-tab="${t}">${t}</button>`).join('')}</div><div class="stack" role="tabpanel" aria-labelledby="tab-${S.tab}" style="gap:18px">${b}</div>`}
+function words(){const c=card(route().slice(5)),e=$('#len');if(c&&e){const n=c.script.trim()?c.script.trim().split(/\s+/).length:0;e.textContent=`${n} words, about ${Math.round(n/2.5)} seconds spoken`}}
+let lastRoute;
+function render(){
+ const r=route(),ae=document.activeElement,id=ae&&ae.id;let sel=null;try{sel=ae.selectionStart}catch(e){}
+ const c=r.startsWith('card-')&&card(r.slice(5));
+ $('#main').innerHTML=c?detail(c):({ideas,content,calendar,brands}[r]||today)();
+ const items=[['today','Today'],['ideas','Ideas'],['content','Content'],['calendar','Calendar'],['brands','Brands']],cur=x=>(c?'content':r)===x?'aria-current="page"':'';
+ const a=items.map(([x,l])=>`<a href="#${x}" ${cur(x)}>${l}</a>`);$('#nav').innerHTML=a.join('');
+ $('#bottom').innerHTML=[...a.slice(0,3),'<button data-act="capture" aria-label="Capture idea">+</button>',...a.slice(3)].join('');
+ words();
+ if(lastRoute!==r){scrollTo(0,0);lastRoute=r}else if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(sel!=null)try{e.setSelectionRange(sel,sel)}catch(x){}}}
+}
+function setStage(c,s){
+ if(s==='Posted'){if(!c.plats.length||c.plats.some(p=>p.status==='planned')||!c.plats.some(p=>p.status==='posted')){toast('Mark each platform as posted or skipped first.');S.tab='Publish';go('card-'+c.id);return}}
+ else if(c.stage==='Posted'&&!c.plats.some(p=>p.status==='planned')){toast('Change a platform back to planned to reopen this.');render();return}
+ c.stage=s;c.next='';S.mstage=s;toast(`Moved to ${s}`);render()}
+function sync(c){const done=c.plats.some(p=>p.status==='posted')&&!c.plats.some(p=>p.status==='planned');if(done&&c.stage!=='Posted'){c.stage='Posted';c.next='';toast('Posted everywhere. Add what you learned below.')}else if(!done&&c.stage==='Posted')c.stage='Ready';if(c.plats.some(p=>p.status==='posted'))pass('posted')}
+function make(title,x={}){const c={id:'c'+S.n++,idea:null,brand:'',title,stage:'Planning',due:'',next:'',brief:'',hook:'',script:'',notes:'',tasks:[],links:[],plats:[],...x};S.cards.push(c);S.tab='Plan';go('card-'+c.id);return c}
+function dialog(html){const x=$('#dlg');x.innerHTML=html;x.showModal()}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){dialog(`<div class="stack"><h2>Copy this text</h2><pre>${esc(t)}</pre><button class="btn" data-act="close">Close</button></div>`)}}
+const A={
+ capture(){dialog(`<form class="stack" data-form="capture"><h2>Capture idea</h2><label class="f">Idea<input id="ci" name="t" required autofocus placeholder="What do you want to make?"></label><label class="f">Note<textarea id="cn" name="n" rows="2"></textarea></label><label class="f">Link<input id="cu" name="u" type="url" pattern="https?://.*" placeholder="https://"></label><div class="row"><button class="btn go">Save idea</button><button type="button" class="btn" data-act="close">Cancel</button></div></form>`)},
+ tests(){const L={capture:'Save a new idea',turn:'Turn an idea into content',script:'Write something in its script',schedule:'Give a platform a date',posted:'Mark a platform as posted'};dialog(`<div class="stack"><h2>Try 5 tasks</h2><p class="muted">Try them without help. Each one ticks itself off.</p>${Object.entries(L).map(([k,l])=>`<div>${S.tests[k]?'✓':'○'} ${l}</div>`).join('')}<p class="small muted">All names and posts are examples. Reloading resets everything.</p><div class="row"><button class="btn go" data-act="close">Start</button><button class="btn" data-act="reset">Reset examples</button></div></div>`)},
+ close(){$('#dlg').close()},reset(){S=seed();$('#dlg').close();go('today');toast('Examples reset')},
+ open(e){S.tab='Plan';const c=card(e.id);S.tab={Planning:c.script?'Plan':'Script',Filming:'Production',Editing:'Production',Feedback:'Production',Ready:'Publish',Posted:'Publish'}[c.stage];go('card-'+e.id)},
+ publish(e){S.tab='Publish';go('card-'+e.id)},back(){go('content')},tab(e){S.tab=e.tab;render()},
+ finish(e){const c=card(e.id);if(c.stage==='Posted'){S.tab='Publish';return go('card-'+c.id)}
+  if(c.stage==='Ready'&&!c.next&&!c.tasks.some(t=>!t.done)){S.tab='Publish';toast('Copy the caption, post it, then mark it as posted.');return go('card-'+c.id)}
+  if(c.next){c.next='';toast('Step done')}else{const t=c.tasks.find(t=>!t.done);if(t){t.done=true;toast('Step done')}else{setStage(c,STAGES[STAGES.indexOf(c.stage)+1]);return}}render()},
+ fav(e){const i=S.ideas.find(i=>i.id===e.id);i.fav=!i.fav;render()},archive(e){const i=S.ideas.find(i=>i.id===e.id);i.arch=!i.arch;toast(i.arch?'Archived':'Restored');render()},arch(){S.arch=!S.arch;render()},
+ turn(e){const i=S.ideas.find(i=>i.id===e.id);make(i.title,{idea:i.id,brief:i.note,links:/^https?:\/\//.test(i.url)?[{title:'Inspiration',url:i.url}]:[]});pass('turn');toast('Content created. The idea is still in your inbox.')},
+ new(){dialog(`<form class="stack" data-form="new"><h2>New content</h2><label class="f">Title<input id="nt" name="t" required autofocus></label><div class="row"><button class="btn go">Create</button><button type="button" class="btn" data-act="close">Cancel</button></div></form>`)},
+ view(){S.view=S.view==='board'?'list':'board';render()},cal(){S.cal=S.cal==='month'?'week':'month';render()},now(){S.anchor=TODAY;render()},
+ prev(){shift(-1)},nextp(){shift(1)},
+ bwork(e){S.brand=e.id;S.platform='';go('content')},
+ brand(e){const b=brand(e.id)||{};const f=(k,l,r)=>`<label class="f">${l}<input id="b-${k}" name="${k}" value="${esc(b[k])}" ${r?'required':''}></label>`;dialog(`<form class="stack" data-form="brand" data-id="${b.id||''}"><h2>${b.id?'Edit brand':'Add brand'}</h2>${f('name','Name',1)}<label class="f">Colour<select id="b-color" name="color">${['yellow','coral','blue','mint'].map(x=>`<option value="${x}" ${x===b.color?'selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></label>${f('audience','Audience')}${f('voice','Voice')}${f('pillars','Content pillars')}${f('tags','Hashtags')}${f('rules',"Do and don't")}<div class="row"><button class="btn go">Save brand</button><button type="button" class="btn" data-act="close">Cancel</button></div></form>`)},
+ addplat(e){const c=card(route().slice(5));c.plats.push(plat(e.name));sync(c);render()},
+ posted(e){const c=card(route().slice(5));c.plats[e.i].status='posted';toast('Marked as posted');sync(c);render()},
+ copycap(e){const c=card(route().slice(5));const p=c.plats[e.i];p.caption?copy(p.caption,'Caption copied'):toast('Write a caption first.')},
+ lesson(){const c=card(route().slice(5));if(!c.lesson)return toast('Write one sentence first.');S.ideas.unshift({id:'i'+S.n++,title:c.lesson,note:`Learned from: ${c.title}`,url:'',fav:false,arch:false});toast('Saved to Ideas')},
+ prompt(e){const c=card(e.id),b=brand(c.brand);const t=`Write a short video script.\n\nTitle: ${c.title}\nPurpose: ${c.brief||'not set'}\nHook so far: ${c.hook||'none'}\nPlatforms: ${c.plats.map(p=>p.name).join(', ')||'not chosen'}${b?`\nBrand: ${b.name}\nAudience: ${b.audience}\nVoice: ${b.voice}\nFollow these rules: ${b.rules}`:''}\n\nGive three hook options, then a script under 60 seconds. Use plain spoken language.`;dialog(`<div class="stack"><h2>AI prompt</h2><p class="muted">Paste this into the AI tool you already use.</p><pre id="pt">${esc(t)}</pre><div class="row"><button class="btn go" data-act="copyprompt">Copy prompt</button><button class="btn" data-act="close">Close</button></div></div>`)},
+ copyprompt(){const t=$('#pt').textContent;$('#dlg').close();copy(t,'Prompt copied')}
+};
+function shift(n){if(S.cal==='week')S.anchor=add(S.anchor,7*n);else{const x=d(S.anchor.slice(0,8)+'01');x.setUTCMonth(x.getUTCMonth()+n);S.anchor=iso(x)}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act]?.(b.dataset)});
+document.addEventListener('input',e=>{const t=e.target,c=card(route().slice(5));if(t.dataset.ui==='q'){S.q=t.value;render();return}
+ if(c&&t.dataset.f){c[t.dataset.f]=t.dataset.f==='title'?t.value.replace(/\n/g,' '):t.value;const n=$('#next');if(n)n.textContent=step(c);if(t.dataset.f==='script'){words();if(t.value.trim())pass('script')}}
+ if(c&&t.dataset.p&&['caption','url'].includes(t.dataset.k))c.plats[t.dataset.p][t.dataset.k]=t.value});
+document.addEventListener('change',e=>{const t=e.target,c=card(route().slice(5));
+ if(t.dataset.move)return setStage(card(t.dataset.move),t.value);
+ if(t.dataset.ui&&t.dataset.ui!=='q'){S[t.dataset.ui]=t.value;render()}
+ if(c&&t.dataset.task){c.tasks[t.dataset.task].done=t.checked;render()}
+ if(c&&t.dataset.f==='brand')render();
+ if(c&&t.dataset.f==='title'&&!t.value.trim()){c.title='Untitled';render()}
+ if(c&&t.dataset.p&&['status','date'].includes(t.dataset.k)){c.plats[t.dataset.p][t.dataset.k]=t.value;if(t.dataset.k==='date'){if(t.value)pass('schedule')}else{sync(c);render()}}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),c=card(route().slice(5)),k=f.dataset.form;
+ if(v.t!==undefined&&!v.t.trim())return toast('Add a few words first.');
+ if(k==='capture'){S.ideas.unshift({id:'i'+S.n++,title:v.t.trim(),note:v.n.trim(),url:v.u,fav:false,arch:false});S.arch=false;pass('capture');$('#dlg').close();toast('Idea saved');render()}
+ if(k==='new'){$('#dlg').close();make(v.t.trim())}
+ if(k==='task'){c.tasks.push(task(v.t.trim(),false,f.dataset.kind));render();const i=$('#add-'+f.dataset.kind);i.focus()}
+ if(k==='link'){c.links.push({title:v.t.trim(),url:v.u});render()}
+ if(k==='brand'){const b=brand(f.dataset.id);if(b)Object.assign(b,v);else S.brands.push({id:'b'+S.n++,...v});$('#dlg').close();toast('Brand saved');render()}});
+let drag='';
+document.addEventListener('dragstart',e=>{const t=e.target.closest('[data-drag]');if(t){drag=t.dataset.drag;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
+const zone=e=>e.target.closest?.(drag.includes(':')?'[data-day]':'[data-stage]'),clear=()=>document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+document.addEventListener('dragover',e=>{const z=drag&&zone(e);clear();if(z){e.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragend',()=>{drag='';clear()});
+document.addEventListener('drop',e=>{const z=drag&&zone(e);if(!z)return;e.preventDefault();const[id,i]=drag.split(':'),c=card(id);if(z.dataset.day){c.plats[i].date=z.dataset.day;pass('schedule');toast(`Moved to ${fmt(z.dataset.day)}`);render()}else if(c.stage!==z.dataset.stage)setStage(c,z.dataset.stage);drag=''});
+addEventListener('hashchange',render);
+const start=x=>{if(x&&x.cards)S=x;render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+})();
+</script>
