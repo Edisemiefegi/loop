@@ -83,7 +83,7 @@ export function ComponentsPage() {
     <div>
       <PageHeader
         title="Components"
-        subtitle="Every reusable piece of Loop, with its loading state. Sample data only."
+        subtitle="Every reusable piece of Loopee, with its loading state. Sample data only."
         actions={<IconButton label={resolvedTheme === "dark" ? "Use light theme" : "Use dark theme"} icon={resolvedTheme === "dark" ? <Sun /> : <Moon />} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} />}
       />
       <nav aria-label="Sections" className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">

@@ -97,6 +97,16 @@ export interface Part {
   items: PartItem[]
 }
 
+export interface Asset {
+  id: string
+  kind: "image" | "link"
+  media?: Media
+  url?: string
+  title?: string
+  source?: string
+  thumbnail?: string
+}
+
 export interface Piece {
   id: string
   title: string
@@ -115,6 +125,13 @@ export interface Piece {
   campaign?: string
   parts?: Part[]
   lesson?: string
+  /** Files and links that belong to this piece: footage, references, drafts. */
+  assets?: Asset[]
+  /** Shared publishing content, used by every platform unless that platform has its own. */
+  caption?: string
+  hashtags?: string[]
+  publishDate?: string
+  publishTime?: string
 }
 
 export interface Post {
@@ -131,6 +148,8 @@ export interface Post {
   hashtags?: string[]
   cover?: Media
   url?: string
+  /** What this platform does differently from the piece's shared content. */
+  custom?: { caption?: boolean; schedule?: boolean; cover?: boolean }
   /** Platform-specific answers, keyed by field id from PLATFORM_FIELDS. */
   fields?: Record<string, FieldValue>
 }

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { format, parseISO } from "date-fns"
+import { endOfMonth, format, parseISO } from "date-fns"
 import { Plus } from "lucide-react"
 import { PostCard, PostCardSkeleton } from "@/components/cards/post-card"
 import { ReminderRowSkeleton } from "@/components/cards/reminder-row"
@@ -14,7 +14,8 @@ import { AgendaList } from "@/features/agenda/agenda-list"
 import { FilterButton } from "@/features/filters/filter-panel"
 import { openReminder } from "@/features/reminders/reminder-panel"
 import { agenda } from "@/lib/agenda"
-import { todayISO } from "@/lib/dates"
+import { shiftISO, toISODate, todayISO } from "@/lib/dates"
+import { cn } from "@/lib/utils"
 
 export function CalendarPage() {
   const { loading } = useInitialLoad()
@@ -24,12 +25,24 @@ export function CalendarPage() {
   const [mode, setMode] = useState<CalendarMode>("week")
   const today = todayISO()
   const posts = data.posts.filter((o) => o.status !== "skipped" && matchPost(o, data.pieces.find((p) => p.id === o.pieceId), f))
-  const all = agenda(data, "0000-00-00", "9999-12-31", today, f.brand)
+  // posts already show as cards here, so leave out the "goes out" rows
+  const all = agenda(data, "0000-00-00", "9999-12-31", today, f.brand).filter((a) => a.kind !== "due")
   const dots: Record<string, string[]> = {}
   posts.forEach((o) => (dots[o.date] ??= []).push(data.brands.find((b) => b.id === o.brandId)?.color ?? "#999"))
   all.forEach((a) => (dots[a.date] ??= []).push("var(--foreground)"))
   const dayPosts = posts.filter((o) => o.date === day).sort((a, b) => (a.time ?? "").localeCompare(b.time ?? ""))
   const dayItems = all.filter((a) => a.date === day)
+
+  // totals for the week or month on screen
+  const [from, to] = mode === "week" ? [shiftISO(day, -3), shiftISO(day, 3)] : [day.slice(0, 8) + "01", toISODate(endOfMonth(parseISO(day)))]
+  const inRange = (d: string) => d >= from && d <= to
+  const rangePosts = posts.filter((o) => inRange(o.date))
+  const totals = [
+    { n: rangePosts.length, one: "post", many: "posts" },
+    { n: rangePosts.filter((o) => o.status === "posted").length, one: "posted", many: "posted" },
+    { n: all.filter((a) => a.kind === "reminder" && inRange(a.date)).length, one: "reminder", many: "reminders" },
+    { n: all.filter((a) => a.kind === "keydate" && inRange(a.date)).length, one: "key date", many: "key dates" },
+  ]
   const count = dayPosts.length + dayItems.length
 
   return (
@@ -38,9 +51,19 @@ export function CalendarPage() {
       <div className="grid items-start gap-x-8 lg:grid-cols-[400px_1fr]">
         <div className="grid gap-3 lg:sticky lg:top-6">
           {loading ? <CalendarCardSkeleton /> : <CalendarCard selected={day} onSelect={setDay} mode={mode} onModeChange={setMode} dots={dots} weekStartsOn={data.me.weekStart === "sunday" ? 0 : 1} />}
+          {!loading ? (
+            <div className="grid grid-cols-4 rounded-3xl border border-border bg-gradient-to-b from-border/50 to-card py-3.5" aria-label={`${mode === "week" ? "These 7 days" : format(parseISO(day), "MMMM")} in numbers`}>
+              {totals.map((t, i) => (
+                <div key={t.one} className={cn("grid justify-items-center gap-0.5", i > 0 && "border-l border-border")}>
+                  <b className="text-xl font-semibold tracking-tight">{t.n}</b>
+                  <span className="text-[11.5px] text-muted-foreground">{t.n === 1 ? t.one : t.many}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
           <Button variant="outline" block onClick={() => openReminder(undefined, day)}><Plus />Set reminder</Button>
         </div>
-        <section aria-live="polite" className="mt-7 grid content-start gap-3 lg:mt-0">
+        <section key={day} aria-live="polite" className="mt-7 grid content-start gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-300 lg:mt-0">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[17px] font-semibold tracking-tight">{format(parseISO(day), "EEEE d MMMM")}</h2>
             {!loading && count ? <span className="text-[13px] text-muted-foreground">{count} {count === 1 ? "item" : "items"}</span> : null}

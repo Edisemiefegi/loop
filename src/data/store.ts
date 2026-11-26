@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react"
-import { BRANDS, IDEAS, KEY_DATES, PIECES, POSTS, REMINDERS } from "@/lib/sample-data"
 import type { Brand, Idea, Media, Piece, Post, Reminder } from "@/lib/types"
+import { applyShared, keepOldCaptions, toSharedModel } from "@/lib/publishing"
+import { makePart } from "@/lib/content-schema"
 
 /**
  * Local data store, saved in this browser. It stands in for Supabase:
@@ -14,8 +15,10 @@ export interface Me {
   email: string
   avatar?: Media
   weekStart: "monday" | "sunday"
+  /** e.g. "Africa/Lagos"; the server uses it to send reminders at the right local time. */
+  timeZone?: string
 }
-export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday" })
+export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
 
 export interface KeyDate { id: string; brandId: string; name: string; date: string }
 export interface Data {
@@ -29,7 +32,45 @@ export interface Data {
 }
 
 const KEY = "loop-data-v1"
-const seed = (): Data => ({ brands: BRANDS, ideas: IDEAS, pieces: PIECES, posts: POSTS, reminders: REMINDERS, keyDates: KEY_DATES, me: emptyMe() })
+// Sample data is switched off for now; the app starts empty.
+// To bring it back for demos, import from "@/lib/sample-data" and use:
+// const seed = (): Data => ({ brands: BRANDS, ideas: IDEAS, pieces: PIECES, posts: POSTS, reminders: REMINDERS, keyDates: KEY_DATES, me: emptyMe() })
+const seed = (): Data => ({ brands: [], ideas: [], pieces: [], posts: [], reminders: [], keyDates: [], me: emptyMe() })
+
+/** Ids used by the old sample data, removed from saved workspaces once. */
+const SAMPLE_IDS = new Set(["b1", "b2", "b3", "i1", "i2", "i3", "i4", "i5", "i6", "p1", "p2", "p3", "p4", "p5", "p6", "o1", "o2", "o3", "o4", "r1", "r2", "d1", "d2"])
+/** Moves pieces saved before shared captions existed onto the shared model. */
+export function withSharedContent(d: Data): Data {
+  if (d.pieces.every((p) => p.caption !== undefined) && d.posts.every((o) => !o.custom)) return d
+  const posts: Post[] = []
+  const pieces = d.pieces.map((p) => {
+    const mine = d.posts.filter((o) => o.pieceId === p.id)
+    const r = toSharedModel(p, mine)
+    const piece = keepOldCaptions(r.piece, r.posts, (text) => ({ ...makePart("notes", newId("q")), text }))
+    posts.push(...r.posts.map((o) => applyShared(piece, o)))
+    return piece
+  })
+  const owned = new Set(posts.map((o) => o.id))
+  return { ...d, pieces, posts: [...posts, ...d.posts.filter((o) => !owned.has(o.id))] }
+}
+
+export function withoutSamples(d: Data): Data {
+  const keep = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !SAMPLE_IDS.has(x.id))
+  const brands = keep(d.brands)
+  const brandIds = new Set(brands.map((b) => b.id))
+  const unbrand = <T extends { brandId?: string }>(x: T) => (x.brandId && !brandIds.has(x.brandId) ? { ...x, brandId: undefined } : x)
+  const pieces = keep(d.pieces).map(unbrand)
+  const pieceIds = new Set(pieces.map((p) => p.id))
+  return {
+    ...d,
+    brands,
+    ideas: keep(d.ideas).map(unbrand),
+    pieces,
+    posts: keep(d.posts).filter((o) => pieceIds.has(o.pieceId)).map(unbrand),
+    reminders: keep(d.reminders),
+    keyDates: keep(d.keyDates).filter((k) => brandIds.has(k.brandId)),
+  }
+}
 
 function load(): Data {
   try {
@@ -37,11 +78,9 @@ function load(): Data {
     if (raw) {
       const saved = { ...seed(), ...JSON.parse(raw) } as Data
       saved.me = { ...emptyMe(), ...saved.me }
-      // give the sample brands their profiles if they were saved before profiles existed
-      saved.brands = saved.brands.map((b) => (b.pillars ? b : { ...BRANDS.find((x) => x.id === b.id), ...b }))
-      return saved
+      return withSharedContent(withoutSamples(saved))
     }
-  } catch { /* storage blocked or corrupt: start from the sample */ }
+  } catch { /* storage blocked or corrupt: start empty */ }
   return seed()
 }
 
@@ -57,6 +96,14 @@ export function setData(update: (d: Data) => Data) {
 }
 
 export function resetData() { setData(() => seed()) }
+
+/** Every change, for syncing. */
+export function subscribeData(l: () => void) { listeners.add(l); return () => { listeners.delete(l) } }
+
+/** Replaces everything (after loading from the cloud). */
+export function replaceData(next: Data) { setData(() => withSharedContent(withoutSamples({ ...seed(), ...next, me: { ...emptyMe(), ...next.me } }))) }
+
+export const emptyData = seed
 
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l) } }
 

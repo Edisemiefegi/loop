@@ -1,5 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { toast } from "sonner"
+import { Selectable, SelectionBar, useSelection } from "@/components/layout/selection"
+import { deleteIdeas } from "@/data/actions"
 import { Lightbulb, Plus } from "lucide-react"
 import { IdeaCard, IdeaCardSkeleton } from "@/components/cards/idea-card"
 import { EmptyState } from "@/components/feedback/empty-state"
@@ -22,11 +25,12 @@ export function IdeasPage() {
   const [kind, setKind] = useState<IdeaKind | "all">("all")
   const all = useData((d) => d.ideas)
   const brands = useData((d) => d.brands)
+  const sel = useSelection()
   const shown = all.filter((i) => matchIdea(i, f) && (kind === "all" || i.kind === kind)).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
 
   return (
     <>
-      <PageHeader title="Ideas" actions={<><FilterButton keys={["brand", "platform"]} /><IconButton label="New idea" variant="dark" icon={<Plus />} onClick={() => navigate("/ideas/new")} /></>} />
+      <PageHeader title="Ideas" actions={<>{shown.length ? <Button size="sm" variant="outline" className="h-11" onClick={sel.on ? sel.stop : sel.start}>{sel.on ? "Done" : "Select"}</Button> : null}<FilterButton keys={["brand", "platform"]} /><IconButton label="New idea" variant="dark" icon={<Plus />} onClick={() => navigate("/ideas/new")} /></>} />
       <SearchInput value={f.q} onChange={(q) => setFilters({ q })} placeholder="Search ideas" className="mb-3.5" />
       <ChipGroup
         label="Kind of idea"
@@ -38,13 +42,27 @@ export function IdeasPage() {
         {loading ? (
           <MasonryGrid>{[1.5, 0, 0.75, 1, 0, 0.6, 1.2, 0].map((r, i) => <IdeaCardSkeleton key={i} imageRatio={r} />)}</MasonryGrid>
         ) : shown.length ? (
-          <MasonryGrid>{shown.map((i) => <IdeaCard key={i.id} idea={i} brand={brands.find((b) => b.id === i.brandId)} href={`/ideas/${i.id}`} />)}</MasonryGrid>
+          <MasonryGrid>{shown.map((i) => (
+            <Selectable key={i.id} selecting={sel.on} selected={sel.ids.has(i.id)} onToggle={() => sel.toggle(i.id)} label={i.title || "idea"}>
+              <IdeaCard idea={i} brand={brands.find((b) => b.id === i.brandId)} href={`/ideas/${i.id}`} />
+            </Selectable>
+          ))}</MasonryGrid>
         ) : all.length ? (
           <EmptyState title="No ideas match" description="Try another kind, or clear the search and filters." action={<Button size="sm" variant="outline" onClick={() => { clearFilters(); setFilters({ q: "" }); setKind("all") }}>Clear all</Button>} />
         ) : (
           <EmptyState icon={<Lightbulb />} title="No ideas yet" description="Add one now, or tap + any time." action={<Button size="sm" onClick={() => navigate("/ideas/new")}><Plus />New idea</Button>} />
         )}
       </div>
+      {sel.on ? (
+        <SelectionBar
+          count={sel.ids.size}
+          total={shown.length}
+          noun={["idea", "ideas"]}
+          onAll={() => sel.setAll(sel.ids.size === shown.length ? [] : shown.map((i) => i.id))}
+          onCancel={sel.stop}
+          onDelete={() => { const n = sel.ids.size; const undo = deleteIdeas([...sel.ids]); sel.stop(); toast(`${n} ${n === 1 ? "idea" : "ideas"} deleted.`, { action: { label: "Undo", onClick: undo } }) }}
+        />
+      ) : null}
     </>
   )
 }

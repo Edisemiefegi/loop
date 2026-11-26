@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { Outlet, useNavigate } from "react-router-dom"
 import { createPiece } from "@/data/actions"
+import { ImportPanel, openImport } from "@/features/import/import-panel"
+import { Viewer } from "@/components/media/viewer"
 import { BottomNav } from "./bottom-nav"
 import { CreateMenu, type CreateKind } from "./create-menu"
 import { ReminderPanel, openReminder } from "@/features/reminders/reminder-panel"
@@ -14,6 +16,7 @@ export function AppShell() {
     if (kind === "reminder") openReminder()
     else if (kind === "brand") navigate("/brands")
     else if (kind === "idea") navigate("/ideas/new")
+    else if (kind === "import") openImport()
     else navigate(`/content/${createPiece().id}`)
   }
   return (
@@ -25,6 +28,8 @@ export function AppShell() {
       <BottomNav onCreate={() => setCreating(true)} />
       <CreateMenu open={creating} onOpenChange={setCreating} onPick={pick} />
       <ReminderPanel />
+      <ImportPanel />
+      <Viewer />
     </div>
   )
 }

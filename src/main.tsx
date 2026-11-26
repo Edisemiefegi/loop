@@ -4,11 +4,17 @@ import { RouterProvider } from "react-router-dom"
 import "./index.css"
 import { AppProviders } from "@/providers/app-providers"
 import { router } from "@/router"
+import { AuthProvider } from "@/features/auth/auth-gate"
+import { registerPWA } from "@/pwa/register"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AppProviders>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </AppProviders>
   </StrictMode>,
 )
+
+registerPWA()

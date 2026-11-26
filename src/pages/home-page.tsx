@@ -1,6 +1,7 @@
 import { MoreHorizontal, Plus } from "lucide-react"
 import { Link, useNavigate } from "react-router-dom"
 import { Media } from "@/components/ui/media"
+import { InstallPrompt } from "@/pwa/install-prompt"
 import { format } from "date-fns"
 import { BrandTile, BrandTileSkeleton } from "@/components/cards/brand-tile"
 import { IdeaCard, IdeaCardSkeleton } from "@/components/cards/idea-card"
@@ -31,7 +32,7 @@ export function HomePage() {
   const data = useData((d) => d)
   const today = todayISO()
   const upcoming = data.posts.filter((p) => p.date >= today && p.status !== "posted" && p.status !== "skipped").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))
-  const dueToday = data.pieces.filter((p) => p.due === today && p.stage !== "Ready" && p.stage !== "Posted").length
+  const dueToday = data.pieces.filter((p) => p.publishDate === today && p.stage !== "Posted").length
   const items = agenda(data, "0000-00-00", shiftISO(today, 3), today)
   const ideas = [...data.ideas].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned)).slice(0, 6)
   const brand = (id?: string) => data.brands.find((b) => b.id === id)
@@ -53,10 +54,11 @@ export function HomePage() {
           )}
         </header>
 
+        <InstallPrompt className="mb-4" />
         <StatGroup
           stats={[
             { label: "brands", value: loading ? "–" : data.brands.length, href: "/brands" },
-            { label: "due today", value: loading ? "–" : dueToday, href: "/content" },
+            { label: "posting today", value: loading ? "–" : dueToday, href: "/content" },
             { label: "scheduled", value: loading ? "–" : upcoming.length, href: "/calendar" },
           ]}
         />

@@ -1,6 +1,7 @@
 import { getData, newId, setData, type Data, type KeyDate, type Me } from "./store"
 import type { Brand, FieldValue, Idea, Piece, PlatformId, Post, Reminder } from "@/lib/types"
 import { FORMATS, PLATFORM_FIELDS, makePart, partsProgress } from "@/lib/content-schema"
+import { applyShared } from "@/lib/publishing"
 
 const COLORS = ["#a98bff", "#ff7a5c", "#3fb8a9", "#5b7cff", "#f5b82e", "#ff7fa8", "#55b8f5", "#8fcb5e"]
 
@@ -55,6 +56,8 @@ export function createPiece(init: Partial<Piece> = {}): Piece {
     progress: 0,
     platforms: [],
     parts: (FORMATS[format] ?? []).map((k) => makePart(k, newId("q"))),
+    caption: "",
+    hashtags: [],
     ...init,
   }
   setData((d) => ({ ...d, pieces: [piece, ...d.pieces] }))
@@ -80,18 +83,18 @@ export function pieceFromIdea(idea: Idea): Piece {
 }
 
 export function updatePiece(id: string, patch: Partial<Piece>) {
-  setData((d) => ({
-    ...d,
-    pieces: d.pieces.map((p) => {
-      if (p.id !== id) return p
-      const next = { ...p, ...patch }
-      return { ...next, progress: partsProgress(next.parts) }
-    }),
-    // keep post titles and brands in step with their piece
-    posts: patch.title !== undefined || patch.brandId !== undefined || patch.pillar !== undefined
-      ? d.posts.map((o) => (o.pieceId === id ? { ...o, title: patch.title ?? o.title, brandId: patch.brandId ?? o.brandId, pillar: patch.pillar ?? o.pillar } : o))
-      : d.posts,
-  }))
+  setData((d) => {
+    const old = d.pieces.find((p) => p.id === id)
+    if (!old) return d
+    const next = { ...old, ...patch }
+    const piece = { ...next, progress: partsProgress(next.parts) }
+    return {
+      ...d,
+      pieces: d.pieces.map((p) => (p.id === id ? piece : p)),
+      // shared caption, hashtags, cover, schedule, title and brand flow into every platform
+      posts: d.posts.map((o) => (o.pieceId === id ? applyShared(piece, o) : o)),
+    }
+  })
 }
 
 export function deletePiece(id: string) {
@@ -124,7 +127,7 @@ export const platformDefaults = (platform: PlatformId) => {
 
 export function addPlatform(pieceId: string, platform: PlatformId): Post {
   const p = getData().pieces.find((x) => x.id === pieceId)!
-  const post: Post = { id: newId("o"), pieceId, title: p.title, brandId: p.brandId, pillar: p.pillar, platform, date: "", status: "planned", fields: platformDefaults(platform) }
+  const post: Post = applyShared(p, { id: newId("o"), pieceId, title: p.title, brandId: p.brandId, pillar: p.pillar, platform, date: "", status: "planned", custom: {}, fields: platformDefaults(platform) })
   setData((d) => ({
     ...d,
     posts: [...d.posts, post],
@@ -133,18 +136,15 @@ export function addPlatform(pieceId: string, platform: PlatformId): Post {
   return post
 }
 
-/** Updates a post; copies its caption, hashtags and cover to the shared fields the cards read. */
+/** Updates one platform's post, then re-applies the piece's shared content where the post doesn't override it. */
 export function updatePost(id: string, patch: Partial<Post>) {
   setData((d) => ({
     ...d,
     posts: d.posts.map((o) => {
       if (o.id !== id) return o
-      const n = { ...o, ...patch }
-      const f = n.fields ?? {}
-      const caption = (f.caption || f.title || f.description) as string | undefined
-      const tags = (f.hashtags || f.tags) as string[] | undefined
-      const thumb = f.thumb as Post["cover"] | null | undefined
-      return { ...n, caption: caption || undefined, hashtags: tags?.length ? tags : undefined, cover: thumb ?? n.cover }
+      const n = { ...o, ...patch, custom: { ...o.custom, ...patch.custom } }
+      const piece = d.pieces.find((p) => p.id === o.pieceId)
+      return piece ? applyShared(piece, n) : n
     }),
   }))
 }
@@ -187,7 +187,7 @@ export function updateMe(patch: Partial<Me>) {
   setData((d) => ({ ...d, me: { ...d.me, ...patch } }))
 }
 
-/** Replaces everything with a backup made by exportData. Throws if the file is not a Loop backup. */
+/** Replaces everything with a backup made by exportData. Throws if the file is not a Loopee backup. */
 export function importData(json: string) {
   const parsed = JSON.parse(json) as Partial<Data>
   if (!Array.isArray(parsed.brands) || !Array.isArray(parsed.ideas) || !Array.isArray(parsed.pieces)) throw new Error("not a backup")
@@ -197,3 +197,19 @@ export function importData(json: string) {
 }
 
 export const exportData = () => JSON.stringify(getData(), null, 2)
+
+/* ---------- several at once ---------- */
+
+export function deleteIdeas(ids: string[]) {
+  const before = getData()
+  const set = new Set(ids)
+  setData((d) => ({ ...d, ideas: d.ideas.filter((i) => !set.has(i.id)) }))
+  return () => setData(() => before)
+}
+
+export function deletePieces(ids: string[]) {
+  const before = getData()
+  const set = new Set(ids)
+  setData((d) => ({ ...d, pieces: d.pieces.filter((p) => !set.has(p.id)), posts: d.posts.filter((o) => !set.has(o.pieceId)) }))
+  return () => setData(() => before)
+}

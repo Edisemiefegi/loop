@@ -1,4 +1,5 @@
-import { createBrowserRouter } from "react-router-dom"
+import { createBrowserRouter, Navigate } from "react-router-dom"
+import { RequireAuth, SignInRoute } from "@/features/auth/auth-gate"
 import { AppShell } from "@/components/layout/app-shell"
 import { BrandsPage } from "@/pages/brands-page"
 import { BrandPage } from "@/pages/brand-page"
@@ -10,9 +11,16 @@ import { IdeasPage } from "@/pages/ideas-page"
 import { IdeaPage } from "@/pages/idea-page"
 import { PiecePage } from "@/pages/piece-page"
 import { PlaceholderPage } from "@/pages/placeholder-page"
+import { LandingPage } from "@/pages/landing-page"
 import { ProfilePage } from "@/pages/profile-page"
 
 export const router = createBrowserRouter([
+  { path: "sign-in", element: <SignInRoute /> },
+  { path: "welcome", element: <LandingPage /> },
+  { path: "auth", element: <Navigate to="/sign-in" replace /> },
+  {
+    element: <RequireAuth />,
+    children: [
   {
     element: <AppShell />,
     children: [
@@ -28,6 +36,8 @@ export const router = createBrowserRouter([
       { path: "profile", element: <ProfilePage /> },
       { path: "components", element: <ComponentsPage /> },
       { path: "*", element: <PlaceholderPage title="Page not found" /> },
+    ],
+  },
     ],
   },
 ])

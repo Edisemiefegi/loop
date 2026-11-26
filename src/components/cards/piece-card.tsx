@@ -10,7 +10,7 @@ import type { Brand, Piece } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 export function PieceCard({ piece, brand, href = "#", className }: { piece: Piece; brand?: Brand; href?: string; className?: string }) {
-  const late = !!piece.due && isPast(piece.due) && piece.stage !== "Ready" && piece.stage !== "Posted"
+  const late = !!piece.publishDate && isPast(piece.publishDate) && piece.stage !== "Posted"
   return (
     <Link to={href} className={cn("flex min-w-0 flex-col rounded-3xl bg-card p-[7px] shadow-soft transition hover:-translate-y-0.5", className)}>
       <span className="relative block aspect-[16/10] overflow-hidden rounded-[18px]">
@@ -25,7 +25,7 @@ export function PieceCard({ piece, brand, href = "#", className }: { piece: Piec
         <span className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
           {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}
           <span>{piece.format}</span>
-          {piece.due ? <span className={cn(late && "text-destructive")}>{late ? "Late · " : "Due "}{dayLabel(piece.due)}</span> : null}
+          {piece.publishDate ? <span className={cn(late && "text-destructive")}>{late ? "Late · " : "Posts "}{dayLabel(piece.publishDate)}</span> : null}
         </span>
         <ProgressBar value={piece.progress} label="Parts filled" className="mt-1.5" />
       </span>

@@ -17,6 +17,10 @@ import { getData, resetData, useData, type Me } from "@/data/store"
 import { useAutosave } from "@/hooks/use-autosave"
 import { fileToMedia } from "@/lib/images"
 import { initials } from "@/lib/utils"
+import { AccountCard } from "@/features/auth/account-card"
+import { InstallPrompt } from "@/pwa/install-prompt"
+import { NotificationsCard } from "@/pwa/notifications-card"
+import { cloudEnabled } from "@/lib/supabase"
 
 const ROLES = ["Creator", "Social media manager", "Video editor", "Freelancer", "Agency", "Other"]
 
@@ -49,7 +53,7 @@ export function ProfilePage() {
       setMe(getData().me)
       toast("Backup restored.", { action: { label: "Undo", onClick: undo } })
     } catch {
-      toast.error("That file is not a Loop backup.")
+      toast.error("That file is not a Loopee backup.")
     }
   }
 
@@ -69,7 +73,16 @@ export function ProfilePage() {
         <p className="text-sm text-muted-foreground">{[me.role, `${counts.brands} brands`, `${counts.ideas} ideas`, `${counts.pieces} pieces`].filter(Boolean).join(" · ")}</p>
       </div>
 
-      <h2 className="mb-2.5 text-sm font-medium">About you</h2>
+      <h2 className="mb-2.5 text-sm font-medium">Account</h2>
+      <AccountCard />
+
+      <h2 className="mt-7 mb-2.5 text-sm font-medium">App and reminders</h2>
+      <div className="grid gap-3">
+        <InstallPrompt />
+        <NotificationsCard />
+      </div>
+
+      <h2 className="mt-7 mb-2.5 text-sm font-medium">About you</h2>
       <Card className="grid gap-4 p-4">
         <div className="grid gap-1.5">
           <span className="text-[12.5px] text-muted-foreground">Photo</span>
@@ -86,7 +99,7 @@ export function ProfilePage() {
           <TextField label="Name" value={me.name} onChange={(e) => set({ name: e.target.value })} placeholder="Shown in the greeting" autoComplete="name" />
           <SelectField label="What you do" placeholder="Choose" value={me.role} onChange={(e) => set({ role: e.target.value })} options={ROLES} />
         </div>
-        <TextField label="Email" type="email" value={me.email} onChange={(e) => set({ email: e.target.value })} hint="Not used yet. It becomes your sign-in when accounts arrive." autoComplete="email" />
+        {cloudEnabled ? null : <TextField label="Email" type="email" value={me.email} onChange={(e) => set({ email: e.target.value })} hint="Not used yet. It becomes your sign-in when accounts arrive." autoComplete="email" />}
         <TextAreaField label="About" value={me.bio} onChange={(e) => set({ bio: e.target.value })} placeholder="A line about you or your studio" />
       </Card>
 
@@ -104,21 +117,21 @@ export function ProfilePage() {
 
       <h2 className="mt-7 mb-2.5 text-sm font-medium">Your data</h2>
       <Card className="grid gap-3 p-4">
-        <p className="text-sm text-muted-foreground">Everything is saved in this browser only. Download a backup now and then, so clearing your browser doesn't lose your work.</p>
+        <p className="text-sm text-muted-foreground">{cloudEnabled ? "Your work saves to your account. A backup file is still handy to keep." : "Everything is saved in this browser only. Download a backup now and then, so clearing your browser doesn't lose your work."}</p>
         <div className="flex flex-wrap gap-2.5">
           <Button variant="outline" onClick={download}><Download />Download backup</Button>
           <Button variant="outline" onClick={() => file.current?.click()}><Upload />Restore a backup</Button>
           <input ref={file} type="file" accept="application/json,.json" className="sr-only" aria-label="Backup file" onChange={(e) => { restore(e.target.files?.[0]); e.target.value = "" }} />
-          <Button variant="destructive" onClick={() => setResetting(true)}><RotateCcw />Start again with the sample</Button>
+          <Button variant="destructive" onClick={() => setResetting(true)}><RotateCcw />Clear everything</Button>
         </div>
       </Card>
 
       <Panel
         open={resetting}
         onOpenChange={setResetting}
-        title="Start again?"
-        description="This replaces your brands, ideas, pieces and reminders in this browser with the sample. Download a backup first if you want to keep them."
-        footer={<><Button variant="outline" onClick={() => setResetting(false)}>Keep my work</Button><Button variant="destructive" onClick={() => { const keep = stored; resetData(); updateMe(keep); setResetting(false); toast("Sample loaded.") }}>Replace with sample</Button></>}
+        title="Clear everything?"
+        description="This deletes your brands, ideas, pieces, posts and reminders, here and in your account. Your profile stays. Download a backup first if you might want them back."
+        footer={<><Button variant="outline" onClick={() => setResetting(false)}>Keep my work</Button><Button variant="destructive" onClick={() => { const keep = stored; resetData(); updateMe(keep); setResetting(false); toast("Everything cleared.") }}>Clear everything</Button></>}
       >
         <span />
       </Panel>

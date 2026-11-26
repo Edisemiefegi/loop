@@ -144,3 +144,16 @@
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
 }
+
+/* Calendar: the strip starts shifted by the days moved, then glides into place. */
+@keyframes cal-slide {
+  from { transform: translateX(var(--cal-from, 0)); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Landing page motion */
+@keyframes loop-draw { from { stroke-dashoffset: var(--len, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes loop-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+@keyframes loop-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes loop-dot { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes loop-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

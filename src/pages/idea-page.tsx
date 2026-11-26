@@ -18,6 +18,10 @@ import { useAutosave } from "@/hooks/use-autosave"
 import { FORMATS } from "@/lib/content-schema"
 import { filesToMedia } from "@/lib/images"
 import { describeLink, findUrl } from "@/lib/links"
+import { fetchLinkDetails } from "@/lib/link-details"
+import { LinkViewer } from "@/components/media/link-viewer"
+import { openViewer } from "@/components/media/viewer"
+import { Spinner } from "@/components/feedback/spinner"
 import { PLATFORMS } from "@/lib/platforms"
 import { IDEA_KINDS, type Idea, type PlatformId } from "@/lib/types"
 
@@ -37,6 +41,8 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
   const [idea, setIdea] = useState<Idea>(initial)
   const [linkText, setLinkText] = useState(initial.link?.url ?? "")
   const [uploading, setUploading] = useState(false)
+  const [reading, setReading] = useState(false)
+  const [frame, setFrame] = useState<boolean | undefined>(undefined)
   const brands = useData((d) => d.brands)
   const pieces = useData((d) => d.pieces.filter((p) => p.ideaId === initial.id))
   const save = useAutosave(idea, (v) => { if (!isNew) saveIdea(v) })
@@ -51,6 +57,20 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
     if (!l) return toast.error("That does not look like a link.")
     set({ link: l, kind: idea.kind === "Concept" && !idea.body ? "Reference" : idea.kind })
     setLinkText(l.url)
+    // fill in what's empty from the link's own details
+    setReading(true)
+    void fetchLinkDetails(l.url).then((d) => {
+      setReading(false)
+      if (!d.fromServer) return
+      setFrame(d.frameable)
+      setIdea((i) => (i.link?.url !== l.url ? i : {
+        ...i,
+        title: i.title || d.title || "",
+        body: i.body || [d.description, d.hashtags.length && !d.description?.includes("#") ? d.hashtags.map((t) => `#${t}`).join(" ") : ""].filter(Boolean).join("\n\n"),
+        cover: i.cover ?? (d.thumbnail ? { url: d.thumbnail, width: 1280, height: l.source === "TikTok" ? 2276 : 720 } : undefined),
+        link: { ...i.link!, url: d.url || i.link!.url, author: d.author || i.link!.author },
+      }))
+    })
   }
   const addImages = async (files: File[]) => {
     setUploading(true)
@@ -122,6 +142,8 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
             className="h-12 min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground"
           />
         </label>
+        {reading ? <p className="flex items-center gap-2 text-[13px] text-muted-foreground"><Spinner className="size-4" />Reading the link's details…</p> : null}
+        {idea.link ? <LinkViewer url={idea.link.url} frameable={frame} thumbnail={idea.cover?.url} title={idea.title} /> : null}
         {idea.link ? (
           <div className="flex items-center gap-3 rounded-2xl bg-muted p-2.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-card"><Link2 className="size-5" /></span>
@@ -137,7 +159,7 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
           <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2">
             {idea.images.map((m, i) => (
               <span key={i} className="relative aspect-square overflow-hidden rounded-2xl">
-                <Media media={m} />
+                <button type="button" aria-label="View image" className="absolute inset-0" onClick={() => openViewer({ media: m })}><Media media={m} /></button>
                 <button type="button" aria-label="Remove image" onClick={() => set({ images: idea.images!.filter((_, j) => j !== i) })} className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-black/55 text-white"><X className="size-3.5" /></button>
               </span>
             ))}

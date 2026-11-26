@@ -1,4 +1,5 @@
-import { ExternalLink, Plus, X } from "lucide-react"
+import { Eye, Plus, X } from "lucide-react"
+import { openViewer } from "@/components/media/viewer"
 import { Card } from "@/components/ui/card"
 import { Media } from "@/components/ui/media"
 import { DropZone } from "@/components/forms/drop-zone"
@@ -57,7 +58,7 @@ export function PartEditor({ part, onChange, onRemove }: PartEditorProps) {
               ) : null}
               <input aria-label={`${part.name} ${i + 1}`} value={it.t} onChange={(e) => setItem(i, { t: e.target.value })} placeholder={part.type === "links" ? "Paste a link or file name" : "Add a line"} className={box} />
               {part.type === "links" && /^https?:\/\//.test(it.t) ? (
-                <a href={it.t} target="_blank" rel="noopener noreferrer" aria-label="Open link" className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted"><ExternalLink className="size-4" /></a>
+                <button type="button" aria-label="View here" title="View here" onClick={() => openViewer({ url: it.t })} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted"><Eye className="size-4" /></button>
               ) : null}
               <button type="button" aria-label="Remove line" onClick={() => removeItem(i)} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted"><X className="size-4" /></button>
             </div>
@@ -86,7 +87,7 @@ export function PartEditor({ part, onChange, onRemove }: PartEditorProps) {
             <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2">
               {part.items.map((it, i) => (
                 <span key={it.id} className="relative aspect-square overflow-hidden rounded-2xl">
-                  <Media media={it.media} />
+                  <button type="button" aria-label="View image" className="absolute inset-0" onClick={() => it.media && openViewer({ media: it.media })}><Media media={it.media} /></button>
                   <button type="button" aria-label="Remove image" onClick={() => removeItem(i)} className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-black/55 text-white"><X className="size-3.5" /></button>
                 </span>
               ))}
