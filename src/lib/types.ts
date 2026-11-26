@@ -1,0 +1,146 @@
+export type PlatformId =
+  | "youtube" | "shorts" | "tiktok" | "instagram" | "linkedin"
+  | "x" | "threads" | "facebook" | "pinterest" | "newsletter"
+
+export type Stage = "Planning" | "Filming" | "Editing" | "Feedback" | "Ready" | "Posted"
+export const STAGES: Stage[] = ["Planning", "Filming", "Editing", "Feedback", "Ready", "Posted"]
+
+export type IdeaKind = "Script" | "Concept" | "Caption" | "Hook" | "Trend" | "Reference" | "Other"
+export const IDEA_KINDS: IdeaKind[] = ["Script", "Concept", "Caption", "Hook", "Trend", "Reference", "Other"]
+
+export type PostStatus = "planned" | "scheduled" | "posted" | "skipped"
+
+export interface Media {
+  url: string
+  width: number
+  height: number
+  alt?: string
+}
+
+export interface Pillar { id: string; name: string; target: number; about: string; angles: string }
+export interface AudienceGroup { id: string; name: string; who: string; wants: string; worries: string; where: string }
+export interface Channel { id: string; platform: PlatformId; handle: string; perWeek: number; time: string; goal: string; tags: string }
+export interface Offer { id: string; name: string; what: string; cta: string; url: string }
+export interface Goal { id: string; what: string; now: number; target: number; by: string }
+export interface TagSet { id: string; name: string; tags: string }
+export interface Contact { id: string; name: string; role: string; reach: string; approves: boolean }
+export interface Inspiration { id: string; url: string; note: string }
+export interface BrandLink { id: string; name: string; url: string }
+
+export interface BrandProfile {
+  story: { mission: string; promise: string; different: string }
+  people: AudienceGroup[]
+  voice: { casual: number; playful: number; bold: number; expert: number; energy: number }
+  say: string
+  never: string
+  sample: string
+  pillars: Pillar[]
+  palette: string[]
+  fonts: string
+  look: string
+  mood: Media[]
+  channels: Channel[]
+  offers: Offer[]
+  goals: Goal[]
+  tagsets: TagSet[]
+  contacts: Contact[]
+  inspo: Inspiration[]
+  rules: string
+  links: BrandLink[]
+}
+
+export interface Brand extends Partial<BrandProfile> {
+  id: string
+  name: string
+  color: string
+  line?: string
+  handle?: string
+  logo?: Media
+  cover?: Media
+  /** Short label under the brand tile. */
+  pillar?: string
+}
+
+export interface Idea {
+  id: string
+  title: string
+  body?: string
+  kind: IdeaKind
+  brandId?: string
+  createdAt?: string
+  pinned?: boolean
+  inProgress?: boolean
+  cover?: Media
+  link?: { url: string; source: string; author?: string; playable?: boolean }
+  images?: Media[]
+  platform?: PlatformId
+  format?: string
+  pillar?: string
+}
+
+export type PartType = "text" | "list" | "blocks" | "images" | "links"
+
+export interface PartItem {
+  id: string
+  t: string
+  b?: string
+  done?: boolean
+  media?: Media
+}
+
+export interface Part {
+  id: string
+  kind: string
+  name: string
+  type: PartType
+  text: string
+  items: PartItem[]
+}
+
+export interface Piece {
+  id: string
+  title: string
+  brandId?: string
+  format: string
+  pillar?: string
+  stage: Stage
+  due?: string
+  progress: number
+  platforms: PlatformId[]
+  cover?: Media
+  ideaId?: string
+  goal?: string
+  start?: string
+  series?: string
+  campaign?: string
+  parts?: Part[]
+  lesson?: string
+}
+
+export interface Post {
+  id: string
+  pieceId: string
+  title: string
+  brandId?: string
+  platform: PlatformId
+  date: string
+  time?: string
+  status: PostStatus
+  pillar?: string
+  caption?: string
+  hashtags?: string[]
+  cover?: Media
+  url?: string
+  /** Platform-specific answers, keyed by field id from PLATFORM_FIELDS. */
+  fields?: Record<string, FieldValue>
+}
+
+export type FieldValue = string | boolean | string[] | Media | null
+
+export interface Reminder {
+  id: string
+  text: string
+  date: string
+  time?: string
+  done?: boolean
+}

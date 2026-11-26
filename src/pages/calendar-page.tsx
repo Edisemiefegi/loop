@@ -1,0 +1,62 @@
+import { useState } from "react"
+import { format, parseISO } from "date-fns"
+import { Plus } from "lucide-react"
+import { PostCard, PostCardSkeleton } from "@/components/cards/post-card"
+import { ReminderRowSkeleton } from "@/components/cards/reminder-row"
+import { CalendarCard, CalendarCardSkeleton, type CalendarMode } from "@/components/calendar/calendar-card"
+import { EmptyState } from "@/components/feedback/empty-state"
+import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/ui/page-header"
+import { matchPost, useFilters } from "@/data/filters"
+import { useData } from "@/data/store"
+import { useInitialLoad } from "@/data/use-initial-load"
+import { AgendaList } from "@/features/agenda/agenda-list"
+import { FilterButton } from "@/features/filters/filter-panel"
+import { openReminder } from "@/features/reminders/reminder-panel"
+import { agenda } from "@/lib/agenda"
+import { todayISO } from "@/lib/dates"
+
+export function CalendarPage() {
+  const { loading } = useInitialLoad()
+  const f = useFilters()
+  const data = useData((d) => d)
+  const [day, setDay] = useState(todayISO())
+  const [mode, setMode] = useState<CalendarMode>("week")
+  const today = todayISO()
+  const posts = data.posts.filter((o) => o.status !== "skipped" && matchPost(o, data.pieces.find((p) => p.id === o.pieceId), f))
+  const all = agenda(data, "0000-00-00", "9999-12-31", today, f.brand)
+  const dots: Record<string, string[]> = {}
+  posts.forEach((o) => (dots[o.date] ??= []).push(data.brands.find((b) => b.id === o.brandId)?.color ?? "#999"))
+  all.forEach((a) => (dots[a.date] ??= []).push("var(--foreground)"))
+  const dayPosts = posts.filter((o) => o.date === day).sort((a, b) => (a.time ?? "").localeCompare(b.time ?? ""))
+  const dayItems = all.filter((a) => a.date === day)
+  const count = dayPosts.length + dayItems.length
+
+  return (
+    <>
+      <PageHeader title="Calendar" actions={<FilterButton keys={["brand", "platform", "format", "pillar", "stage"]} />} />
+      <div className="grid items-start gap-x-8 lg:grid-cols-[400px_1fr]">
+        <div className="grid gap-3 lg:sticky lg:top-6">
+          {loading ? <CalendarCardSkeleton /> : <CalendarCard selected={day} onSelect={setDay} mode={mode} onModeChange={setMode} dots={dots} weekStartsOn={data.me.weekStart === "sunday" ? 0 : 1} />}
+          <Button variant="outline" block onClick={() => openReminder(undefined, day)}><Plus />Set reminder</Button>
+        </div>
+        <section aria-live="polite" className="mt-7 grid content-start gap-3 lg:mt-0">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-[17px] font-semibold tracking-tight">{format(parseISO(day), "EEEE d MMMM")}</h2>
+            {!loading && count ? <span className="text-[13px] text-muted-foreground">{count} {count === 1 ? "item" : "items"}</span> : null}
+          </div>
+          {loading ? (
+            <><ReminderRowSkeleton /><PostCardSkeleton shape="wide" /></>
+          ) : count ? (
+            <>
+              {dayItems.length ? <AgendaList items={dayItems} /> : null}
+              {dayPosts.map((o) => <PostCard key={o.id} post={o} brand={data.brands.find((b) => b.id === o.brandId)} shape="wide" detailed href={`/content/${o.pieceId}?platform=${o.platform}`} />)}
+            </>
+          ) : (
+            <EmptyState title="Nothing on this day" description="Pick a day with a dot, or set a reminder." />
+          )}
+        </section>
+      </div>
+    </>
+  )
+}

@@ -1,0 +1,67 @@
+import { Link } from "react-router-dom"
+import { CalendarDays, Copy } from "lucide-react"
+import { toast } from "sonner"
+import { Media } from "@/components/ui/media"
+import { OverlayTag } from "@/components/ui/overlay-tag"
+import { PlatformBadge } from "@/components/ui/platform-badge"
+import { BrandDot } from "@/components/ui/brand-dot"
+import { Skeleton } from "@/components/ui/skeleton"
+import { whenLabel } from "@/lib/dates"
+import type { Brand, Post } from "@/lib/types"
+import { cn } from "@/lib/utils"
+
+const STATUS = { planned: "Planned", scheduled: "Scheduled", posted: "Posted", skipped: "Skipped" }
+
+interface PostCardProps {
+  post: Post
+  brand?: Brand
+  /** "tall" for rails on Home, "wide" for lists like the calendar day. */
+  shape?: "tall" | "wide"
+  /** Show caption, hashtags and a copy button. */
+  detailed?: boolean
+  href?: string
+  className?: string
+}
+
+export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className }: PostCardProps) {
+  const tags = (post.hashtags ?? []).map((t) => `#${t.replace(/\s+/g, "")}`).join(" ")
+  return (
+    <article className={cn("flex min-w-0 flex-col rounded-3xl bg-card p-[7px] shadow-soft", className)}>
+      <Link to={href} className={cn("relative block overflow-hidden rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")}>
+        <Media media={post.cover} fallbackColor={brand?.color} fallbackText={post.title} />
+        <OverlayTag className="absolute top-2.5 left-2.5">{post.pillar ?? brand?.name}</OverlayTag>
+        <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />
+        <OverlayTag className="absolute bottom-2.5 left-2.5"><CalendarDays />{whenLabel(post.date, post.time)}</OverlayTag>
+      </Link>
+      <div className="grid gap-1 px-2 pt-3 pb-1.5">
+        <Link to={href} className="leading-snug font-semibold">{post.title}</Link>
+        {post.caption ? <p className="line-clamp-2 text-[13px] text-muted-foreground">{post.caption}</p> : null}
+        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
+          {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}
+          <span>{STATUS[post.status]}</span>
+          {!detailed && tags ? <span className="truncate">{tags}</span> : null}
+        </div>
+        {detailed && tags ? (
+          <div className="mt-1 flex items-center gap-2 text-[13.5px]">
+            <span className="flex-1">{tags}</span>
+            <button type="button" aria-label="Copy hashtags" className="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted" onClick={() => navigator.clipboard.writeText(tags).then(() => toast("Hashtags copied."), () => toast.error("Copy is blocked here."))}>
+              <Copy className="size-4" />
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </article>
+  )
+}
+
+export function PostCardSkeleton({ shape = "tall", className }: { shape?: "tall" | "wide"; className?: string }) {
+  return (
+    <div aria-hidden className={cn("rounded-3xl bg-card p-[7px] shadow-soft", className)}>
+      <Skeleton className={cn("rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")} />
+      <div className="grid gap-2 px-2 pt-3 pb-2">
+        <Skeleton className="h-4 w-3/4 rounded-full" />
+        <Skeleton className="h-3 w-1/2 rounded-full" />
+      </div>
+    </div>
+  )
+}
