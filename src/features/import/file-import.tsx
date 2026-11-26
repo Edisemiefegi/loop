@@ -6,10 +6,10 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Panel } from "@/components/ui/panel"
 import { Spinner } from "@/components/feedback/spinner"
-import { SelectField, TextAreaField } from "@/components/forms/inputs"
+import { SelectField } from "@/components/forms/inputs"
 import { addPlatform, addBrand, createPiece } from "@/data/actions"
 import { getData, useData } from "@/data/store"
-import { FIELD_LABELS, readImportFile, rowsToItems, TEMPLATE_CSV, textToItems, type Field, type ImportItem, type Parsed } from "@/lib/content-import"
+import { FIELD_LABELS, readImportFile, rowsToItems, TEMPLATE_CSV, type Field, type ImportItem, type Parsed } from "@/lib/content-import"
 import { FORMATS, makePart } from "@/lib/content-schema"
 import { newId } from "@/data/store"
 import { PLATFORMS } from "@/lib/platforms"
@@ -56,10 +56,9 @@ export function FileImport({ open }: { open: boolean }) {
   const [over, setOver] = useState(false)
   const [parsed, setParsed] = useState<Parsed | null>(null)
   const [items, setItems] = useState<ImportItem[]>([])
-  const [pasted, setPasted] = useState("")
   const [brandId, setBrandId] = useState("")
 
-  const reset = () => { setParsed(null); setItems([]); setPasted(""); setBusy(false) }
+  const reset = () => { setParsed(null); setItems([]); setBusy(false) }
   const load = async (file?: File) => {
     if (!file) return
     setBusy(true)
@@ -68,7 +67,7 @@ export function FileImport({ open }: { open: boolean }) {
       setParsed(p)
       const found = p.kind === "table" ? rowsToItems(p.rows, p.headerIndex, p.mapping) : p.items
       setItems(found)
-      if (!found.length) toast("No content found in that file. Try the template, or paste the text.")
+      if (!found.length) toast("No content found in that file. Try the template.")
     } catch {
       toast.error("That file couldn't be read. Try CSV, Excel or a PDF with selectable text.")
     }
@@ -107,8 +106,6 @@ export function FileImport({ open }: { open: boolean }) {
       className="md:w-[720px]"
       footer={items.length ? (
         <><Button variant="outline" onClick={reset}>Start over</Button><Button onClick={create} disabled={!chosen.length}><Upload />Create {chosen.length} {chosen.length === 1 ? "piece" : "pieces"}</Button></>
-      ) : pasted.trim() ? (
-        <Button onClick={() => { const found = textToItems(pasted); setParsed({ kind: "text", items: found, fileName: "Pasted text" }); setItems(found); if (!found.length) toast("No content found in that text.") }}>Read text</Button>
       ) : undefined}
     >
       {!items.length ? (
@@ -125,7 +122,6 @@ export function FileImport({ open }: { open: boolean }) {
             <span>CSV, Excel, Google Sheets export, PDF or text</span>
             <input id={inputId} type="file" accept={ACCEPT} className="sr-only" onChange={(e) => { void load(e.target.files?.[0]); e.target.value = "" }} />
           </label>
-          <TextAreaField label="Or paste a calendar or list of posts" value={pasted} onChange={(e) => setPasted(e.target.value)} rows={4} placeholder={"Mon 1 Dec – TikTok – Cut faster without jump cuts\nCaption: Three cuts. One faster story. #videoediting\n\nWed 3 Dec – Instagram – Weekend cinnamon rolls"} />
           <p className="text-[13px] text-muted-foreground">
             Best results come from a spreadsheet with one post per row.{" "}
             <button type="button" onClick={template} className="font-medium text-foreground underline underline-offset-2">Download the template</button>{" "}

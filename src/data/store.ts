@@ -19,6 +19,8 @@ export interface Me {
   timeZone?: string
   /** Set when the person closes the Get started checklist on Home. */
   hideGettingStarted?: boolean
+  /** Set once the welcome tour has been finished or skipped. */
+  tourDone?: boolean
 }
 export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
 

@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom"
 import { createPiece } from "@/data/actions"
 import { ImportPanel, openImport } from "@/features/import/import-panel"
 import { Viewer } from "@/components/media/viewer"
+import { ProductTour } from "@/features/onboarding/product-tour"
 import { BottomNav } from "./bottom-nav"
 import { CreateMenu, type CreateKind } from "./create-menu"
 import { ReminderPanel, openReminder } from "@/features/reminders/reminder-panel"
@@ -30,6 +31,7 @@ export function AppShell() {
       <ReminderPanel />
       <ImportPanel />
       <Viewer />
+      <ProductTour />
     </div>
   )
 }

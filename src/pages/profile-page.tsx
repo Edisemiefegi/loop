@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useTheme } from "next-themes"
-import { ArrowLeft, Download, RotateCcw, Upload, X } from "lucide-react"
+import { ArrowLeft, Download, RotateCcw, Sparkles, Upload, X } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -18,8 +18,10 @@ import { useAutosave } from "@/hooks/use-autosave"
 import { fileToMedia } from "@/lib/images"
 import { initials } from "@/lib/utils"
 import { AccountCard } from "@/features/auth/account-card"
+import { DeleteAccount } from "@/features/auth/delete-account"
 import { InstallPrompt } from "@/pwa/install-prompt"
 import { NotificationsCard } from "@/pwa/notifications-card"
+import { startProductTour } from "@/features/onboarding/product-tour"
 import { cloudEnabled } from "@/lib/supabase"
 
 const ROLES = ["Creator", "Social media manager", "Video editor", "Freelancer", "Agency", "Other"]
@@ -78,6 +80,10 @@ export function ProfilePage() {
 
       <h2 className="mt-7 mb-2.5 text-sm font-medium">App and reminders</h2>
       <div className="grid gap-3">
+        <button type="button" onClick={startProductTour} className="flex items-center gap-3 rounded-3xl bg-card p-4 text-left shadow-soft hover:bg-muted">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted"><Sparkles className="size-5" /></span>
+          <span className="grid flex-1 text-sm"><b className="font-medium">Take the tour</b><span className="text-muted-foreground">A 30-second look around Loopee.</span></span>
+        </button>
         <InstallPrompt />
         <NotificationsCard />
       </div>
@@ -125,6 +131,9 @@ export function ProfilePage() {
           <Button variant="destructive" onClick={() => setResetting(true)}><RotateCcw />Clear everything</Button>
         </div>
       </Card>
+
+      <h2 className="mt-7 mb-2.5 text-sm font-medium text-destructive">Danger zone</h2>
+      <DeleteAccount />
 
       <Panel
         open={resetting}

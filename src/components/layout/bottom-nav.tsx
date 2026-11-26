@@ -23,6 +23,7 @@ export function BottomNav({ onCreate }: { onCreate: () => void }) {
             to={to}
             end={end}
             aria-label={label}
+            data-tour-guide={`nav-${label.toLowerCase()}`}
             title={label}
             className={({ isActive }) =>
               cn(
@@ -35,7 +36,7 @@ export function BottomNav({ onCreate }: { onCreate: () => void }) {
           </NavLink>
         ))}
       </div>
-      <button type="button" aria-label="Create something new" onClick={onCreate} className={cn("grid size-[60px] place-items-center rounded-full transition active:scale-95", glass)}>
+      <button type="button" aria-label="Create something new" data-tour-guide="nav-create" onClick={onCreate} className={cn("grid size-[60px] place-items-center rounded-full transition active:scale-95", glass)}>
         <Plus className="size-6" strokeWidth={1.8} />
       </button>
     </nav>

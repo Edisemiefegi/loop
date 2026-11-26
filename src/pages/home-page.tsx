@@ -45,12 +45,12 @@ export function HomePage() {
   return (
     <div className="grid gap-x-10 lg:grid-cols-[1fr_1.15fr]">
       <div className="min-w-0">
-        <header className="mt-2 mb-5 flex items-start justify-between gap-3">
+        <header data-tour-guide="home-hello" className="mt-2 mb-5 flex items-start justify-between gap-3">
           <div>
             <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{greeting()}{data.me.name ? `, ${data.me.name.split(" ")[0]}` : ""}!</h1>
             <p className="mt-1.5 text-sm text-muted-foreground">Today, {format(new Date(), "EEEE d MMMM")}</p>
           </div>
-          <Link to="/profile" aria-label="Your profile and settings" title="Your profile" className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-primary text-[15px] font-semibold text-primary-foreground shadow-soft ring-2 ring-card transition active:scale-95">
+          <Link to="/profile" data-tour-guide="profile" aria-label="Your profile and settings" title="Your profile" className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-primary text-[15px] font-semibold text-primary-foreground shadow-soft ring-2 ring-card transition active:scale-95">
             {data.me.avatar ? <Media media={data.me.avatar} className="absolute inset-0" /> : data.me.name.trim() ? initials(data.me.name) : <UserRound className="size-5" />}
           </Link>
         </header>

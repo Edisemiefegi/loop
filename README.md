@@ -54,3 +54,8 @@ Icons are generated from `public/logo.svg` with `npx pwa-assets-generator`.
 3. Deploy the function: `npx supabase functions deploy send-reminders --no-verify-jwt --project-ref <project-id>`
 4. Open `supabase/migrations/0004_schedule.sql`, replace `<project-ref>` and `<cron-secret>` (from `supabase/functions.env`), and run it in the SQL editor. It runs the function every minute.
 5. In Loopee, open your profile and tap **Turn on reminders** on each device. On iPhone, add Loopee to the home screen first (iOS 16.4 or later).
+
+## Deleting accounts
+
+Deploy the function that lets people delete their own account (it uses Supabase's built-in admin key, so nothing else to set):
+`npx supabase functions deploy delete-account --project-ref <project-id>`
