@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { useKeepSelectedVisible } from "@/hooks/use-keep-selected-visible"
 
 interface PillTabsProps<T extends string> {
   label: string
@@ -10,8 +11,9 @@ interface PillTabsProps<T extends string> {
 
 /** Tabs inside one white pill, e.g. Upcoming 4 · Drafts 2 · Feed view. */
 export function PillTabs<T extends string>({ label, tabs, value, onChange, className }: PillTabsProps<T>) {
+  const ref = useKeepSelectedVisible<HTMLDivElement>(value)
   return (
-    <div role="tablist" aria-label={label} className={cn("no-scrollbar mx-auto flex w-max max-w-full gap-1 overflow-x-auto rounded-full bg-card p-1.5 shadow-soft", className)}>
+    <div ref={ref} role="tablist" aria-label={label} className={cn("no-scrollbar mx-auto flex w-max max-w-full gap-1 overflow-x-auto rounded-full bg-card p-1.5 shadow-soft", className)}>
       {tabs.map((t) => {
         const on = t.value === value
         return (

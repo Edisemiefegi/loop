@@ -1,6 +1,7 @@
-import { MoreHorizontal, Plus } from "lucide-react"
-import { Link, useNavigate } from "react-router-dom"
+import { Plus, UserRound } from "lucide-react"
+import { Link } from "react-router-dom"
 import { Media } from "@/components/ui/media"
+import { initials } from "@/lib/utils"
 import { InstallPrompt } from "@/pwa/install-prompt"
 import { format } from "date-fns"
 import { BrandTile, BrandTileSkeleton } from "@/components/cards/brand-tile"
@@ -10,7 +11,6 @@ import { ReminderRowSkeleton } from "@/components/cards/reminder-row"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { ErrorState } from "@/components/feedback/error-state"
 import { Rail, TileRow } from "@/components/layout/grids"
-import { IconButton } from "@/components/ui/icon-button"
 import { SectionHeader } from "@/components/ui/section-header"
 import { StatGroup } from "@/components/ui/stat-group"
 import { buttonVariants } from "@/components/ui/button"
@@ -28,7 +28,6 @@ const greeting = () => {
 
 export function HomePage() {
   const { loading, error, retry } = useInitialLoad()
-  const navigate = useNavigate()
   const data = useData((d) => d)
   const today = todayISO()
   const upcoming = data.posts.filter((p) => p.date >= today && p.status !== "posted" && p.status !== "skipped").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))
@@ -47,11 +46,9 @@ export function HomePage() {
             <h1 className="text-[28px] leading-tight font-semibold tracking-tight">{greeting()}{data.me.name ? `, ${data.me.name.split(" ")[0]}` : ""}!</h1>
             <p className="mt-1.5 text-sm text-muted-foreground">Today, {format(new Date(), "EEEE d MMMM")}</p>
           </div>
-          {data.me.avatar ? (
-            <Link to="/profile" aria-label="Your profile and settings" className="relative size-11 shrink-0 overflow-hidden rounded-full shadow-soft"><Media media={data.me.avatar} /></Link>
-          ) : (
-            <IconButton label="Your profile and settings" icon={<MoreHorizontal />} onClick={() => navigate("/profile")} />
-          )}
+          <Link to="/profile" aria-label="Your profile and settings" title="Your profile" className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-primary text-[15px] font-semibold text-primary-foreground shadow-soft ring-2 ring-card transition active:scale-95">
+            {data.me.avatar ? <Media media={data.me.avatar} className="absolute inset-0" /> : data.me.name.trim() ? initials(data.me.name) : <UserRound className="size-5" />}
+          </Link>
         </header>
 
         <InstallPrompt className="mb-4" />

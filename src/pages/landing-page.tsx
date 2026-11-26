@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Bell, CalendarDays, Clapperboard, FileOutput, Lightbulb, Play, Share, Smartphone, Sparkles, SquarePlus, Users, WifiOff } from "lucide-react"
+import { ArrowRight, Bell, Menu, X, CalendarDays, Clapperboard, FileOutput, Lightbulb, Play, Share, Smartphone, Sparkles, SquarePlus, Users, WifiOff } from "lucide-react"
 import { Logo, LogoMark } from "@/components/brand/logo"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -12,7 +13,7 @@ const LOOP_PATH = "M120 230C120 120 230 70 340 120C450 170 470 300 580 300C690 3
 
 function FloatCard({ className, style, children }: { className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
   return (
-    <div className={cn("absolute rounded-3xl bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/.05),0_20px_50px_rgb(0_0_0/.12)] motion-safe:animate-[loop-float_7s_ease-in-out_infinite]", className)} style={style}>
+    <div className={cn("absolute rounded-[28px] bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/.05),0_20px_50px_rgb(0_0_0/.12)] motion-safe:animate-[loop-float_7s_ease-in-out_infinite]", className)} style={style}>
       {children}
     </div>
   )
@@ -54,7 +55,7 @@ function Hero() {
           </svg>
 
           <FloatCard className="top-[6%] left-[2%] w-44" style={{ ["--r" as string]: "-4deg" }}>
-            <div className="relative grid aspect-[4/3] place-items-center rounded-2xl bg-[linear-gradient(150deg,#3d3b66,#23243a)] text-white"><span className="grid size-9 place-items-center rounded-full bg-white/90 text-neutral-900"><Play className="ml-0.5 size-4 fill-current" /></span><span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/50 px-2 py-0.5 text-[10px]">TikTok</span></div>
+            <div className="relative grid aspect-[4/3] place-items-center rounded-[16px] bg-[linear-gradient(150deg,#3d3b66,#23243a)] text-white"><span className="grid size-9 place-items-center rounded-full bg-white/90 text-neutral-900"><Play className="ml-0.5 size-4 fill-current" /></span><span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/50 px-2 py-0.5 text-[10px]">TikTok</span></div>
             <p className="mt-2 px-1 text-[11px] text-muted-foreground"><span className="rounded-full bg-muted px-2 py-0.5 font-medium text-foreground">Reference</span></p>
             <p className="px-1 pt-1 text-[13px] leading-snug font-semibold">Cut on the breath, like this</p>
           </FloatCard>
@@ -62,7 +63,7 @@ function Hero() {
           <FloatCard className="top-[2%] right-[2%] w-48 [animation-delay:-2s]" style={{ ["--r" as string]: "3deg" }}>
             <p className="text-[11px] text-muted-foreground">Posting to</p>
             <div className="mt-1.5 flex flex-wrap gap-1">{["TikTok", "Reels", "Shorts"].map((p) => <span key={p} className="rounded-full bg-primary px-2 py-0.5 text-[10.5px] text-primary-foreground">{p}</span>)}</div>
-            <p className="mt-2.5 rounded-xl bg-muted p-2 text-[11.5px]">First tray at seven. Come early. <span className="text-muted-foreground">#freshbread</span></p>
+            <p className="mt-2.5 rounded-[16px] bg-muted p-2 text-[11.5px]">First tray at seven. Come early. <span className="text-muted-foreground">#freshbread</span></p>
             <div className="mt-1.5 flex gap-1 text-[9.5px] text-muted-foreground"><span>TT 34/2200</span><span>·</span><span>IG 34/2200</span></div>
           </FloatCard>
 
@@ -219,6 +220,13 @@ const FAQ = [
 ]
 
 export function LandingPage() {
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    if (!menu) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false) }
+    addEventListener("keydown", onKey)
+    return () => removeEventListener("keydown", onKey)
+  }, [menu])
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-transparent bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
@@ -231,10 +239,37 @@ export function LandingPage() {
             <a href="#faq" className="hover:text-foreground">FAQ</a>
           </div>
           <div className="ml-auto flex items-center gap-2 md:ml-0">
-            <Link to="/sign-in" className={buttonVariants({ size: "sm", variant: "ghost" })}>Sign in</Link>
+            <Link to="/sign-in" className={cn(buttonVariants({ size: "sm", variant: "ghost" }), "hidden sm:inline-flex")}>Sign in</Link>
             <Link to="/sign-in?mode=up" className={buttonVariants({ size: "sm" })}>Start free</Link>
+            <button
+              type="button"
+              aria-label={menu ? "Close menu" : "Open menu"}
+              aria-expanded={menu}
+              aria-controls="landing-menu"
+              onClick={() => setMenu(!menu)}
+              className="grid size-9 place-items-center rounded-full bg-card shadow-soft md:hidden"
+            >
+              {menu ? <X className="size-[18px]" /> : <Menu className="size-[18px]" />}
+            </button>
           </div>
         </nav>
+        {menu ? (
+          <div id="landing-menu" className="border-t border-border bg-background px-4 pb-5 shadow-[0_20px_40px_rgb(0_0_0/.08)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 md:hidden">
+            <ul className="grid py-2">
+              {[["#how", "How it works"], ["#features", "Features"], ["#install", "Get the app"], ["#faq", "FAQ"]].map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} onClick={() => setMenu(false)} className="flex h-12 items-center justify-between border-b border-border text-[15px] font-medium last:border-0">
+                    {label}<ArrowRight className="size-4 text-muted-foreground" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              <Link to="/sign-in" className={buttonVariants({ variant: "outline" })}>Sign in</Link>
+              <Link to="/sign-in?mode=up" className={buttonVariants()}>Start free</Link>
+            </div>
+          </div>
+        ) : null}
       </header>
       <main>
         <Hero />

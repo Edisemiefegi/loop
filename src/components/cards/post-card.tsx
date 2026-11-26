@@ -26,7 +26,7 @@ interface PostCardProps {
 export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className }: PostCardProps) {
   const tags = (post.hashtags ?? []).map((t) => `#${t.replace(/\s+/g, "")}`).join(" ")
   return (
-    <article className={cn("flex min-w-0 flex-col rounded-3xl bg-card p-[7px] shadow-soft", className)}>
+    <article className={cn("flex min-w-0 flex-col rounded-[25px] bg-card p-[7px] shadow-soft", className)}>
       <Link to={href} className={cn("relative block overflow-hidden rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")}>
         <Media media={post.cover} fallbackColor={brand?.color} fallbackText={post.title} />
         <OverlayTag className="absolute top-2.5 left-2.5">{post.pillar ?? brand?.name}</OverlayTag>
@@ -56,7 +56,7 @@ export function PostCard({ post, brand, shape = "tall", detailed, href = "#", cl
 
 export function PostCardSkeleton({ shape = "tall", className }: { shape?: "tall" | "wide"; className?: string }) {
   return (
-    <div aria-hidden className={cn("rounded-3xl bg-card p-[7px] shadow-soft", className)}>
+    <div aria-hidden className={cn("rounded-[25px] bg-card p-[7px] shadow-soft", className)}>
       <Skeleton className={cn("rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")} />
       <div className="grid gap-2 px-2 pt-3 pb-2">
         <Skeleton className="h-4 w-3/4 rounded-full" />

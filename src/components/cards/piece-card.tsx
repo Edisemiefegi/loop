@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 export function PieceCard({ piece, brand, href = "#", className }: { piece: Piece; brand?: Brand; href?: string; className?: string }) {
   const late = !!piece.publishDate && isPast(piece.publishDate) && piece.stage !== "Posted"
   return (
-    <Link to={href} className={cn("flex min-w-0 flex-col rounded-3xl bg-card p-[7px] shadow-soft transition hover:-translate-y-0.5", className)}>
+    <Link to={href} className={cn("flex min-w-0 flex-col rounded-[25px] bg-card p-[7px] shadow-soft transition hover:-translate-y-0.5", className)}>
       <span className="relative block aspect-[16/10] overflow-hidden rounded-[18px]">
         <Media media={piece.cover} fallbackColor={brand?.color} fallbackText={piece.format} />
         <OverlayTag className="absolute top-2.5 left-2.5">{piece.stage}</OverlayTag>
@@ -35,7 +35,7 @@ export function PieceCard({ piece, brand, href = "#", className }: { piece: Piec
 
 export function PieceCardSkeleton({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("rounded-3xl bg-card p-[7px] shadow-soft", className)}>
+    <div aria-hidden className={cn("rounded-[25px] bg-card p-[7px] shadow-soft", className)}>
       <Skeleton className="aspect-[16/10] rounded-[18px]" />
       <div className="grid gap-2 px-2 pt-3 pb-2.5">
         <Skeleton className="h-4 w-2/3 rounded-full" />

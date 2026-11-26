@@ -7,7 +7,7 @@ import { initials } from "@/lib/utils"
 /** Larger brand card for the Brands page. */
 export function BrandCard({ brand, stats, href = "#" }: { brand: Brand; stats: string; href?: string }) {
   return (
-    <Link to={href} className="grid content-start gap-2.5 rounded-3xl bg-card p-[7px] pb-3 shadow-soft transition hover:-translate-y-0.5">
+    <Link to={href} className="grid content-start gap-2.5 rounded-[25px] bg-card p-[7px] pb-3 shadow-soft transition hover:-translate-y-0.5">
       <span
         className="relative grid aspect-square place-items-center overflow-hidden rounded-[18px] text-white"
         style={{ background: `linear-gradient(150deg, color-mix(in oklab, ${brand.color} 70%, white), color-mix(in oklab, ${brand.color} 75%, black))` }}
@@ -25,7 +25,7 @@ export function BrandCard({ brand, stats, href = "#" }: { brand: Brand; stats: s
 
 export function BrandCardSkeleton() {
   return (
-    <div aria-hidden className="grid gap-2.5 rounded-3xl bg-card p-[7px] pb-3 shadow-soft">
+    <div aria-hidden className="grid gap-2.5 rounded-[25px] bg-card p-[7px] pb-3 shadow-soft">
       <Skeleton className="aspect-square rounded-[18px]" />
       <div className="grid gap-2 px-1.5"><Skeleton className="h-4 w-2/3 rounded-full" /><Skeleton className="h-3 w-full rounded-full" /></div>
     </div>

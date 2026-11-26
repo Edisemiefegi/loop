@@ -11,7 +11,7 @@ export function IdeaCard({ idea, brand, href = "#", className }: { idea: Idea; b
   return (
     <Link to={href} className={cn("block break-inside-avoid rounded-[22px] bg-card p-1.5 shadow-soft transition hover:-translate-y-0.5", className)}>
       {cover ? (
-        <span className="relative block overflow-hidden rounded-[17px]" style={{ aspectRatio: `${cover.width}/${cover.height}` }}>
+        <span className="relative block overflow-hidden rounded-[16px]" style={{ aspectRatio: `${cover.width}/${cover.height}` }}>
           <Media media={cover} />
           {link ? <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2.5 py-1 text-[11.5px] font-medium text-white backdrop-blur">{link.source}</span> : null}
           {link?.playable ? (
@@ -19,7 +19,7 @@ export function IdeaCard({ idea, brand, href = "#", className }: { idea: Idea; b
           ) : null}
         </span>
       ) : link ? (
-        <span className="grid gap-1 rounded-[17px] bg-muted px-3.5 py-4">
+        <span className="grid gap-1 rounded-[16px] bg-muted px-3.5 py-4">
           <Link2 className="size-5" />
           <b className="font-semibold">{link.source}</b>
           <small className="truncate text-muted-foreground">{link.author ?? link.url}</small>
@@ -42,7 +42,7 @@ export function IdeaCard({ idea, brand, href = "#", className }: { idea: Idea; b
 export function IdeaCardSkeleton({ imageRatio = 0.8, className }: { imageRatio?: number; className?: string }) {
   return (
     <div aria-hidden className={cn("break-inside-avoid rounded-[22px] bg-card p-1.5 shadow-soft", className)}>
-      {imageRatio ? <Skeleton className="rounded-[17px]" style={{ aspectRatio: `1/${imageRatio}` }} /> : null}
+      {imageRatio ? <Skeleton className="rounded-[16px]" style={{ aspectRatio: `1/${imageRatio}` }} /> : null}
       <div className="grid gap-2 px-2 pt-3 pb-2">
         <Skeleton className="h-4 w-14 rounded-full" />
         <Skeleton className="h-4 w-4/5 rounded-full" />

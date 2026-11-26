@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { useKeepSelectedVisible } from "@/hooks/use-keep-selected-visible"
 import { cn } from "@/lib/utils"
 
 interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -52,8 +53,10 @@ interface ChipGroupProps<T extends string> {
 
 /** Single-choice set of chips (filters, kinds, stages). */
 export function ChipGroup<T extends string>({ label, options, value, onChange, layout = "scroll", className }: ChipGroupProps<T>) {
+  const ref = useKeepSelectedVisible<HTMLDivElement>(value)
   return (
     <div
+      ref={ref}
       role="group"
       aria-label={label}
       className={cn("flex gap-2", layout === "wrap" ? "flex-wrap" : "no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0", className)}

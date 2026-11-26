@@ -21,6 +21,7 @@ import { todayISO } from "@/lib/dates"
 import { PLATFORMS } from "@/lib/platforms"
 import type { PlatformId } from "@/lib/types"
 import { format, parseISO } from "date-fns"
+import { useKeepSelectedVisible } from "@/hooks/use-keep-selected-visible"
 
 type Tab = "upcoming" | "drafts" | "feed" | "profile"
 const TABS: Tab[] = ["upcoming", "drafts", "feed", "profile"]
@@ -33,6 +34,7 @@ export function BrandPage() {
   const brand = data.brands.find((b) => b.id === id)
   const [settings, setSettings] = useState(false)
   const [feedPlatform, setFeedPlatform] = useState<PlatformId | "">("")
+  const feedRow = useKeepSelectedVisible<HTMLDivElement>(feedPlatform)
   const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : "upcoming"
 
   if (!brand) return loading ? <Skeleton className="h-52 rounded-[28px]" /> : <EmptyState title="Brand not found" description="It may have been deleted." action={<Button size="sm" variant="outline" onClick={() => navigate("/brands")}>All brands</Button>} />
@@ -103,7 +105,7 @@ export function BrandPage() {
         {tab === "feed" ? (
           <div className="mx-auto max-w-xl">
             {feedPlatforms.length > 1 ? (
-              <div className="no-scrollbar mb-3.5 flex justify-center gap-2 overflow-x-auto">
+              <div ref={feedRow} className="no-scrollbar mb-3.5 flex gap-2 overflow-x-auto sm:justify-center">
                 <Chip selected={!feedPlatform} onClick={() => setFeedPlatform("")}>All</Chip>
                 {feedPlatforms.map((p) => <Chip key={p} selected={feedPlatform === p} onClick={() => setFeedPlatform(p)}>{PLATFORMS[p].name}</Chip>)}
               </div>

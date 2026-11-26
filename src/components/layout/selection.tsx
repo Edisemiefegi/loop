@@ -24,7 +24,7 @@ export function Selectable({ selecting, selected, onToggle, label, children, cla
           aria-checked={selected}
           aria-label={`Select ${label}`}
           onClick={onToggle}
-          className={cn("absolute inset-0 rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-ring/40", selected && "ring-2 ring-primary")}
+          className={cn("absolute inset-0 rounded-[25px] outline-none focus-visible:ring-3 focus-visible:ring-ring/40", selected && "ring-2 ring-primary")}
         >
           <span className={cn("absolute right-3 bottom-3 grid size-8 place-items-center rounded-full border-2 shadow-md", selected ? "border-primary bg-primary text-primary-foreground" : "border-white bg-black/25")}>
             {selected ? <Check className="size-4" strokeWidth={3} /> : null}
