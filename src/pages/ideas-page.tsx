@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { Selectable, SelectionBar, useSelection } from "@/components/layout/selection"
 import { deleteIdeas } from "@/data/actions"
-import { Lightbulb, Plus } from "lucide-react"
+import { Plus } from "lucide-react"
 import { IdeaCard, IdeaCardSkeleton } from "@/components/cards/idea-card"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { SearchInput } from "@/components/forms/search-input"
@@ -48,9 +48,9 @@ export function IdeasPage() {
             </Selectable>
           ))}</MasonryGrid>
         ) : all.length ? (
-          <EmptyState title="No ideas match" description="Try another kind, or clear the search and filters." action={<Button size="sm" variant="outline" onClick={() => { clearFilters(); setFilters({ q: "" }); setKind("all") }}>Clear all</Button>} />
+          <EmptyState art="search" title="No ideas match" description="Try another kind, or clear the search and filters." action={<Button size="sm" variant="outline" onClick={() => { clearFilters(); setFilters({ q: "" }); setKind("all") }}>Clear all</Button>} />
         ) : (
-          <EmptyState icon={<Lightbulb />} title="No ideas yet" description="Add one now, or tap + any time." action={<Button size="sm" onClick={() => navigate("/ideas/new")}><Plus />New idea</Button>} />
+          <EmptyState art="ideas" title="Catch your first idea" description="Write a thought, paste a TikTok or YouTube link, or add a photo. Links play right inside Loopee." action={<Button onClick={() => navigate("/ideas/new")}><Plus />New idea</Button>} hint="Tip: turn any idea into content later with Make it." />
         )}
       </div>
       {sel.on ? (

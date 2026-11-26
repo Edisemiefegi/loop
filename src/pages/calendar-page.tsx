@@ -1,4 +1,6 @@
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { createPiece } from "@/data/actions"
 import { endOfMonth, format, parseISO } from "date-fns"
 import { Plus } from "lucide-react"
 import { PostCard, PostCardSkeleton } from "@/components/cards/post-card"
@@ -19,6 +21,7 @@ import { cn } from "@/lib/utils"
 
 export function CalendarPage() {
   const { loading } = useInitialLoad()
+  const navigate = useNavigate()
   const f = useFilters()
   const data = useData((d) => d)
   const [day, setDay] = useState(todayISO())
@@ -76,7 +79,7 @@ export function CalendarPage() {
               {dayPosts.map((o) => <PostCard key={o.id} post={o} brand={data.brands.find((b) => b.id === o.brandId)} shape="wide" detailed href={`/content/${o.pieceId}?platform=${o.platform}`} />)}
             </>
           ) : (
-            <EmptyState title="Nothing on this day" description="Pick a day with a dot, or set a reminder." />
+            <EmptyState art="calendar" compact title={`Nothing on ${format(parseISO(day), "EEEE")}`} description="Plan a post for this day, or set yourself a reminder." action={<><Button size="sm" onClick={() => navigate(`/content/${createPiece({ publishDate: day, brandId: f.brand || undefined }).id}`)}><Plus />Plan a post</Button><Button size="sm" variant="outline" onClick={() => openReminder(undefined, day)}>Set reminder</Button></>} />
           )}
         </section>
       </div>

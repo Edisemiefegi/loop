@@ -1,4 +1,5 @@
-import { CalendarCheck2, Clapperboard, Flag } from "lucide-react"
+import type { ReactNode } from "react"
+import { Clapperboard, Flag } from "lucide-react"
 import { toast } from "sonner"
 import { ReminderRow } from "@/components/cards/reminder-row"
 import { setReminderDone } from "@/data/actions"
@@ -8,8 +9,8 @@ import type { AgendaItem } from "@/lib/agenda"
 import { EmptyState } from "@/components/feedback/empty-state"
 
 /** Reminders, due pieces and key dates as rows. */
-export function AgendaList({ items, empty = "Nothing due." }: { items: AgendaItem[]; empty?: string }) {
-  if (!items.length) return <EmptyState icon={<CalendarCheck2 />} title={empty} className="py-8" />
+export function AgendaList({ items, empty = "Nothing due.", emptyHint, emptyAction }: { items: AgendaItem[]; empty?: string; emptyHint?: string; emptyAction?: ReactNode }) {
+  if (!items.length) return <EmptyState art="reminders" compact title={empty} description={emptyHint} action={emptyAction} />
   return (
     <div className="grid gap-2">
       {items.map((i) =>

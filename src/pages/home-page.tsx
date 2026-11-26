@@ -1,8 +1,11 @@
 import { Plus, UserRound } from "lucide-react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { Button } from "@/components/ui/button"
+import { createPiece } from "@/data/actions"
 import { Media } from "@/components/ui/media"
 import { initials } from "@/lib/utils"
 import { InstallPrompt } from "@/pwa/install-prompt"
+import { GettingStarted } from "@/features/onboarding/getting-started"
 import { format } from "date-fns"
 import { BrandTile, BrandTileSkeleton } from "@/components/cards/brand-tile"
 import { IdeaCard, IdeaCardSkeleton } from "@/components/cards/idea-card"
@@ -28,6 +31,7 @@ const greeting = () => {
 
 export function HomePage() {
   const { loading, error, retry } = useInitialLoad()
+  const navigate = useNavigate()
   const data = useData((d) => d)
   const today = todayISO()
   const upcoming = data.posts.filter((p) => p.date >= today && p.status !== "posted" && p.status !== "skipped").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))
@@ -51,6 +55,7 @@ export function HomePage() {
           </Link>
         </header>
 
+        {!loading ? <GettingStarted /> : null}
         <InstallPrompt className="mb-4" />
         <StatGroup
           stats={[
@@ -68,7 +73,7 @@ export function HomePage() {
 
         <section className="mt-7">
           <SectionHeader title="Reminders" actionLabel="Add" actionIcon="add" onAction={() => openReminder()} />
-          {loading ? <div className="grid gap-2">{Array.from({ length: 3 }, (_, i) => <ReminderRowSkeleton key={i} />)}</div> : <AgendaList items={items} empty="Nothing due in the next few days." />}
+          {loading ? <div className="grid gap-2">{Array.from({ length: 3 }, (_, i) => <ReminderRowSkeleton key={i} />)}</div> : <AgendaList items={items} empty="You're all clear" emptyHint="Reminders and posts due in the next few days show up here." emptyAction={<Button size="sm" variant="outline" onClick={() => openReminder()}><Plus />Add a reminder</Button>} />}
         </section>
       </div>
 
@@ -82,7 +87,7 @@ export function HomePage() {
               {upcoming.slice(0, 8).map((p) => <PostCard key={p.id} post={p} brand={brand(p.brandId)} href={`/content/${p.pieceId}?platform=${p.platform}`} />)}
             </Rail>
           ) : (
-            <EmptyState title="Nothing scheduled" description="Give a platform a date inside a piece and it shows here." />
+            <EmptyState art="posts" title="Nothing scheduled yet" description="Plan a post with a date and platforms, and it lines up here." action={<Button size="sm" onClick={() => navigate(`/content/${createPiece({ brandId: data.brands[0]?.id }).id}`)}><Plus />Plan a post</Button>} />
           )}
         </section>
 
@@ -95,7 +100,7 @@ export function HomePage() {
               {ideas.map((i) => <IdeaCard key={i.id} idea={i} brand={brand(i.brandId)} href={`/ideas/${i.id}`} />)}
             </Rail>
           ) : (
-            <EmptyState title="No ideas yet" action={<Link to="/ideas" className={buttonVariants({ size: "sm" })}>Go to Ideas</Link>} />
+            <EmptyState art="ideas" title="Catch your first idea" description="A thought, a link you loved or a photo. Keep them here until you make them." action={<Link to="/ideas/new" className={buttonVariants({ size: "sm" })}><Plus />New idea</Link>} />
           )}
         </section>
       </div>

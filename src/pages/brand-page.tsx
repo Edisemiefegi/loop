@@ -88,14 +88,14 @@ export function BrandPage() {
         {tab === "upcoming" ? (
           loading ? <CardGrid>{Array.from({ length: 3 }, (_, i) => <PostCardSkeleton key={i} shape="wide" />)}</CardGrid>
           : upcoming.length ? <CardGrid>{upcoming.map((o) => <PostCard key={o.id} post={o} brand={brand} shape="wide" href={`/content/${o.pieceId}?platform=${o.platform}`} />)}</CardGrid>
-          : <EmptyState title="Nothing scheduled" description="Give a platform a date inside one of this brand's pieces." />
+          : <EmptyState art="posts" compact title={`Nothing scheduled for ${brand.name}`} description="Plan a post with a date and it shows here." action={<Button size="sm" onClick={() => navigate(`/content/${createPiece({ brandId: brand.id }).id}`)}><Plus />Plan a post</Button>} />
         ) : null}
 
         {tab === "drafts" ? (
           <>
             {loading ? <CardGrid>{Array.from({ length: 3 }, (_, i) => <PieceCardSkeleton key={i} />)}</CardGrid>
               : drafts.length ? <CardGrid>{drafts.map((p) => <PieceCard key={p.id} piece={p} brand={brand} href={`/content/${p.id}`} />)}</CardGrid>
-              : <EmptyState title="No drafts" description="Everything for this brand is posted." />}
+              : <EmptyState art="content" compact title="No drafts" description={pieces.length ? "Everything for this brand is posted." : `Start the first piece for ${brand.name} below.`} />}
             <button type="button" onClick={() => navigate(`/content/${createPiece({ brandId: brand.id }).id}`)} className="mt-3.5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-border text-sm font-medium hover:bg-card">
               <Plus className="size-4" />New piece for {brand.name}
             </button>
@@ -126,7 +126,7 @@ export function BrandPage() {
                 </div>
                 <p className="mt-3 text-center text-[13px] text-muted-foreground">Newest first. Dashed tiles are not posted yet.</p>
               </>
-            ) : <EmptyState title="No posts yet" description="Dated posts show here as a grid, like a profile." />}
+            ) : <EmptyState art="posts" compact title="Your feed starts here" description="Posts with a date show as a grid, like your profile will look." />}
           </div>
         ) : null}
 

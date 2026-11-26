@@ -2,8 +2,10 @@ import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Selectable, SelectionBar, useSelection } from "@/components/layout/selection"
-import { deletePieces } from "@/data/actions"
-import { Clapperboard, FileOutput } from "lucide-react"
+import { createPiece, deletePieces } from "@/data/actions"
+import { FileOutput, Import, Plus } from "lucide-react"
+import { useNavigate } from "react-router-dom"
+import { openImport } from "@/features/import/import-panel"
 import { ExportPanel } from "@/features/export/export-panel"
 import { IconButton } from "@/components/ui/icon-button"
 import { PieceCard, PieceCardSkeleton } from "@/components/cards/piece-card"
@@ -26,6 +28,7 @@ export function ContentPage() {
   const brands = useData((d) => d.brands)
   const matching = pieces.filter((p) => matchPiece(p, f))
   const sel = useSelection()
+  const navigate = useNavigate()
   const [exporting, setExporting] = useState(false)
   const shown = matching.filter((p) => stage === "all" || p.stage === stage).sort((a, b) => (a.publishDate ?? "9999").localeCompare(b.publishDate ?? "9999"))
 
@@ -49,7 +52,16 @@ export function ContentPage() {
             </Selectable>
           ))}</CardGrid>
         ) : (
-          <EmptyState icon={<Clapperboard />} title={pieces.length ? "Nothing here" : "No content yet"} description={pieces.length ? "Nothing matches this stage and these filters." : "Turn an idea into a piece, or tap + and choose Content."} />
+          pieces.length ? (
+            <EmptyState art="search" compact title={stage === "all" ? "Nothing matches" : `Nothing in ${stage}`} description={stage === "all" ? "Try clearing the search or filters." : "Pieces move here when you set their stage."} />
+          ) : (
+            <EmptyState
+              art="content"
+              title="Make your first piece"
+              description="A piece holds the hook, script, caption and where it's going. Start fresh, or bring in a calendar you already have."
+              action={<><Button onClick={() => navigate(`/content/${createPiece().id}`)}><Plus />New piece</Button><Button variant="outline" onClick={openImport}><Import />Import a calendar</Button></>}
+            />
+          )
         )}
       </div>
       {exporting ? <ExportPanel open onOpenChange={setExporting} shown={shown} selected={shown.filter((p) => sel.ids.has(p.id))} /> : null}

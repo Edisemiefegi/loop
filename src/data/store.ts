@@ -17,6 +17,8 @@ export interface Me {
   weekStart: "monday" | "sunday"
   /** e.g. "Africa/Lagos"; the server uses it to send reminders at the right local time. */
   timeZone?: string
+  /** Set when the person closes the Get started checklist on Home. */
+  hideGettingStarted?: boolean
 }
 export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
 

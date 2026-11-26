@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { Plus } from "lucide-react"
 import { toast } from "sonner"
 import { BrandCard, BrandCardSkeleton } from "@/components/cards/brand-card"
+import { EmptyState } from "@/components/feedback/empty-state"
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/ui/page-header"
 import { Panel } from "@/components/ui/panel"
@@ -30,6 +31,15 @@ export function BrandsPage() {
   return (
     <>
       <PageHeader title="Brands" />
+      {!loading && !brands.length ? (
+        <EmptyState
+          art="brands"
+          className="mb-4"
+          title="Add your first brand"
+          description="Your own channel or a client. Each brand keeps its voice, audience, pillars, colours and its own calendar."
+          action={<Button onClick={() => setAdding(true)}><Plus />Add a brand</Button>}
+        />
+      ) : null}
       <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
         {loading
           ? Array.from({ length: 4 }, (_, i) => <BrandCardSkeleton key={i} />)
@@ -38,7 +48,7 @@ export function BrandsPage() {
               const n = ideas.filter((i) => i.brandId === b.id).length
               return <BrandCard key={b.id} brand={b} href={`/brands/${b.id}`} stats={`${up} upcoming · ${n} ${n === 1 ? "idea" : "ideas"}`} />
             })}
-        {!loading ? (
+        {!loading && brands.length ? (
           <button type="button" onClick={() => setAdding(true)} className="grid min-h-48 place-content-center justify-items-center gap-2 rounded-3xl border-[1.5px] border-dashed border-border font-medium hover:bg-card">
             <Plus className="size-6" />Add brand
           </button>
