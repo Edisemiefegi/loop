@@ -35,6 +35,11 @@ export function SignInPage() {
   const google = async () => {
     setError("")
     setGoogleBusy(true)
+    // Supabase sends people to an error page if Google isn't switched on, so check first
+    if (!(await googleEnabled())) {
+      setGoogleBusy(false)
+      return setError("Google sign-in isn't available yet. Use your email for now.")
+    }
     const { error } = await supabase!.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/sign-in${location.search}` } })
     if (error) {
       setGoogleBusy(false)
@@ -82,6 +87,20 @@ export function SignInPage() {
       </div>
     </main>
   )
+}
+
+/** Asks Supabase whether the Google provider is switched on. */
+async function googleEnabled() {
+  try {
+    const url = import.meta.env.VITE_SUPABASE_URL as string
+    const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string
+    const res = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
+    if (!res.ok) return true // can't tell: let Supabase decide
+    const settings = (await res.json()) as { external?: { google?: boolean } }
+    return settings.external?.google !== false
+  } catch {
+    return true
+  }
 }
 
 function GoogleMark() {
