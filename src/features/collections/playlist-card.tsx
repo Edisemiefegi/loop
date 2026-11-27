@@ -14,7 +14,7 @@ export function PlaylistCard({ collection: c, pieces, meta, cover }: { collectio
   const p = progressOf(pieces)
   const isCampaign = c.kind === "campaign"
   return (
-    <Link to={`/collections/${c.id}`} className="group grid content-start gap-2.5 rounded-[25px] bg-card p-[7px] pb-3 shadow-soft transition hover:-translate-y-0.5">
+    <Link to={`/collections/${c.id}`} className="group grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-2.5 rounded-[25px] bg-card p-[7px] pb-3 shadow-soft transition hover:-translate-y-0.5">
       <span className="relative mx-[5px] mt-2.5 block">
         {/* the stack behind, like a playlist */}
         <span aria-hidden className="absolute inset-x-5 -top-2 h-4 rounded-t-[14px] opacity-40" style={{ background: c.color }} />
@@ -29,9 +29,9 @@ export function PlaylistCard({ collection: c, pieces, meta, cover }: { collectio
         </span>
       </span>
       <span className="grid min-w-0 gap-1 px-1.5">
-        <span className="flex items-center gap-2">
-          <span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
-          <b className="truncate font-semibold">{c.name}</b>
+        <span className="flex min-w-0 items-start gap-2">
+          <span className="mt-[7px] size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
+          <b className="line-clamp-2 min-w-0 leading-snug font-semibold break-words" title={c.name}>{c.name}</b>
         </span>
         <small className={cn("truncate text-[12.5px] text-muted-foreground")}>{meta || (isCampaign ? "No dates yet" : "Add how often it runs")}</small>
         {isCampaign && pieces.length ? (
