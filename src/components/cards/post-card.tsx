@@ -35,17 +35,17 @@ export function PostCard({ post, brand, shape = "tall", detailed, href = "#", cl
         <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />
         <OverlayTag className="absolute bottom-2.5 left-2.5"><CalendarDays />{whenLabel(post.date, post.time)}</OverlayTag>
       </Link>
-      <div className="grid gap-1 px-2 pt-3 pb-1.5">
-        <Link to={href} className="leading-snug font-semibold">{title}</Link>
-        {post.caption ? <p className="line-clamp-2 text-[13px] text-muted-foreground">{post.caption}</p> : null}
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1 px-2 pt-3 pb-1.5">
+        <Link to={href} className="line-clamp-2 leading-snug font-semibold break-words">{title}</Link>
+        {post.caption ? <p className="line-clamp-2 text-[13px] break-words text-muted-foreground">{post.caption}</p> : null}
+        <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
           {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}
           <span>{STATUS[post.status]}</span>
-          {!detailed && tags ? <span className="truncate">{tags}</span> : null}
+          {!detailed && tags ? <span className="max-w-full min-w-0 truncate">{tags}</span> : null}
         </div>
         {detailed && tags ? (
           <div className="mt-1 flex items-center gap-2 text-[13.5px]">
-            <span className="flex-1">{tags}</span>
+            <span className="min-w-0 flex-1 break-words">{tags}</span>
             <button type="button" aria-label="Copy hashtags" className="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted" onClick={() => navigator.clipboard.writeText(tags).then(() => toast("Hashtags copied."), () => toast.error("Copy is blocked here."))}>
               <Copy className="size-4" />
             </button>

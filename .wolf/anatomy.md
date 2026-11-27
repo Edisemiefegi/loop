@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-27T14:13:32.002Z
-> Files: 158 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-11-27T20:45:00.133Z
+> Files: 159 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -225,7 +225,7 @@
 - `calendar-page.tsx` — CalendarPage — uses useNavigate, useState (~1609 tok)
 - `collection-page.tsx` — A campaign or series: what it is, how it's going, and its pieces in order. (~2632 tok)
 - `components-page.tsx` — Section — uses useState (~5899 tok)
-- `content-page.tsx` — TABS — uses useNavigate, useState (~2373 tok)
+- `content-page.tsx` — TABS (~2427 tok)
 - `home-page.tsx` — greeting — uses useNavigate (~1962 tok)
 - `idea-page.tsx` — /ideas/new and /ideas/:id. New ideas save on ✓; existing ones save as you type. (~3340 tok)
 - `ideas-page.tsx` — IdeasPage — uses useNavigate (~1132 tok)
@@ -269,3 +269,4 @@
 - `0003_push.sql` — Phone notifications for reminders. (~328 tok)
 - `0004_schedule.sql` — Runs the send-reminders function every minute. (~290 tok)
 - `0005_collections.sql` — Campaigns and series. (~230 tok)
+- `0006_service_grants.sql` — Let the server-side functions (send-reminders, delete-account) use the tables. (~167 tok)

@@ -51,6 +51,8 @@ export function ContentPage() {
       const mine = matching.filter((p) => (kind === "campaign" ? p.campaignId : p.seriesId) === c.id).sort(byDate)
       return { c, pieces: mine, cover: mine.find((p) => p.cover)?.cover, meta: kind === "campaign" ? dateRange(c.start, c.end) : c.cadence }
     })
+    // with a brand filter, only that brand's campaigns/series (tagged with it, or holding its pieces)
+    .filter(({ c, pieces: mine }) => !f.brand || c.brandId === f.brand || mine.length)
     .filter(({ c, pieces: mine }) => !f.q || mine.length || c.name.toLowerCase().includes(f.q.toLowerCase()))
     .sort((a, b) => (b.c.start ?? "").localeCompare(a.c.start ?? "") || a.c.name.localeCompare(b.c.name))
 

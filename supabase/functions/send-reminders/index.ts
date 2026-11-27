@@ -28,9 +28,11 @@ type Note = { key: string; title: string; body: string; url: string }
 Deno.serve(async (req) => {
   if (req.headers.get("x-cron-secret") !== env("CRON_SECRET") || !env("CRON_SECRET")) return new Response("Forbidden", { status: 403 })
   const now = Date.now()
-  const windowStart = now - 6 * 3600_000 // catch up on anything missed in the last 6 hours
+  const windowStart = now - 30 * 60_000 // catch up on anything missed in the last 30 minutes, never hours late
 
-  const { data: subs } = await db.from("push_subscriptions").select("user_id, endpoint, p256dh, auth")
+  const { data: subs, error } = await db.from("push_subscriptions").select("user_id, endpoint, p256dh, auth")
+  // say so instead of quietly reporting no users (e.g. missing table grants for service_role)
+  if (error) { console.error("push_subscriptions", error); return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: { "Content-Type": "application/json" } }) }
   const users = [...new Set((subs ?? []).map((s) => s.user_id))]
   let sent = 0
 
@@ -68,6 +70,7 @@ Deno.serve(async (req) => {
           sent++
         } catch (e) {
           const code = (e as { statusCode?: number }).statusCode
+          console.error("push failed", code, (e as { body?: string }).body)
           if (code === 404 || code === 410) await db.from("push_subscriptions").delete().eq("endpoint", s.endpoint) // device unsubscribed
         }
       }))

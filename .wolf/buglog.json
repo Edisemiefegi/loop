@@ -37,6 +37,19 @@
         "data-loss"
       ],
       "file": "src/data/sync.ts"
+    },
+    {
+      "date": "2026-11-27",
+      "error_message": "Reminders never arrive as push; send-reminders always returns {users:0,sent:0} though push_subscriptions has rows",
+      "root_cause": "service_role has no table privileges in this (newer) Supabase project; the function ignored the select error and saw zero subscriptions",
+      "fix": "migration 0006_service_grants.sql grants service_role on all app tables; send-reminders now returns 500 with the error, logs failed pushes, and only catches up 30 minutes",
+      "tags": [
+        "supabase",
+        "push",
+        "edge-function",
+        "grants"
+      ],
+      "file": "supabase/functions/send-reminders/index.ts"
     }
   ]
 }

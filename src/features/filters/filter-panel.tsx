@@ -20,6 +20,10 @@ export function FilterButton({ keys }: { keys: FilterKey[] }) {
   const n = countActive(f, keys)
   const formats = [...new Set(pieces.map((p) => p.format))]
   const pillars = useData((d) => pillarNames(d, f.brand || undefined))
+  // with a brand chosen, only its campaigns and series: tagged with it, or holding its pieces
+  const inBrand = (c: (typeof collections)[number]) =>
+    !f.brand || c.brandId === f.brand || pieces.some((p) => p.brandId === f.brand && (p.campaignId === c.id || p.seriesId === c.id))
+  const scoped = (kind: "campaign" | "series") => collections.filter((c) => c.kind === kind && inBrand(c)).map((c) => ({ value: c.id, label: c.name, dot: c.color }))
 
   const group = (key: FilterKey, title: string, options: { value: string; label: string; dot?: string }[]) =>
     keys.includes(key) && options.length ? (
@@ -27,7 +31,7 @@ export function FilterButton({ keys }: { keys: FilterKey[] }) {
         <p className="mt-5 mb-2.5 text-sm font-medium first:mt-0">{title}</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={title}>
           {[{ value: "", label: "All" }, ...options].map((o) => (
-            <Chip key={o.value} dot={"dot" in o ? o.dot : undefined} selected={f[key] === o.value} onClick={() => setFilters({ [key]: o.value, ...(key === "brand" ? { pillar: "" } : {}) })}>
+            <Chip key={o.value} dot={"dot" in o ? o.dot : undefined} selected={f[key] === o.value} onClick={() => setFilters({ [key]: o.value, ...(key === "brand" ? { pillar: "", campaign: "", series: "" } : {}) })}>
               {o.label}
             </Chip>
           ))}
@@ -48,8 +52,8 @@ export function FilterButton({ keys }: { keys: FilterKey[] }) {
         {group("platform", "Platform", Object.entries(PLATFORMS).map(([value, p]) => ({ value, label: p.name })))}
         {group("format", "Format", formats.map((x) => ({ value: x, label: x })))}
         {group("pillar", "Pillar", pillars.map((x) => ({ value: x, label: x })))}
-        {group("campaign", "Campaign", collections.filter((c) => c.kind === "campaign").map((c) => ({ value: c.id, label: c.name, dot: c.color })))}
-        {group("series", "Series", collections.filter((c) => c.kind === "series").map((c) => ({ value: c.id, label: c.name, dot: c.color })))}
+        {group("campaign", "Campaign", scoped("campaign"))}
+        {group("series", "Series", scoped("series"))}
         {group("stage", "Stage", STAGES.map((x) => ({ value: x, label: x })))}
       </Panel>
     </>

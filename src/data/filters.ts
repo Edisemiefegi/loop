@@ -5,9 +5,16 @@ import type { Idea, Piece, Post, Stage } from "@/lib/types"
 export interface Filters { brand: string; platform: string; format: string; pillar: string; stage: Stage | ""; campaign: string; series: string; q: string }
 export const EMPTY: Filters = { brand: "", platform: "", format: "", pillar: "", stage: "", campaign: "", series: "", q: "" }
 
-let filters = EMPTY
+// kept in this browser, so a refresh doesn't reset them (the search box starts empty)
+const KEY = "loopee-filters"
+const load = (): Filters => { try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY) ?? "{}"), q: "" } } catch { return EMPTY } }
+let filters = load()
 const ls = new Set<() => void>()
-export const setFilters = (patch: Partial<Filters>) => { filters = { ...filters, ...patch }; ls.forEach((l) => l()) }
+export const setFilters = (patch: Partial<Filters>) => {
+  filters = { ...filters, ...patch }
+  try { const { q: _q, ...keep } = filters; localStorage.setItem(KEY, JSON.stringify(keep)) } catch { /* storage blocked */ }
+  ls.forEach((l) => l())
+}
 export const clearFilters = () => setFilters({ ...EMPTY, q: filters.q })
 export const useFilters = () => useSyncExternalStore((l) => { ls.add(l); return () => ls.delete(l) }, () => filters)
 

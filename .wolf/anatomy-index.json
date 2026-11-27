@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-11-27T14:13:32.002Z",
-    "fileCount": 158,
+    "lastScanned": "2026-11-27T20:45:00.133Z",
+    "fileCount": 159,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "7e3abc2dfe88e261981a59d6194f818565a14c13bf73110f76c34a80e13e3620",
-    "storeUpdatedAt": "2026-11-27T14:13:32.030Z",
-    "rootHash": "e78f38072565b06c"
+    "renderedHash": "b21b82015a7d972d7633a03e13c9c9db63c070b8a50df57dac83e251778a0162",
+    "storeUpdatedAt": "2026-11-27T20:45:00.152Z",
+    "rootHash": "9701d81c15a62faa"
   },
   "files": {
     ".gitignore": {
@@ -3447,32 +3447,22 @@
       "importance": 0.1176
     },
     "src/pages/content-page.tsx": {
-      "description": "TABS — uses useNavigate, useState",
-      "tokens": 2373,
-      "hash": "5cdb3920b9b8ac1a",
-      "size": 8304,
-      "mtimeMs": 1795787997305.4229,
-      "updatedAt": "2026-11-27T14:13:25.115Z",
-      "source": "scan",
+      "description": "TABS",
+      "tokens": 2427,
+      "hash": "4e0ca6406fbccfae",
+      "size": 8494,
+      "mtimeMs": 1795811977009.6445,
+      "updatedAt": "2026-11-27T20:39:37.203Z",
+      "source": "hook",
       "symbols": [
-        {
-          "name": "Tab",
-          "kind": "section",
-          "startLine": 27,
-          "endLine": 27,
-          "tokens": 12
-        },
         {
           "name": "ContentPage",
           "kind": "fn",
           "startLine": 30,
-          "endLine": 144,
-          "tokens": 1935
+          "endLine": 147,
+          "tokens": 1989
         }
-      ],
-      "symbolSource": "ts",
-      "skeleton": "type Tab = \"all\" | \"campaigns\" | \"series\"\nexport function ContentPage() {",
-      "importance": 0.1176
+      ]
     },
     "src/pages/home-page.tsx": {
       "description": "greeting — uses useNavigate",
@@ -4150,6 +4140,15 @@
       "updatedAt": "2026-11-27T14:13:25.165Z",
       "source": "scan",
       "importance": 0.1176
+    },
+    "supabase/migrations/0006_service_grants.sql": {
+      "description": "Let the server-side functions (send-reminders, delete-account) use the tables.",
+      "tokens": 167,
+      "hash": "70df3c69a027b5ec",
+      "size": 623,
+      "mtimeMs": 1795812299993.3594,
+      "updatedAt": "2026-11-27T20:45:00.131Z",
+      "source": "hook"
     }
   },
   "preamble": [
