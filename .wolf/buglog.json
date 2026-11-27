@@ -24,6 +24,19 @@
         "focus"
       ],
       "file": "src/components/forms/rows-editor.tsx"
+    },
+    {
+      "date": "2026-11-27",
+      "error_message": "Campaigns disappear after refresh (pieces still have campaignId)",
+      "root_cause": "When the Supabase collections table is missing (migration 0005 not run), pull() returned [] for it and replaceData overwrote the local collections",
+      "fix": "startSync keeps the local list for any missing table; withCollections rebuilds a 'Recovered campaign/series' for orphaned ids",
+      "tags": [
+        "sync",
+        "supabase",
+        "collections",
+        "data-loss"
+      ],
+      "file": "src/data/sync.ts"
     }
   ]
 }

@@ -80,6 +80,15 @@ export function withCollections(d: Data): Data {
       campaignId: p.campaignId ?? (campaign?.trim() ? find("campaign", campaign.trim(), p.brandId) : undefined),
     }
   })
+  // a piece pointing at a campaign or series that no longer exists (e.g. lost before the
+  // collections table was set up) gets a stand-in, so its group comes back and can be renamed
+  for (const p of pieces) {
+    for (const [kind, id] of [["campaign", p.campaignId], ["series", p.seriesId]] as const) {
+      if (!id || collections.some((c) => c.id === id)) continue
+      collections.push({ id, kind, name: kind === "campaign" ? "Recovered campaign" : "Recovered series", brandId: p.brandId, color: COLLECTION_COLORS[collections.length % COLLECTION_COLORS.length]! })
+      changed = true
+    }
+  }
   return changed ? { ...d, collections, pieces } : d
 }
 

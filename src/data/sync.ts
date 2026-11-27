@@ -76,7 +76,12 @@ export async function startSync(userId: string) {
   setStatus("loading")
   try {
     const remote = await pull(userId)
-    if (remote) { replaceData(remote); mirror = remote } else { mirror = null }
+    if (remote) {
+      // a list whose table isn't set up yet stays as it is in this browser, never wiped
+      for (const k of missing) (remote[k] as unknown[]) = getData()[k]
+      replaceData(remote)
+      mirror = remote
+    } else { mirror = null }
     // keep the time zone current, so reminders arrive at the right local time
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (getData().me.timeZone !== tz) setData((d) => ({ ...d, me: { ...d.me, timeZone: tz } }))

@@ -16,3 +16,8 @@ it("numbers episodes by posting date and counts campaign progress", () => {
   expect([episodeOf(d, "early"), episodeOf(d, "late")]).toEqual([1, 2])
   expect(progressOf([piece("x", { stage: "Posted" }), piece("y", { stage: "Ready", publishDate: "2026-12-01" }), piece("z")])).toMatchObject({ posted: 1, scheduled: 1, toMake: 1 })
 })
+
+it("brings back a campaign whose record was lost, keeping its pieces together", () => {
+  const d = withCollections({ ...emptyData(), collections: [], pieces: [piece("a", { campaignId: "c1" }), piece("b", { campaignId: "c1" }), piece("c", { seriesId: "s1" })] })
+  expect(d.collections.map((c) => [c.id, c.kind, c.name])).toEqual([["c1", "campaign", "Recovered campaign"], ["s1", "series", "Recovered series"]])
+})
