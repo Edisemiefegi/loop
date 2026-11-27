@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, Plus, Settings, UserRoundPen } from "lucide-react"
+import { ArrowLeft, Plus, Settings } from "lucide-react"
 import { BrandAvatar } from "@/components/cards/brand-tile"
 import { PieceCard, PieceCardSkeleton } from "@/components/cards/piece-card"
 import { PostCard, PostCardSkeleton } from "@/components/cards/post-card"
@@ -66,9 +66,6 @@ export function BrandPage() {
         <h1 className="mt-1 text-[22px] font-semibold tracking-tight">{brand.name}</h1>
         {handle ? <p className="text-sm text-muted-foreground">{handle}</p> : null}
         {brand.line ? <p className="max-w-md text-sm">{brand.line}</p> : null}
-        {tab !== "profile" ? (
-          <Button size="sm" variant="outline" className="mt-2" onClick={() => go("profile")}><UserRoundPen />Brand profile</Button>
-        ) : null}
       </div>
 
       <PillTabs

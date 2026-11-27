@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 
 /** Classes shared by every text box, select and textarea. */
 export const fieldBox =
-  "w-full min-w-0 rounded-2xl border border-transparent bg-muted px-3.5 py-3 text-[15px] outline-none transition placeholder:text-muted-foreground focus:border-ring focus:bg-card aria-invalid:border-destructive disabled:opacity-50"
+  "w-full min-w-0 rounded-[14px] border border-input bg-background px-3 py-2 text-base md:text-[15px] outline-none transition placeholder:text-muted-foreground/75 hover:border-foreground/25 focus:border-foreground/60 focus:bg-card focus:ring-4 focus:ring-foreground/[.06] aria-invalid:border-destructive aria-invalid:focus:ring-destructive/15 disabled:opacity-50"
 
 interface FieldProps {
   label: string

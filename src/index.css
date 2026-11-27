@@ -164,3 +164,16 @@
 .loopee-tour .vtg-content { opacity: 1; font-weight: 400; }
 .loopee-tour .vtg-title { font-weight: 600; }
 .loopee-tour .vtg-arrow { background: var(--card) !important; box-shadow: none; }
+
+/* iPhone Safari zooms into any field with text smaller than 16px, then leaves the page zoomed.
+   Keep every field at 16px on small screens so tapping one never zooms. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* Placeholders read as hints: a touch smaller than what you type. */
+input::placeholder, textarea::placeholder {
+  font-size: 13.5px;
+}

@@ -44,11 +44,23 @@ function PieceEditor({ initial }: { initial: Piece }) {
   const setParts = (next: Part[]) => set({ parts: next })
 
 
+  /**
+   * Switching format swaps the writing parts to the new format's set, in its order.
+   * Parts both formats share keep what you wrote; parts the new format doesn't use go.
+   * If any of those had writing in them, Undo brings it all back.
+   */
   const changeFormat = (format: string) => {
-    const have = new Set(parts.map((p) => p.kind))
-    const extra = (FORMATS[format] ?? []).filter((k) => !have.has(k))
-    set({ format, parts: [...parts, ...extra.map((k) => makePart(k, newId("q")))] })
-    if (extra.length) toast(`Added ${extra.map((k) => PART_KINDS[k]!.name.toLowerCase()).join(", ")} for ${format}.`)
+    const before = { format: piece.format, parts }
+    const wanted = FORMATS[format] ?? []
+    const next = wanted.map((k) => parts.find((p) => p.kind === k) ?? makePart(k, newId("q")))
+    const dropped = parts.filter((p) => !wanted.includes(p.kind))
+    const lostWriting = dropped.filter((p) => p.text.trim() || p.items.some((i) => i.t.trim() || i.b?.trim() || i.media))
+    set({ format, parts: next })
+    if (lostWriting.length) {
+      toast(`Removed ${lostWriting.map((p) => p.name.toLowerCase()).join(", ")}, which ${format} doesn't use.`, { action: { label: "Undo", onClick: () => set(before) }, duration: 8000 })
+    } else if (dropped.length || next.length !== parts.length) {
+      toast(`Writing parts set for ${format}.`)
+    }
   }
 
   return (
@@ -83,7 +95,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
 
           <SectionHeader title="Content" className="mt-7" />
           <div className="grid gap-3">
-            <Card className="p-4"><PostingTo pieceId={piece.id} posts={posts} /></Card>
+            <Card className="p-3.5"><PostingTo pieceId={piece.id} posts={posts} /></Card>
             <SharedPost piece={piece} set={set} posts={posts} />
             <Assets assets={piece.assets ?? []} onChange={(assets) => set({ assets })} />
           </div>

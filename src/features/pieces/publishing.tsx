@@ -27,9 +27,9 @@ export function PostingTo({ pieceId, posts }: { pieceId: string; posts: Post[] }
   return (
     <div className="grid gap-2">
       <span className="text-[12.5px] text-muted-foreground">Posting to</span>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Posting to">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Posting to">
         {(Object.keys(PLATFORMS) as PlatformId[]).map((p) => (
-          <Chip key={p} selected={chosen.has(p)} onClick={() => toggle(p)}>{PLATFORMS[p].name}</Chip>
+          <Chip key={p} selected={chosen.has(p)} onClick={() => toggle(p)} className="h-8 px-3 text-[13px]">{PLATFORMS[p].name}</Chip>
         ))}
       </div>
     </div>

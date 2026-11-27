@@ -24,6 +24,7 @@ export function TagInput({ label, value, onChange, hash, max, countBy = "tags", 
     const next = [...value, ...parts.filter((p) => !value.includes(p))]
     if (next.length !== value.length) onChange(next)
     setDraft("")
+    return next
   }
   return (
     <div className="grid gap-1.5">
@@ -31,7 +32,7 @@ export function TagInput({ label, value, onChange, hash, max, countBy = "tags", 
         <label htmlFor={id}>{label}</label>
         {max ? <span className={cn(used > max && "text-destructive")}>{used}/{max}{countBy === "characters" ? " characters" : ""}</span> : null}
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-transparent bg-muted p-2 focus-within:border-ring focus-within:bg-card">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-[14px] border border-input bg-background p-1.5 transition hover:border-foreground/25 focus-within:border-foreground/60 focus-within:bg-card focus-within:ring-4 focus-within:ring-foreground/[.06]">
         {value.map((t) => (
           <span key={t} className="inline-flex items-center gap-1 rounded-full bg-card py-1 pr-1 pl-3 text-[13px] shadow-soft">
             {hash ? "#" : ""}{t}
@@ -44,13 +45,22 @@ export function TagInput({ label, value, onChange, hash, max, countBy = "tags", 
           id={id}
           value={draft}
           placeholder={placeholder}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            // phone keyboards don't always report the comma key, so split as the text changes
+            const v = e.target.value
+            if (/[,\n]/.test(v)) {
+              const parts = v.split(/[,\n]/)
+              const rest = parts.pop() ?? ""
+              add(parts.join(","))
+              setDraft(rest.trimStart())
+            } else setDraft(v)
+          }}
           onBlur={() => draft.trim() && add(draft)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(draft) }
             else if (e.key === "Backspace" && !draft && value.length) onChange(value.slice(0, -1))
           }}
-          className="min-w-32 flex-1 bg-transparent px-1.5 py-1 text-[15px] outline-none placeholder:text-muted-foreground"
+          className="min-w-32 flex-1 bg-transparent px-1.5 py-1 text-base outline-none md:text-[15px] placeholder:text-muted-foreground"
         />
       </div>
     </div>

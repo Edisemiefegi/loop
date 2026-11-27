@@ -13,7 +13,7 @@ interface PartEditorProps {
   onRemove: () => void
 }
 
-const box = "w-full min-w-0 rounded-xl bg-muted px-3 py-2.5 text-[15px] outline-none focus:bg-card focus:ring-2 focus:ring-ring/20"
+const box = "w-full min-w-0 rounded-[12px] border border-input bg-background px-2.5 py-1.5 text-base outline-none transition placeholder:text-muted-foreground/75 hover:border-foreground/25 focus:border-foreground/60 focus:bg-card focus:ring-4 focus:ring-foreground/[.06] md:text-[15px]"
 
 /** One block of a piece: text, a list, numbered scenes/slides, images or links. */
 export function PartEditor({ part, onChange, onRemove }: PartEditorProps) {
