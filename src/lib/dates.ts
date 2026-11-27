@@ -24,3 +24,12 @@ export const whenLabel = (iso: string, time?: string) =>
   time ? `${dayLabel(iso)} · ${timeLabel(time)}` : dayLabel(iso)
 
 export const isPast = (iso: string) => iso < todayISO()
+
+/** "1–15 Dec", "28 Nov – 4 Dec", "From 1 Dec", or "" */
+export function dateRange(start?: string, end?: string) {
+  if (!start && !end) return ""
+  if (start && !end) return `From ${format(parseISO(start), "d MMM")}`
+  if (!start && end) return `Until ${format(parseISO(end!), "d MMM")}`
+  const a = parseISO(start!), b = parseISO(end!)
+  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear() ? `${format(a, "d")}–${format(b, "d MMM")}` : `${format(a, "d MMM")} – ${format(b, "d MMM")}`
+}

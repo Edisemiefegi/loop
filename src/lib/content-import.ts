@@ -18,6 +18,8 @@ export interface ImportItem {
   format?: string
   pillar?: string
   goal?: string
+  campaign?: string
+  series?: string
   brandName?: string
   stage?: Stage
   /** Asset links: footage, references, drafts. */
@@ -130,9 +132,9 @@ const key = () => `imp${Date.now().toString(36)}${n++}`
 /* ---------- tables: CSV and spreadsheets ---------- */
 
 /** Columns Loopee understands, named as in the content editor. */
-export type Field = "title" | "brand" | "format" | "pillar" | "goal" | "stage" | "platform" | "date" | "time" | "caption" | "hashtags" | "hook" | "script" | "scenes" | "link" | "notes" | "skip"
+export type Field = "title" | "brand" | "format" | "pillar" | "goal" | "campaign" | "series" | "stage" | "platform" | "date" | "time" | "caption" | "hashtags" | "hook" | "script" | "scenes" | "link" | "notes" | "skip"
 export const FIELD_LABELS: Record<Field, string> = {
-  title: "Title", brand: "Brand", format: "Format", pillar: "Pillar", goal: "Goal", stage: "Stage",
+  title: "Title", brand: "Brand", format: "Format", pillar: "Pillar", goal: "Goal", campaign: "Campaign", series: "Series", stage: "Stage",
   platform: "Posting to", date: "Date", time: "Time", caption: "Caption", hashtags: "Hashtags",
   hook: "Hook", script: "Script", scenes: "Scenes", link: "Assets (links)", notes: "Notes", skip: "Don't import",
 }
@@ -145,6 +147,8 @@ const HEADER_WORDS: [RegExp, Field][] = [
   [/^(script|voiceover|vo)$/i, "script"],
   [/^(scenes?|shot list|shots|storyboard)$/i, "scenes"],
   [/^(goal|objective|aim)$/i, "goal"],
+  [/^(campaigns?|launch|promotion|promo)$/i, "campaign"],
+  [/^(series|show|segment|recurring)$/i, "series"],
   [/^(hashtags?|tags|keywords)$/i, "hashtags"],
   [/^(format|type|content type|post type|media)$/i, "format"],
   [/^(pillar|content pillar|theme|category|topic)$/i, "pillar"],
@@ -186,6 +190,8 @@ export function rowsToItems(rows: unknown[][], headerIndex: number, mapping: Fie
       format: readFormat(text("format")),
       pillar: text("pillar") || undefined,
       goal: text("goal") || undefined,
+      campaign: text("campaign") || undefined,
+      series: text("series") || undefined,
       brandName: text("brand") || undefined,
       stage: readStage(text("stage")),
       links: (text("link").match(/https?:\/\/[^\s,;]+/g) ?? []),
@@ -238,7 +244,7 @@ export function textToItems(text: string): ImportItem[] {
       const firstLine = g.lines.map(clean).find((l) => l && !/^(platform|time|format|pillar|status|stage|caption|copy|link)\s*:/i.test(l)) ?? ""
       // drop segments that only name a platform or a time, e.g. "TikTok – Cut faster" → "Cut faster"
       const titleText = firstLine.split(/\s+[–—|-]\s+|\s*\|\s*/).filter((seg) => seg && !(platformsIn(seg).length && !seg.replace(PLATFORM_ONLY, "").trim()) && !/^\d{1,2}(:\d{2})?\s*(am|pm)?$/i.test(seg)).join(" – ")
-      const captionLines = g.lines.filter((l) => l !== g.lines[0] && !/^(platform|posting to|time|format|pillar|goal|status|stage|links?|assets?|hook|script|scenes?|notes?)s?\s*:/i.test(l))
+      const captionLines = g.lines.filter((l) => l !== g.lines[0] && !/^(platform|posting to|time|format|pillar|goal|campaign|series|brand|client|status|stage|links?|assets?|hook|script|scenes?|notes?)s?\s*:/i.test(l))
       return {
         key: key(),
         include: true,
@@ -251,6 +257,8 @@ export function textToItems(text: string): ImportItem[] {
         format: readFormat(labelled(/format|type/) ?? ""),
         pillar: labelled(/pillar|theme/),
         goal: labelled(/goal/),
+        campaign: labelled(/campaign/),
+        series: labelled(/series/),
         brandName: labelled(/brand|client/),
         stage: readStage(labelled(/status|stage/) ?? ""),
         links,
@@ -305,7 +313,7 @@ async function pdfText(file: File) {
 
 /** A sample with every column Loopee reads, in the same order as the content editor. */
 export const TEMPLATE_CSV = [
-  "Title,Brand,Format,Pillar,Goal,Stage,Posting to,Date,Time,Caption,Hashtags,Hook,Script,Scenes,Assets,Notes",
-  'Cut faster without jump cuts,My channel,Short video,Editing tips,Teach,Planning,"TikTok, YouTube Shorts",2026-12-01,18:00,Three cuts. One faster story.,#videoediting #editortips,Your video is slow before anyone hears your point.,,"1. Slow version; 2. J-cut; 3. Side by side",https://drive.google.com/file/d/example,Film at the desk',
-  'Weekend cinnamon rolls,Juno Bakery,Short video,Weekend specials,Sell,Ready,"Instagram, Facebook",2026-12-03,07:30,First tray at seven. Come early.,#freshbread #smallbakery,The first tray leaves the oven at seven.,,Tray out and steam fills the frame,,Natural sound only',
+  "Title,Brand,Format,Pillar,Goal,Campaign,Series,Stage,Posting to,Date,Time,Caption,Hashtags,Hook,Script,Scenes,Assets,Notes",
+  'Cut faster without jump cuts,My channel,Short video,Editing tips,Teach,Preset pack launch,Editing tip Tuesdays,Planning,"TikTok, YouTube Shorts",2026-12-01,18:00,Three cuts. One faster story.,#videoediting #editortips,Your video is slow before anyone hears your point.,,"1. Slow version; 2. J-cut; 3. Side by side",https://drive.google.com/file/d/example,Film at the desk',
+  'Weekend cinnamon rolls,Juno Bakery,Short video,Weekend specials,Sell,Holiday orders,,Ready,"Instagram, Facebook",2026-12-03,07:30,First tray at seven. Come early.,#freshbread #smallbakery,The first tray leaves the oven at seven.,,Tray out and steam fills the frame,,Natural sound only',
 ].join("\n")

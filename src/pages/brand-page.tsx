@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, Plus, Settings } from "lucide-react"
 import { BrandAvatar } from "@/components/cards/brand-tile"
 import { PieceCard, PieceCardSkeleton } from "@/components/cards/piece-card"
@@ -49,6 +49,7 @@ export function BrandPage() {
   const coverImg = brand.mood?.[0] ?? brand.cover
   const go = (t: Tab) => navigate(`/brands/${brand.id}/${t}`, { replace: true })
   const handle = brand.channels?.find((c) => c.handle)?.handle ?? brand.handle
+  const brandCollections = data.collections.filter((c) => c.brandId === brand.id)
 
   return (
     <div>
@@ -90,6 +91,19 @@ export function BrandPage() {
 
         {tab === "drafts" ? (
           <>
+            {brandCollections.length ? (
+              <div className="mb-5">
+                <p className="mb-2 text-[12.5px] text-muted-foreground">Campaigns and series</p>
+                <div className="flex flex-wrap gap-2">
+                  {brandCollections.map((c) => (
+                    <Link key={c.id} to={`/collections/${c.id}`} className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-[13px] hover:bg-muted">
+                      <span className="size-2.5 rounded-full" style={{ background: c.color }} />{c.name}
+                      <span className="text-muted-foreground">{c.kind === "campaign" ? "Campaign" : "Series"}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             {loading ? <CardGrid>{Array.from({ length: 3 }, (_, i) => <PieceCardSkeleton key={i} />)}</CardGrid>
               : drafts.length ? <CardGrid>{drafts.map((p) => <PieceCard key={p.id} piece={p} brand={brand} href={`/content/${p.id}`} />)}</CardGrid>
               : <EmptyState art="content" compact title="No drafts" description={pieces.length ? "Everything for this brand is posted." : `Start the first piece for ${brand.name} below.`} />}

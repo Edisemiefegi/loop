@@ -2,8 +2,8 @@ import { useSyncExternalStore } from "react"
 import type { Idea, Piece, Post, Stage } from "@/lib/types"
 
 /** Filters shared by Ideas, Content and Calendar, kept while you move between pages. */
-export interface Filters { brand: string; platform: string; format: string; pillar: string; stage: Stage | ""; q: string }
-export const EMPTY: Filters = { brand: "", platform: "", format: "", pillar: "", stage: "", q: "" }
+export interface Filters { brand: string; platform: string; format: string; pillar: string; stage: Stage | ""; campaign: string; series: string; q: string }
+export const EMPTY: Filters = { brand: "", platform: "", format: "", pillar: "", stage: "", campaign: "", series: "", q: "" }
 
 let filters = EMPTY
 const ls = new Set<() => void>()
@@ -24,6 +24,8 @@ export const matchPiece = (p: Piece, f: Filters, useStage = false) =>
   (!f.brand || p.brandId === f.brand) &&
   (!f.format || p.format === f.format) &&
   (!f.pillar || p.pillar === f.pillar) &&
+  (!f.campaign || p.campaignId === f.campaign) &&
+  (!f.series || p.seriesId === f.series) &&
   (!f.platform || p.platforms.includes(f.platform as never)) &&
   (!useStage || !f.stage || p.stage === f.stage)
 

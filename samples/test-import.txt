@@ -5,6 +5,8 @@ Brand: My channel
 Format: Short video
 Pillar: Editing tips
 Goal: Teach
+Campaign: Holiday edits
+Series: Editing tip Tuesdays
 Stage: Planning
 Time: 6pm
 Hook: These transitions are making your edits look cheap.
@@ -18,6 +20,7 @@ Brand: Juno Bakery
 Format: Carousel
 Pillar: Weekend specials
 Goal: Sell
+Campaign: Holiday orders
 Stage: Ready
 Time: 7:30am
 Hook: Two days until the first tray.

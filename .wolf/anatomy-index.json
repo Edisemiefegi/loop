@@ -1,0 +1,4160 @@
+{
+  "version": 1,
+  "meta": {
+    "lastScanned": "2026-11-27T14:13:32.002Z",
+    "fileCount": 158,
+    "hits": 0,
+    "misses": 0,
+    "renderedHash": "7e3abc2dfe88e261981a59d6194f818565a14c13bf73110f76c34a80e13e3620",
+    "storeUpdatedAt": "2026-11-27T14:13:32.030Z",
+    "rootHash": "e78f38072565b06c"
+  },
+  "files": {
+    ".gitignore": {
+      "description": "Git ignore rules",
+      "tokens": 79,
+      "hash": "9f9d7cb816b25806",
+      "size": 293,
+      "mtimeMs": 1795720381787.3218,
+      "updatedAt": "2026-11-27T14:13:24.728Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    ".oxlintrc.json": {
+      "description": "",
+      "tokens": 70,
+      "hash": "b4d344818a1e1bf4",
+      "size": 245,
+      "mtimeMs": 1795694331808.3164,
+      "updatedAt": "2026-11-27T14:13:24.741Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "CLAUDE.md": {
+      "description": "OpenWolf",
+      "tokens": 99,
+      "hash": "074d6b42b583729a",
+      "size": 395,
+      "mtimeMs": 1795788804169.1482,
+      "updatedAt": "2026-11-27T14:13:24.742Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "components.json": {
+      "description": "",
+      "tokens": 148,
+      "hash": "156858e2da20785a",
+      "size": 515,
+      "mtimeMs": 1795694939431.22,
+      "updatedAt": "2026-11-27T14:13:24.746Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v1.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 10336,
+      "hash": "0cb7e436b654ffb8",
+      "size": 38772,
+      "mtimeMs": 1795695048332.484,
+      "updatedAt": "2026-11-27T14:13:24.754Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v2.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 18231,
+      "hash": "54526624b9b8f677",
+      "size": 68377,
+      "mtimeMs": 1795695048320.6338,
+      "updatedAt": "2026-11-27T14:13:24.759Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v3.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 18134,
+      "hash": "60b2aa1297e3e9dc",
+      "size": 68030,
+      "mtimeMs": 1795695048321.9104,
+      "updatedAt": "2026-11-27T14:13:24.782Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v4.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 23707,
+      "hash": "391fbbb66491fe2b",
+      "size": 88932,
+      "mtimeMs": 1795695048323.7446,
+      "updatedAt": "2026-11-27T14:13:24.800Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v5.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 24687,
+      "hash": "e2ac721ec60d05d2",
+      "size": 92602,
+      "mtimeMs": 1795695048326.6248,
+      "updatedAt": "2026-11-27T14:13:24.815Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v6.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 24686,
+      "hash": "99e88048ec3fd1c1",
+      "size": 92603,
+      "mtimeMs": 1795695048328.0947,
+      "updatedAt": "2026-11-27T14:13:24.821Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace-v7.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 30048,
+      "hash": "a310dd9830a472b9",
+      "size": 112726,
+      "mtimeMs": 1795695048329.2878,
+      "updatedAt": "2026-11-27T14:13:24.828Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "creative-workspace.html": {
+      "description": "Creative Workspace Prototype",
+      "tokens": 29249,
+      "hash": "b4ae027700b0fd21",
+      "size": 109707,
+      "mtimeMs": 1795695048325.0227,
+      "updatedAt": "2026-11-27T14:13:24.832Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "index.html": {
+      "description": "Loopee",
+      "tokens": 246,
+      "hash": "72285f3b3f247416",
+      "size": 920,
+      "mtimeMs": 1795722755045.8655,
+      "updatedAt": "2026-11-27T14:13:24.835Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "package.json": {
+      "description": "Node.js package manifest",
+      "tokens": 476,
+      "hash": "3cf0df824983ee04",
+      "size": 1663,
+      "mtimeMs": 1795729517423.076,
+      "updatedAt": "2026-11-27T14:13:24.835Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "pwa-assets.config.ts": {
+      "description": "Builds the app icons (favicon, Android, maskable and iPhone home-screen) from the logo.",
+      "tokens": 145,
+      "hash": "71b18af0ac70fad4",
+      "size": 505,
+      "mtimeMs": 1795720299397.4631,
+      "updatedAt": "2026-11-27T14:13:24.846Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "README.md": {
+      "description": "Project documentation",
+      "tokens": 797,
+      "hash": "fffeb48d16630ca7",
+      "size": 3193,
+      "mtimeMs": 1795786092847.666,
+      "updatedAt": "2026-11-27T14:13:24.847Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "samples/test-import.csv": {
+      "description": "",
+      "tokens": 483,
+      "hash": "ad96ae71b67ac8b2",
+      "size": 1811,
+      "mtimeMs": 1795786015002.2437,
+      "updatedAt": "2026-11-27T14:13:24.849Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "samples/test-import.txt": {
+      "description": "",
+      "tokens": 324,
+      "hash": "3c78c7449683d8b2",
+      "size": 1307,
+      "mtimeMs": 1795786015003.5107,
+      "updatedAt": "2026-11-27T14:13:24.851Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "server.mjs": {
+      "description": "Local prototype server: serves the page and looks up link previews. Listens on this computer only.",
+      "tokens": 1416,
+      "hash": "8ad9bde4c8ae3350",
+      "size": 5310,
+      "mtimeMs": 1795695048330.6262,
+      "updatedAt": "2026-11-27T14:13:24.854Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "open",
+          "kind": "fn",
+          "startLine": 6,
+          "endLine": 6,
+          "tokens": 33
+        },
+        {
+          "name": "lookup",
+          "kind": "fn",
+          "startLine": 7,
+          "endLine": 7,
+          "tokens": 66
+        },
+        {
+          "name": "get",
+          "kind": "fn",
+          "startLine": 8,
+          "endLine": 17,
+          "tokens": 408
+        },
+        {
+          "name": "dec",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 18,
+          "tokens": 80
+        },
+        {
+          "name": "cut",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 18,
+          "tokens": 80
+        },
+        {
+          "name": "meta",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 19,
+          "tokens": 89
+        },
+        {
+          "name": "preview",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 31,
+          "tokens": 371
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/__tests__/components.test.tsx": {
+      "description": "b",
+      "tokens": 418,
+      "hash": "176364f5a41d3cbf",
+      "size": 1462,
+      "mtimeMs": 1795695991669.141,
+      "updatedAt": "2026-11-27T14:13:24.863Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/brand/logo.tsx": {
+      "description": "Loopee's mark: a looping \"l\" that ends in a dot, like a post going out and the",
+      "tokens": 376,
+      "hash": "4184318c753753d8",
+      "size": 1315,
+      "mtimeMs": 1795722755053.8684,
+      "updatedAt": "2026-11-27T14:13:24.866Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/calendar/calendar-card.tsx": {
+      "description": "Colours of the dots under each day, keyed by ISO date.",
+      "tokens": 2033,
+      "hash": "a8e1683bcf4c2e97",
+      "size": 7117,
+      "mtimeMs": 1795718147850.646,
+      "updatedAt": "2026-11-27T14:13:24.872Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "CalendarMode",
+          "kind": "section",
+          "startLine": 9,
+          "endLine": 9,
+          "tokens": 13
+        },
+        {
+          "name": "CalendarCardProps",
+          "kind": "section",
+          "startLine": 11,
+          "endLine": 20,
+          "tokens": 86
+        },
+        {
+          "name": "CalendarCard",
+          "kind": "fn",
+          "startLine": 23,
+          "endLine": 95,
+          "tokens": 1651
+        },
+        {
+          "name": "CalendarCardSkeleton",
+          "kind": "fn",
+          "startLine": 97,
+          "endLine": 105,
+          "tokens": 113
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export type CalendarMode = \"week\" | \"month\"\ninterface CalendarCardProps {\nexport function CalendarCard({ selected, onSelect, mode, onModeChange, dots = {}, weekStartsOn = 1 }: CalendarCardProps) {\nexport function CalendarCardSkeleton() {",
+      "importance": 0.1176
+    },
+    "src/components/cards/brand-card.tsx": {
+      "description": "Larger brand card for the Brands page.",
+      "tokens": 488,
+      "hash": "59b4d33db861a232",
+      "size": 1707,
+      "mtimeMs": 1795724586696.4006,
+      "updatedAt": "2026-11-27T14:13:24.875Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/cards/brand-tile.tsx": {
+      "description": "Square brand picture with a name pill, like the Clients row on Home.",
+      "tokens": 613,
+      "hash": "19bebb51f8b06b87",
+      "size": 2143,
+      "mtimeMs": 1795696940996.026,
+      "updatedAt": "2026-11-27T14:13:24.876Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "gradient",
+          "kind": "fn",
+          "startLine": 7,
+          "endLine": 7,
+          "tokens": 44
+        },
+        {
+          "name": "BrandTile",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 20,
+          "tokens": 246
+        },
+        {
+          "name": "BrandTileSkeleton",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 29,
+          "tokens": 83
+        },
+        {
+          "name": "BrandAvatar",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 38,
+          "tokens": 143
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/cards/idea-card.tsx": {
+      "description": "IdeaCard",
+      "tokens": 829,
+      "hash": "9f3e1609eb207063",
+      "size": 2899,
+      "mtimeMs": 1795724586704.3008,
+      "updatedAt": "2026-11-27T14:13:24.878Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "IdeaCard",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 40,
+          "tokens": 567
+        },
+        {
+          "name": "IdeaCardSkeleton",
+          "kind": "fn",
+          "startLine": 42,
+          "endLine": 53,
+          "tokens": 170
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/cards/piece-card.tsx": {
+      "description": "PieceCard",
+      "tokens": 743,
+      "hash": "d427a6780d07d510",
+      "size": 2599,
+      "mtimeMs": 1795785914331.1897,
+      "updatedAt": "2026-11-27T14:13:24.879Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PieceCard",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 35,
+          "tokens": 457
+        },
+        {
+          "name": "PieceCardSkeleton",
+          "kind": "fn",
+          "startLine": 37,
+          "endLine": 48,
+          "tokens": 143
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/cards/post-card.tsx": {
+      "description": "\"tall\" for rails on Home, \"wide\" for lists like the calendar day.",
+      "tokens": 976,
+      "hash": "28410880587fdb9e",
+      "size": 3415,
+      "mtimeMs": 1795724586697.4739,
+      "updatedAt": "2026-11-27T14:13:24.881Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PostCardProps",
+          "kind": "section",
+          "startLine": 15,
+          "endLine": 24,
+          "tokens": 76
+        },
+        {
+          "name": "PostCard",
+          "kind": "fn",
+          "startLine": 26,
+          "endLine": 55,
+          "tokens": 575
+        },
+        {
+          "name": "PostCardSkeleton",
+          "kind": "fn",
+          "startLine": 57,
+          "endLine": 67,
+          "tokens": 149
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/cards/reminder-row.tsx": {
+      "description": "Icon tile on the left (due work, key dates). Omit to show a tick circle instead.",
+      "tokens": 595,
+      "hash": "5da2dd20012ee893",
+      "size": 2080,
+      "mtimeMs": 1795696941117.297,
+      "updatedAt": "2026-11-27T14:13:24.882Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ReminderRowProps",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 17,
+          "tokens": 78
+        },
+        {
+          "name": "ReminderRow",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 39,
+          "tokens": 327
+        },
+        {
+          "name": "ReminderRowSkeleton",
+          "kind": "fn",
+          "startLine": 41,
+          "endLine": 51,
+          "tokens": 113
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/feedback/empty-art.tsx": {
+      "description": "Small, quiet illustrations for empty states, drawn with theme colours so they work in light and dark.",
+      "tokens": 1330,
+      "hash": "2feecf0a41d9fe45",
+      "size": 4652,
+      "mtimeMs": 1795728544337.351,
+      "updatedAt": "2026-11-27T14:13:24.885Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "EmptyArtName",
+          "kind": "section",
+          "startLine": 3,
+          "endLine": 3,
+          "tokens": 30
+        },
+        {
+          "name": "EmptyArt",
+          "kind": "fn",
+          "startLine": 6,
+          "endLine": 82,
+          "tokens": 1258
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.2176
+    },
+    "src/components/feedback/empty-state.tsx": {
+      "description": "A small illustration; or pass `icon` for a simple icon tile.",
+      "tokens": 454,
+      "hash": "8977ba02453bc24d",
+      "size": 1588,
+      "mtimeMs": 1795728544344.8936,
+      "updatedAt": "2026-11-27T14:13:24.887Z",
+      "source": "scan",
+      "imports": [
+        "src/components/feedback/empty-art.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/feedback/error-state.tsx": {
+      "description": "Shown when loading fails; offers a retry.",
+      "tokens": 210,
+      "hash": "e0ede8b88db65291",
+      "size": 733,
+      "mtimeMs": 1795695755536.9626,
+      "updatedAt": "2026-11-27T14:13:24.888Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/feedback/save-status.tsx": {
+      "description": "Small \"Saving… / Saved / Could not save\" indicator for editors.",
+      "tokens": 232,
+      "hash": "92315fbe12119a71",
+      "size": 813,
+      "mtimeMs": 1795695755543.1338,
+      "updatedAt": "2026-11-27T14:13:24.889Z",
+      "source": "scan",
+      "imports": [
+        "src/components/feedback/spinner.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/feedback/spinner.tsx": {
+      "description": "Centered spinner for a whole page or panel while it loads.",
+      "tokens": 203,
+      "hash": "dd6cde0b69c82698",
+      "size": 712,
+      "mtimeMs": 1795695755524.5476,
+      "updatedAt": "2026-11-27T14:13:24.890Z",
+      "source": "scan",
+      "importance": 0.2176
+    },
+    "src/components/forms/drop-zone.tsx": {
+      "description": "Shows a spinner while files upload.",
+      "tokens": 567,
+      "hash": "c8deaa7ab6052865",
+      "size": 1987,
+      "mtimeMs": 1795695795345.262,
+      "updatedAt": "2026-11-27T14:13:24.894Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "DropZoneProps",
+          "kind": "section",
+          "startLine": 6,
+          "endLine": 13,
+          "tokens": 52
+        },
+        {
+          "name": "DropZone",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 43,
+          "tokens": 443
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/forms/field.tsx": {
+      "description": "Classes shared by every text box, select and textarea.",
+      "tokens": 516,
+      "hash": "ab1954350c7def60",
+      "size": 1806,
+      "mtimeMs": 1795778795175.666,
+      "updatedAt": "2026-11-27T14:13:24.896Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "FieldProps",
+          "kind": "section",
+          "startLine": 8,
+          "endLine": 17,
+          "tokens": 104
+        },
+        {
+          "name": "Field",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 34,
+          "tokens": 238
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.2459
+    },
+    "src/components/forms/inputs.tsx": {
+      "description": "TextField",
+      "tokens": 768,
+      "hash": "cd41e6de6656111d",
+      "size": 2685,
+      "mtimeMs": 1795778795176.5813,
+      "updatedAt": "2026-11-27T14:13:24.897Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Base",
+          "kind": "section",
+          "startLine": 6,
+          "endLine": 6,
+          "tokens": 23
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/components/forms/field.tsx"
+      ],
+      "importance": 0.1509
+    },
+    "src/components/forms/rows-editor.tsx": {
+      "description": "\"a, b, #c\" → [\"a\", \"b\", \"c\"]",
+      "tokens": 1458,
+      "hash": "58123c18747294b1",
+      "size": 5103,
+      "mtimeMs": 1795779144510.2007,
+      "updatedAt": "2026-11-27T14:13:24.899Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "splitList",
+          "kind": "fn",
+          "startLine": 8,
+          "endLine": 8,
+          "tokens": 48
+        },
+        {
+          "name": "RowField",
+          "kind": "section",
+          "startLine": 12,
+          "endLine": 22,
+          "tokens": 101
+        },
+        {
+          "name": "RowsEditorProps",
+          "kind": "section",
+          "startLine": 24,
+          "endLine": 35,
+          "tokens": 124
+        },
+        {
+          "name": "RowsEditor",
+          "kind": "fn",
+          "startLine": 38,
+          "endLine": 88,
+          "tokens": 1059
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/components/forms/inputs.tsx",
+        "src/components/forms/switch-field.tsx",
+        "src/components/forms/tag-input.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/forms/search-input.tsx": {
+      "description": "SearchInput",
+      "tokens": 356,
+      "hash": "d442e2539b178deb",
+      "size": 1245,
+      "mtimeMs": 1795695795337.3865,
+      "updatedAt": "2026-11-27T14:13:24.901Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/forms/switch-field.tsx": {
+      "description": "SwitchField",
+      "tokens": 255,
+      "hash": "ff134afa86ef5897",
+      "size": 890,
+      "mtimeMs": 1795695795332.2495,
+      "updatedAt": "2026-11-27T14:13:24.902Z",
+      "source": "scan",
+      "importance": 0.1509
+    },
+    "src/components/forms/tag-input.tsx": {
+      "description": "Show tags as #tag.",
+      "tokens": 881,
+      "hash": "aeb223aac6c1aa06",
+      "size": 3081,
+      "mtimeMs": 1795778991551.34,
+      "updatedAt": "2026-11-27T14:13:24.903Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "TagInputProps",
+          "kind": "section",
+          "startLine": 5,
+          "endLine": 15,
+          "tokens": 81
+        },
+        {
+          "name": "TagInput",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 68,
+          "tokens": 745
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1509
+    },
+    "src/components/layout/app-shell.tsx": {
+      "description": "Page frame: content column, bottom fade, floating nav, create menu and shared panels.",
+      "tokens": 456,
+      "hash": "cc9b32dd9691d99c",
+      "size": 1594,
+      "mtimeMs": 1795729579451.1467,
+      "updatedAt": "2026-11-27T14:13:24.905Z",
+      "source": "scan",
+      "imports": [
+        "src/components/layout/bottom-nav.tsx",
+        "src/components/layout/create-menu.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/layout/bottom-nav.tsx": {
+      "description": "Floating pill nav plus the round create button. Same on every screen size.",
+      "tokens": 568,
+      "hash": "6094b857f1645c6a",
+      "size": 1986,
+      "mtimeMs": 1795729579361.1934,
+      "updatedAt": "2026-11-27T14:13:24.907Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "BottomNav",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 44,
+          "tokens": 365
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1676
+    },
+    "src/components/layout/create-menu.tsx": {
+      "description": "ITEMS",
+      "tokens": 440,
+      "hash": "d6b2930d08975973",
+      "size": 1538,
+      "mtimeMs": 1795718624423.3264,
+      "updatedAt": "2026-11-27T14:13:24.908Z",
+      "source": "scan",
+      "importance": 0.1676
+    },
+    "src/components/layout/grids.tsx": {
+      "description": "1 → 2 → 3 columns for piece and post cards.",
+      "tokens": 358,
+      "hash": "06a0a6b42e113d86",
+      "size": 1258,
+      "mtimeMs": 1795695912557.5789,
+      "updatedAt": "2026-11-27T14:13:24.909Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/layout/selection.tsx": {
+      "description": "Select mode for a list: which ids are picked, and whether select mode is on.",
+      "tokens": 1004,
+      "hash": "db63e9c30ec74683",
+      "size": 3512,
+      "mtimeMs": 1795724586710.5593,
+      "updatedAt": "2026-11-27T14:13:24.911Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "useSelection",
+          "kind": "fn",
+          "startLine": 7,
+          "endLine": 13,
+          "tokens": 120
+        },
+        {
+          "name": "Selectable",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 36,
+          "tokens": 326
+        },
+        {
+          "name": "SelectionBar",
+          "kind": "fn",
+          "startLine": 39,
+          "endLine": 51,
+          "tokens": 430
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/media/link-viewer.tsx": {
+      "description": "False when the site is known to refuse being shown inside other apps.",
+      "tokens": 996,
+      "hash": "3d6765ac4f42467f",
+      "size": 3484,
+      "mtimeMs": 1795708694468.574,
+      "updatedAt": "2026-11-27T14:13:24.915Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "LinkViewerProps",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 14,
+          "tokens": 58
+        },
+        {
+          "name": "LinkViewer",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 68,
+          "tokens": 844
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.2176
+    },
+    "src/components/media/viewer.tsx": {
+      "description": "Full-screen viewer for a link or an image, opened from anywhere with openViewer().",
+      "tokens": 580,
+      "hash": "aace48b1d126f55b",
+      "size": 2030,
+      "mtimeMs": 1795708694472.5547,
+      "updatedAt": "2026-11-27T14:13:24.917Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Item",
+          "kind": "section",
+          "startLine": 8,
+          "endLine": 8,
+          "tokens": 34
+        },
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 10,
+          "tokens": 10
+        },
+        {
+          "name": "set",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 20
+        },
+        {
+          "name": "openViewer",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 12,
+          "tokens": 13
+        },
+        {
+          "name": "Viewer",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 34,
+          "tokens": 409
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/components/media/link-viewer.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/ui/brand-dot.tsx": {
+      "description": "BrandDot",
+      "tokens": 99,
+      "hash": "5608777e8498ce25",
+      "size": 344,
+      "mtimeMs": 1795695755599.676,
+      "updatedAt": "2026-11-27T14:13:24.922Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/button.tsx": {
+      "description": "Shows a spinner, keeps the width and blocks clicks.",
+      "tokens": 629,
+      "hash": "ea703904e81df66d",
+      "size": 2201,
+      "mtimeMs": 1795695704414.4724,
+      "updatedAt": "2026-11-27T14:13:24.925Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ButtonProps",
+          "kind": "section",
+          "startLine": 31,
+          "endLine": 35,
+          "tokens": 50
+        },
+        {
+          "name": "Button",
+          "kind": "fn",
+          "startLine": 37,
+          "endLine": 50,
+          "tokens": 128
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/card.tsx": {
+      "description": "White rounded surface used everywhere.",
+      "tokens": 80,
+      "hash": "fd41953b1d215ead",
+      "size": 278,
+      "mtimeMs": 1795695755571.8406,
+      "updatedAt": "2026-11-27T14:13:24.928Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/chip.tsx": {
+      "description": "Colour dot before the label, e.g. a brand colour.",
+      "tokens": 746,
+      "hash": "4fc9f2039e6499b3",
+      "size": 2608,
+      "mtimeMs": 1795787927141.4155,
+      "updatedAt": "2026-11-27T14:13:24.936Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ChipProps",
+          "kind": "section",
+          "startLine": 5,
+          "endLine": 11,
+          "tokens": 60
+        },
+        {
+          "name": "Chip",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 35,
+          "tokens": 270
+        },
+        {
+          "name": "ChipOption",
+          "kind": "section",
+          "startLine": 37,
+          "endLine": 42,
+          "tokens": 31
+        },
+        {
+          "name": "ChipGroupProps",
+          "kind": "section",
+          "startLine": 44,
+          "endLine": 54,
+          "tokens": 94
+        },
+        {
+          "name": "ChipGroup",
+          "kind": "fn",
+          "startLine": 57,
+          "endLine": 73,
+          "tokens": 230
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/dialog.tsx": {
+      "description": "Dialog — renders modal",
+      "tokens": 1165,
+      "hash": "3d505fe41b36aa01",
+      "size": 4075,
+      "mtimeMs": 1795695704433.2063,
+      "updatedAt": "2026-11-27T14:13:24.939Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Dialog",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 12,
+          "tokens": 36
+        },
+        {
+          "name": "DialogTrigger",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 16,
+          "tokens": 42
+        },
+        {
+          "name": "DialogPortal",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 20,
+          "tokens": 41
+        },
+        {
+          "name": "DialogClose",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 24,
+          "tokens": 40
+        },
+        {
+          "name": "DialogOverlay",
+          "kind": "fn",
+          "startLine": 26,
+          "endLine": 40,
+          "tokens": 123
+        },
+        {
+          "name": "DialogContent",
+          "kind": "fn",
+          "startLine": 42,
+          "endLine": 81,
+          "tokens": 352
+        },
+        {
+          "name": "DialogHeader",
+          "kind": "fn",
+          "startLine": 83,
+          "endLine": 91,
+          "tokens": 62
+        },
+        {
+          "name": "DialogFooter",
+          "kind": "fn",
+          "startLine": 93,
+          "endLine": 118,
+          "tokens": 167
+        },
+        {
+          "name": "DialogTitle",
+          "kind": "fn",
+          "startLine": 120,
+          "endLine": 131,
+          "tokens": 81
+        },
+        {
+          "name": "DialogDescription",
+          "kind": "fn",
+          "startLine": 133,
+          "endLine": 147,
+          "tokens": 104
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/icon-button.tsx": {
+      "description": "Required: icon buttons have no visible text.",
+      "tokens": 461,
+      "hash": "999e0c75bdc3a7fa",
+      "size": 1612,
+      "mtimeMs": 1795695755549.6304,
+      "updatedAt": "2026-11-27T14:13:24.941Z",
+      "source": "scan",
+      "importance": 0.2176
+    },
+    "src/components/ui/input.tsx": {
+      "description": "Input",
+      "tokens": 297,
+      "hash": "65848da76834211a",
+      "size": 1039,
+      "mtimeMs": 1795695704429.708,
+      "updatedAt": "2026-11-27T14:13:24.943Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/label.tsx": {
+      "description": "Label",
+      "tokens": 144,
+      "hash": "bec48d20e3585301",
+      "size": 503,
+      "mtimeMs": 1795695704430.8145,
+      "updatedAt": "2026-11-27T14:13:24.949Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/media.tsx": {
+      "description": "Shown when there is no image: brand colour + text.",
+      "tokens": 427,
+      "hash": "4e65463642feb48b",
+      "size": 1493,
+      "mtimeMs": 1795695755606.9763,
+      "updatedAt": "2026-11-27T14:13:24.954Z",
+      "source": "scan",
+      "imports": [
+        "src/components/ui/skeleton.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/ui/overlay-tag.tsx": {
+      "description": "Dark glass label that sits on top of images.",
+      "tokens": 121,
+      "hash": "1ae10b60d48ae627",
+      "size": 421,
+      "mtimeMs": 1795695755603.5415,
+      "updatedAt": "2026-11-27T14:13:24.956Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/page-header.tsx": {
+      "description": "PageHeader",
+      "tokens": 244,
+      "hash": "4eef9830381723e3",
+      "size": 852,
+      "mtimeMs": 1795695755591.7441,
+      "updatedAt": "2026-11-27T14:13:24.959Z",
+      "source": "scan",
+      "imports": [
+        "src/components/ui/icon-button.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/components/ui/panel.tsx": {
+      "description": "Bottom sheet on phones, centred card on larger screens. Used for filters, reminders, menus.",
+      "tokens": 695,
+      "hash": "9f8eefc81d0bd0ee",
+      "size": 2432,
+      "mtimeMs": 1795695819108.4807,
+      "updatedAt": "2026-11-27T14:13:24.965Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PanelProps",
+          "kind": "section",
+          "startLine": 6,
+          "endLine": 14,
+          "tokens": 53
+        },
+        {
+          "name": "Panel",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 45,
+          "tokens": 570
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/pill-tabs.tsx": {
+      "description": "Tabs inside one white pill, e.g. Upcoming 4 · Drafts 2 · Feed view.",
+      "tokens": 458,
+      "hash": "40a358560655e827",
+      "size": 1603,
+      "mtimeMs": 1795724315231.548,
+      "updatedAt": "2026-11-27T14:13:24.967Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/platform-badge.tsx": {
+      "description": "Round white badge with the platform's short name, used on image cards.",
+      "tokens": 167,
+      "hash": "9196aef2e3191103",
+      "size": 584,
+      "mtimeMs": 1795695755595.443,
+      "updatedAt": "2026-11-27T14:13:24.972Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/progress-bar.tsx": {
+      "description": "0 to 1.",
+      "tokens": 232,
+      "hash": "53e1b5b5cf62487c",
+      "size": 812,
+      "mtimeMs": 1795695755576.5994,
+      "updatedAt": "2026-11-27T14:13:24.974Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/section-header.tsx": {
+      "description": "Text for the right-hand action, e.g. \"See all\".",
+      "tokens": 372,
+      "hash": "e738003e6638908f",
+      "size": 1299,
+      "mtimeMs": 1795696997687.3057,
+      "updatedAt": "2026-11-27T14:13:24.977Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/segmented.tsx": {
+      "description": "Two or three equal pill buttons, e.g. Weekly / Monthly.",
+      "tokens": 302,
+      "hash": "9cc221eb92d9e585",
+      "size": 1056,
+      "mtimeMs": 1795695755561.966,
+      "updatedAt": "2026-11-27T14:13:24.982Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/sheet.tsx": {
+      "description": "Sheet",
+      "tokens": 1263,
+      "hash": "06eab9ec29886178",
+      "size": 4419,
+      "mtimeMs": 1795695704428.0852,
+      "updatedAt": "2026-11-27T14:13:24.984Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Sheet",
+          "kind": "fn",
+          "startLine": 8,
+          "endLine": 10,
+          "tokens": 35
+        },
+        {
+          "name": "SheetTrigger",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 14,
+          "tokens": 41
+        },
+        {
+          "name": "SheetClose",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 18,
+          "tokens": 39
+        },
+        {
+          "name": "SheetPortal",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 22,
+          "tokens": 40
+        },
+        {
+          "name": "SheetOverlay",
+          "kind": "fn",
+          "startLine": 24,
+          "endLine": 35,
+          "tokens": 116
+        },
+        {
+          "name": "SheetContent",
+          "kind": "fn",
+          "startLine": 37,
+          "endLine": 79,
+          "tokens": 608
+        },
+        {
+          "name": "SheetHeader",
+          "kind": "fn",
+          "startLine": 81,
+          "endLine": 89,
+          "tokens": 63
+        },
+        {
+          "name": "SheetFooter",
+          "kind": "fn",
+          "startLine": 91,
+          "endLine": 99,
+          "tokens": 64
+        },
+        {
+          "name": "SheetTitle",
+          "kind": "fn",
+          "startLine": 101,
+          "endLine": 112,
+          "tokens": 81
+        },
+        {
+          "name": "SheetDescription",
+          "kind": "fn",
+          "startLine": 114,
+          "endLine": 125,
+          "tokens": 76
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/skeleton.tsx": {
+      "description": "Skeleton",
+      "tokens": 80,
+      "hash": "64ec43ffc0ad90e4",
+      "size": 280,
+      "mtimeMs": 1795695795317.7737,
+      "updatedAt": "2026-11-27T14:13:24.987Z",
+      "source": "scan",
+      "importance": 0.2176
+    },
+    "src/components/ui/sonner.tsx": {
+      "description": "Toaster",
+      "tokens": 351,
+      "hash": "2dd975ad2170ba25",
+      "size": 1226,
+      "mtimeMs": 1795695662412.7178,
+      "updatedAt": "2026-11-27T14:13:24.989Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/stat-group.tsx": {
+      "description": "Row of big numbers with labels, split by thin lines.",
+      "tokens": 282,
+      "hash": "4d2066767b85eff3",
+      "size": 987,
+      "mtimeMs": 1795696997507.5286,
+      "updatedAt": "2026-11-27T14:13:24.990Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/components/ui/switch.tsx": {
+      "description": "Switch",
+      "tokens": 514,
+      "hash": "3ff5ecfbf910463a",
+      "size": 1796,
+      "mtimeMs": 1795695704426.3923,
+      "updatedAt": "2026-11-27T14:13:24.991Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Switch",
+          "kind": "fn",
+          "startLine": 4,
+          "endLine": 27,
+          "tokens": 479
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/components/ui/textarea.tsx": {
+      "description": "Textarea",
+      "tokens": 241,
+      "hash": "fa0ce5e86f2d8315",
+      "size": 841,
+      "mtimeMs": 1795695704433.8208,
+      "updatedAt": "2026-11-27T14:13:24.992Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/data/__tests__/collections.test.ts": {
+      "description": "Declares piece",
+      "tokens": 356,
+      "hash": "b4a0631f29579ef2",
+      "size": 1244,
+      "mtimeMs": 1795786029894.0117,
+      "updatedAt": "2026-11-27T14:13:24.996Z",
+      "source": "scan",
+      "imports": [
+        "src/data/store.ts",
+        "src/data/selectors.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/data/actions.ts": {
+      "description": "Turns an idea into a piece, carrying its words, pictures, link and platform.",
+      "tokens": 2962,
+      "hash": "88983fc024f33819",
+      "size": 10365,
+      "mtimeMs": 1795785855715.2917,
+      "updatedAt": "2026-11-27T14:13:25.000Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "saveReminder",
+          "kind": "fn",
+          "startLine": 8,
+          "endLine": 13,
+          "tokens": 82
+        },
+        {
+          "name": "setReminderDone",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 17,
+          "tokens": 47
+        },
+        {
+          "name": "deleteReminder",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 21,
+          "tokens": 36
+        },
+        {
+          "name": "addBrand",
+          "kind": "fn",
+          "startLine": 23,
+          "endLine": 30,
+          "tokens": 70
+        },
+        {
+          "name": "saveIdea",
+          "kind": "fn",
+          "startLine": 34,
+          "endLine": 39,
+          "tokens": 78
+        },
+        {
+          "name": "deleteIdea",
+          "kind": "fn",
+          "startLine": 41,
+          "endLine": 45,
+          "tokens": 51
+        },
+        {
+          "name": "createPiece",
+          "kind": "fn",
+          "startLine": 49,
+          "endLine": 65,
+          "tokens": 126
+        },
+        {
+          "name": "pieceFromIdea",
+          "kind": "fn",
+          "startLine": 68,
+          "endLine": 83,
+          "tokens": 333
+        },
+        {
+          "name": "updatePiece",
+          "kind": "fn",
+          "startLine": 85,
+          "endLine": 98,
+          "tokens": 153
+        },
+        {
+          "name": "deletePiece",
+          "kind": "fn",
+          "startLine": 100,
+          "endLine": 104,
+          "tokens": 66
+        },
+        {
+          "name": "duplicatePiece",
+          "kind": "fn",
+          "startLine": 106,
+          "endLine": 112,
+          "tokens": 129
+        },
+        {
+          "name": "platformDefaults",
+          "kind": "fn",
+          "startLine": 116,
+          "endLine": 126,
+          "tokens": 122
+        },
+        {
+          "name": "addPlatform",
+          "kind": "fn",
+          "startLine": 128,
+          "endLine": 137,
+          "tokens": 156
+        },
+        {
+          "name": "updatePost",
+          "kind": "fn",
+          "startLine": 140,
+          "endLine": 150,
+          "tokens": 102
+        },
+        {
+          "name": "removePlatform",
+          "kind": "fn",
+          "startLine": 152,
+          "endLine": 161,
+          "tokens": 125
+        },
+        {
+          "name": "updateBrand",
+          "kind": "fn",
+          "startLine": 165,
+          "endLine": 170,
+          "tokens": 87
+        },
+        {
+          "name": "deleteBrand",
+          "kind": "fn",
+          "startLine": 173,
+          "endLine": 178,
+          "tokens": 123
+        },
+        {
+          "name": "setBrandDates",
+          "kind": "fn",
+          "startLine": 180,
+          "endLine": 182,
+          "tokens": 58
+        },
+        {
+          "name": "updateMe",
+          "kind": "fn",
+          "startLine": 186,
+          "endLine": 188,
+          "tokens": 30
+        },
+        {
+          "name": "importData",
+          "kind": "fn",
+          "startLine": 191,
+          "endLine": 197,
+          "tokens": 104
+        },
+        {
+          "name": "exportData",
+          "kind": "fn",
+          "startLine": 199,
+          "endLine": 199,
+          "tokens": 19
+        },
+        {
+          "name": "deleteIdeas",
+          "kind": "fn",
+          "startLine": 203,
+          "endLine": 208,
+          "tokens": 61
+        },
+        {
+          "name": "deletePieces",
+          "kind": "fn",
+          "startLine": 210,
+          "endLine": 215,
+          "tokens": 76
+        },
+        {
+          "name": "createCollection",
+          "kind": "fn",
+          "startLine": 219,
+          "endLine": 226,
+          "tokens": 110
+        },
+        {
+          "name": "updateCollection",
+          "kind": "fn",
+          "startLine": 228,
+          "endLine": 230,
+          "tokens": 53
+        },
+        {
+          "name": "deleteCollection",
+          "kind": "fn",
+          "startLine": 233,
+          "endLine": 241,
+          "tokens": 101
+        },
+        {
+          "name": "collectionByName",
+          "kind": "fn",
+          "startLine": 244,
+          "endLine": 247,
+          "tokens": 90
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export function saveReminder(r: Omit<Reminder, \"id\"> & { id?: string }) {\nexport function setReminderDone(id: string, done: boolean) {\nexport function deleteReminder(id: string) {\nexport function addBrand(name: string): Brand {\nexport function saveIdea(idea: Idea) {\nexport function deleteIdea(id: string) {\nexport function createPiece(init: Partial<Piece> = {}): Piece {\nexport function pieceFromIdea(idea: Idea): Piece {\nexport function updatePiece(id: string, patch: Partial<Piece>) {\nexport function deletePiece(id: string) {\nexport function duplicatePiece(id: string) {\nexport const platformDefaults = (platform: PlatformId) => {\nexport function addPlatform(pieceId: string, platform: PlatformId): Post {\nexport function updatePost(id: string, patch: Partial<Post>) {\nexport function removePlatform(postId: string) {\nexport function updateBrand(id: string, patch: Partial<Brand>) {\nexport function deleteBrand(id: string) {\nexport function setBrandDates(brandId: string, dates: KeyDate[]) {\nexport function updateMe(patch: Partial<Me>) {\nexport function importData(json: string) {\nexport const exportData = () => JSON.stringify(getData(), null, 2)\nexport function deleteIdeas(ids: string[]) {\nexport function deletePieces(ids: string[]) {\nexport function createCollection(kind: Collection[\"kind\"], name: string, brandId?: string): Collection {",
+      "imports": [
+        "src/data/store.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/data/filters.ts": {
+      "description": "Filters shared by Ideas, Content and Calendar, kept while you move between pages.",
+      "tokens": 558,
+      "hash": "5aaac25132769f12",
+      "size": 1951,
+      "mtimeMs": 1795785973260.003,
+      "updatedAt": "2026-11-27T14:13:25.004Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Filters",
+          "kind": "section",
+          "startLine": 5,
+          "endLine": 5,
+          "tokens": 45
+        },
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 9,
+          "tokens": 10
+        },
+        {
+          "name": "setFilters",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 10,
+          "tokens": 34
+        },
+        {
+          "name": "clearFilters",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 21
+        },
+        {
+          "name": "useFilters",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 12,
+          "tokens": 34
+        },
+        {
+          "name": "FilterKey",
+          "kind": "section",
+          "startLine": 14,
+          "endLine": 14,
+          "tokens": 15
+        },
+        {
+          "name": "countActive",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 15,
+          "tokens": 27
+        },
+        {
+          "name": "has",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 17,
+          "tokens": 31
+        },
+        {
+          "name": "matchIdea",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 20,
+          "tokens": 61
+        },
+        {
+          "name": "matchPiece",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 30,
+          "tokens": 128
+        },
+        {
+          "name": "matchPost",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 33,
+          "tokens": 55
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/data/selectors.ts": {
+      "description": "Pillar names for a brand (from its profile, then any used on pieces), or for all brands.",
+      "tokens": 496,
+      "hash": "08e2ef8c6d73d84a",
+      "size": 1734,
+      "mtimeMs": 1795785855733.5493,
+      "updatedAt": "2026-11-27T14:13:25.006Z",
+      "source": "scan",
+      "imports": [
+        "src/data/store.ts"
+      ],
+      "importance": 0.1676
+    },
+    "src/data/store.ts": {
+      "description": "Local data store, saved in this browser. It stands in for Supabase:",
+      "tokens": 1776,
+      "hash": "83752abc70fabdb9",
+      "size": 6213,
+      "mtimeMs": 1795785838055.3545,
+      "updatedAt": "2026-11-27T14:13:25.007Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "newId",
+          "kind": "fn",
+          "startLine": 6,
+          "endLine": 6,
+          "tokens": 34
+        },
+        {
+          "name": "Me",
+          "kind": "section",
+          "startLine": 13,
+          "endLine": 26,
+          "tokens": 124
+        },
+        {
+          "name": "emptyMe",
+          "kind": "fn",
+          "startLine": 27,
+          "endLine": 27,
+          "tokens": 46
+        },
+        {
+          "name": "KeyDate",
+          "kind": "section",
+          "startLine": 29,
+          "endLine": 29,
+          "tokens": 24
+        },
+        {
+          "name": "Data",
+          "kind": "section",
+          "startLine": 30,
+          "endLine": 39,
+          "tokens": 51
+        },
+        {
+          "name": "seed",
+          "kind": "fn",
+          "startLine": 45,
+          "endLine": 45,
+          "tokens": 39
+        },
+        {
+          "name": "withSharedContent",
+          "kind": "fn",
+          "startLine": 50,
+          "endLine": 62,
+          "tokens": 183
+        },
+        {
+          "name": "withCollections",
+          "kind": "fn",
+          "startLine": 65,
+          "endLine": 84,
+          "tokens": 292
+        },
+        {
+          "name": "withoutSamples",
+          "kind": "fn",
+          "startLine": 88,
+          "endLine": 104,
+          "tokens": 209
+        },
+        {
+          "name": "load",
+          "kind": "fn",
+          "startLine": 106,
+          "endLine": 116,
+          "tokens": 101
+        },
+        {
+          "name": "listeners",
+          "kind": "fn",
+          "startLine": 119,
+          "endLine": 119,
+          "tokens": 12
+        },
+        {
+          "name": "getData",
+          "kind": "fn",
+          "startLine": 121,
+          "endLine": 121,
+          "tokens": 12
+        },
+        {
+          "name": "setData",
+          "kind": "fn",
+          "startLine": 123,
+          "endLine": 127,
+          "tokens": 58
+        },
+        {
+          "name": "resetData",
+          "kind": "fn",
+          "startLine": 129,
+          "endLine": 129,
+          "tokens": 16
+        },
+        {
+          "name": "subscribeData",
+          "kind": "fn",
+          "startLine": 132,
+          "endLine": 132,
+          "tokens": 30
+        },
+        {
+          "name": "replaceData",
+          "kind": "fn",
+          "startLine": 135,
+          "endLine": 135,
+          "tokens": 48
+        },
+        {
+          "name": "subscribe",
+          "kind": "fn",
+          "startLine": 139,
+          "endLine": 139,
+          "tokens": 28
+        },
+        {
+          "name": "useData",
+          "kind": "fn",
+          "startLine": 142,
+          "endLine": 144,
+          "tokens": 33
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.595
+    },
+    "src/data/sync.ts": {
+      "description": "Which store list lives in which table.",
+      "tokens": 1258,
+      "hash": "30d03ea17a93a1f8",
+      "size": 4400,
+      "mtimeMs": 1795785823289.4753,
+      "updatedAt": "2026-11-27T14:13:25.009Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ListKey",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 7,
+          "tokens": 10
+        },
+        {
+          "name": "SyncState",
+          "kind": "section",
+          "startLine": 10,
+          "endLine": 10,
+          "tokens": 24
+        },
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 12,
+          "tokens": 10
+        },
+        {
+          "name": "setStatus",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 13,
+          "tokens": 22
+        },
+        {
+          "name": "useSyncStatus",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 14,
+          "tokens": 34
+        },
+        {
+          "name": "stop",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 19,
+          "tokens": 11
+        },
+        {
+          "name": "pull",
+          "kind": "fn",
+          "startLine": 21,
+          "endLine": 39,
+          "tokens": 307
+        },
+        {
+          "name": "push",
+          "kind": "fn",
+          "startLine": 41,
+          "endLine": 66,
+          "tokens": 331
+        },
+        {
+          "name": "startSync",
+          "kind": "fn",
+          "startLine": 73,
+          "endLine": 92,
+          "tokens": 255
+        },
+        {
+          "name": "stopSync",
+          "kind": "fn",
+          "startLine": 94,
+          "endLine": 99,
+          "tokens": 26
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/data/store.ts"
+      ],
+      "importance": 0.2176
+    },
+    "src/data/use-initial-load.ts": {
+      "description": "True while the app's data is first loading: the first pull from Supabase",
+      "tokens": 181,
+      "hash": "f99760ff522bedda",
+      "size": 633,
+      "mtimeMs": 1795700174326.2812,
+      "updatedAt": "2026-11-27T14:13:25.010Z",
+      "source": "scan",
+      "imports": [
+        "src/data/sync.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/features/agenda/agenda-list.tsx": {
+      "description": "Reminders, due pieces and key dates as rows.",
+      "tokens": 492,
+      "hash": "d378973df8d78894",
+      "size": 1720,
+      "mtimeMs": 1795728605682.279,
+      "updatedAt": "2026-11-27T14:13:25.012Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/features/auth/account-card.tsx": {
+      "description": "Signed-in email, sync status, password change and sign out.",
+      "tokens": 916,
+      "hash": "6d00de8054aac93c",
+      "size": 3208,
+      "mtimeMs": 1795700174331.1921,
+      "updatedAt": "2026-11-27T14:13:25.016Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "AccountCard",
+          "kind": "fn",
+          "startLine": 23,
+          "endLine": 73,
+          "tokens": 652
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/features/auth/auth-gate.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/features/auth/auth-gate.tsx": {
+      "description": "Tracks the session for the whole app.",
+      "tokens": 568,
+      "hash": "9ffe3050ca35c1ee",
+      "size": 1985,
+      "mtimeMs": 1795722755010.7148,
+      "updatedAt": "2026-11-27T14:13:25.017Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "AuthState",
+          "kind": "section",
+          "startLine": 9,
+          "endLine": 9,
+          "tokens": 18
+        },
+        {
+          "name": "useCurrentSession",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 20
+        },
+        {
+          "name": "AuthProvider",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 17,
+          "tokens": 52
+        },
+        {
+          "name": "RequireAuth",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 28,
+          "tokens": 145
+        },
+        {
+          "name": "SignInRoute",
+          "kind": "fn",
+          "startLine": 31,
+          "endLine": 40,
+          "tokens": 126
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/features/auth/session.ts",
+        "src/features/auth/sign-in-page.tsx"
+      ],
+      "importance": 0.3175
+    },
+    "src/features/auth/delete-account.tsx": {
+      "description": "Danger zone: permanently delete the account and everything in it.",
+      "tokens": 1240,
+      "hash": "f40a3ba96ee6cee2",
+      "size": 4344,
+      "mtimeMs": 1795730186572.0918,
+      "updatedAt": "2026-11-27T14:13:25.019Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "DeleteAccount",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 97,
+          "tokens": 1033
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/features/auth/auth-gate.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/features/auth/session.ts": {
+      "description": "Tracks the signed-in session and starts or stops syncing with it.",
+      "tokens": 270,
+      "hash": "1e37fcce4bd1adb4",
+      "size": 945,
+      "mtimeMs": 1795700144340.552,
+      "updatedAt": "2026-11-27T14:13:25.020Z",
+      "source": "scan",
+      "importance": 0.2526
+    },
+    "src/features/auth/sign-in-page.tsx": {
+      "description": "Asks Supabase whether the Google provider is switched on.",
+      "tokens": 1796,
+      "hash": "b3ebe832af1c35d5",
+      "size": 6283,
+      "mtimeMs": 1795726000763.9902,
+      "updatedAt": "2026-11-27T14:13:25.022Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Mode",
+          "kind": "section",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 7
+        },
+        {
+          "name": "SignInPage",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 90,
+          "tokens": 1347
+        },
+        {
+          "name": "googleEnabled",
+          "kind": "fn",
+          "startLine": 93,
+          "endLine": 104,
+          "tokens": 136
+        },
+        {
+          "name": "GoogleMark",
+          "kind": "fn",
+          "startLine": 106,
+          "endLine": 115,
+          "tokens": 173
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.2526
+    },
+    "src/features/brands/brand-profile.tsx": {
+      "description": "The 13 profile sections, saved as you type.",
+      "tokens": 4562,
+      "hash": "0a519bb4ed5722a8",
+      "size": 15973,
+      "mtimeMs": 1795779159734.35,
+      "updatedAt": "2026-11-27T14:13:25.025Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "platformOptions",
+          "kind": "fn",
+          "startLine": 29,
+          "endLine": 29,
+          "tokens": 28
+        },
+        {
+          "name": "Section",
+          "kind": "fn",
+          "startLine": 31,
+          "endLine": 42,
+          "tokens": 229
+        },
+        {
+          "name": "n",
+          "kind": "fn",
+          "startLine": 44,
+          "endLine": 44,
+          "tokens": 28
+        },
+        {
+          "name": "BrandProfile",
+          "kind": "fn",
+          "startLine": 47,
+          "endLine": 197,
+          "tokens": 3919
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const platformOptions = Object.entries(PLATFORMS).map(([value, p]) => ({ value, label: p.name }))\nfunction Section({ id, title, summary, open, onToggle, children }: { id: string; title: string; summary: string; open: boolean; onToggle: (id: string) => void; children: ReactNode }) {\nconst n = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`\nexport function BrandProfile({ brand: stored }: { brand: Brand }) {",
+      "importance": 0.1176
+    },
+    "src/features/brands/brand-settings.tsx": {
+      "description": "Name, colour, logo and delete. Changes apply straight away.",
+      "tokens": 1038,
+      "hash": "24d5e68702b6eec5",
+      "size": 3630,
+      "mtimeMs": 1795697747505.1252,
+      "updatedAt": "2026-11-27T14:13:25.026Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "BrandSettings",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 67,
+          "tokens": 836
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/collections/collection-picker.tsx": {
+      "description": "Prefer and tag new ones with this brand.",
+      "tokens": 1334,
+      "hash": "d379e8af031fee44",
+      "size": 4668,
+      "mtimeMs": 1795785879772.6843,
+      "updatedAt": "2026-11-27T14:13:25.028Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Props",
+          "kind": "section",
+          "startLine": 10,
+          "endLine": 19,
+          "tokens": 75
+        },
+        {
+          "name": "CollectionPicker",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 80,
+          "tokens": 1135
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/collections/playlist-card.tsx": {
+      "description": "A campaign or series shown like a playlist: a stacked cover with the piece count",
+      "tokens": 770,
+      "hash": "c218ab185efb74f5",
+      "size": 2694,
+      "mtimeMs": 1795787997304.6638,
+      "updatedAt": "2026-11-27T14:13:25.030Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PlaylistCard",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 46,
+          "tokens": 635
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/collections/progress-line.tsx": {
+      "description": "Bar plus \"4 of 7 posted · 2 scheduled · 1 to make\".",
+      "tokens": 187,
+      "hash": "afb0047429e2d0f6",
+      "size": 656,
+      "mtimeMs": 1795785914006.5933,
+      "updatedAt": "2026-11-27T14:13:25.032Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/features/export/export-panel.tsx": {
+      "description": "Pieces on screen right now (after filters and stage).",
+      "tokens": 1355,
+      "hash": "ad4a7eeabe30a7ae",
+      "size": 4743,
+      "mtimeMs": 1795719513868.3674,
+      "updatedAt": "2026-11-27T14:13:25.034Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Scope",
+          "kind": "section",
+          "startLine": 14,
+          "endLine": 14,
+          "tokens": 12
+        },
+        {
+          "name": "Kind",
+          "kind": "section",
+          "startLine": 15,
+          "endLine": 15,
+          "tokens": 10
+        },
+        {
+          "name": "ExportPanelProps",
+          "kind": "section",
+          "startLine": 17,
+          "endLine": 24,
+          "tokens": 66
+        },
+        {
+          "name": "ExportPanel",
+          "kind": "fn",
+          "startLine": 27,
+          "endLine": 84,
+          "tokens": 1074
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/filters/filter-panel.tsx": {
+      "description": "Round filter button with a count, opening the filter panel for the given keys.",
+      "tokens": 829,
+      "hash": "6bb8e69d5496ede4",
+      "size": 2900,
+      "mtimeMs": 1795785973261.4053,
+      "updatedAt": "2026-11-27T14:13:25.036Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "FilterButton",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 57,
+          "tokens": 651
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/import/file-import.tsx": {
+      "description": "Creates one piece per item, filled in the same way you'd fill the content editor.",
+      "tokens": 3230,
+      "hash": "5791b356e33845e1",
+      "size": 11309,
+      "mtimeMs": 1795786003135.0847,
+      "updatedAt": "2026-11-27T14:13:25.039Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "createAll",
+          "kind": "fn",
+          "startLine": 24,
+          "endLine": 51,
+          "tokens": 472
+        },
+        {
+          "name": "FileImport",
+          "kind": "fn",
+          "startLine": 53,
+          "endLine": 187,
+          "tokens": 2420
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "function createAll(items: ImportItem[], brandId: string) {\nexport function FileImport({ open }: { open: boolean }) {",
+      "imports": [
+        "src/features/import/import-panel.tsx"
+      ],
+      "importance": 0.7625
+    },
+    "src/features/import/import-panel.tsx": {
+      "description": "Import a content calendar from a file or pasted text.",
+      "tokens": 151,
+      "hash": "fba2a343bc8eeb6a",
+      "size": 526,
+      "mtimeMs": 1795718624290.4556,
+      "updatedAt": "2026-11-27T14:13:25.040Z",
+      "source": "scan",
+      "imports": [
+        "src/features/import/file-import.tsx"
+      ],
+      "importance": 0.7625
+    },
+    "src/features/onboarding/getting-started.tsx": {
+      "description": "First-run checklist on Home: five steps that set up a working loop. Each row is the shortcut to do it.",
+      "tokens": 1602,
+      "hash": "0e37bfe09e7b7cb7",
+      "size": 5604,
+      "mtimeMs": 1795729919289.6963,
+      "updatedAt": "2026-11-27T14:13:25.042Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "GettingStarted",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 91,
+          "tokens": 1449
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/onboarding/product-tour.tsx": {
+      "description": "Start the tour from anywhere (e.g. Profile → Take the tour).",
+      "tokens": 2038,
+      "hash": "ec2302734fc994b0",
+      "size": 7133,
+      "mtimeMs": 1795729690461.0854,
+      "updatedAt": "2026-11-27T14:13:25.044Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 13,
+          "tokens": 10
+        },
+        {
+          "name": "startProductTour",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 14,
+          "tokens": 22
+        },
+        {
+          "name": "ProductTour",
+          "kind": "fn",
+          "startLine": 33,
+          "endLine": 129,
+          "tokens": 1246
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const ls = new Set<() => void>()\nexport const startProductTour = () => { requested++; ls.forEach((l) => l()) }\nexport function ProductTour() {",
+      "importance": 0.1176
+    },
+    "src/features/pieces/assets.tsx": {
+      "description": "Pictures and links that belong to a piece. Everything opens inside the app.",
+      "tokens": 1412,
+      "hash": "8f076b49727d1cb5",
+      "size": 4946,
+      "mtimeMs": 1795717915154.08,
+      "updatedAt": "2026-11-27T14:13:25.048Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Assets",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 75,
+          "tokens": 1219
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/pieces/part-editor.tsx": {
+      "description": "One block of a piece: text, a list, numbered scenes/slides, images or links.",
+      "tokens": 1908,
+      "hash": "918ddfafba4e1687",
+      "size": 6675,
+      "mtimeMs": 1795778795178.2756,
+      "updatedAt": "2026-11-27T14:13:25.052Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PartEditorProps",
+          "kind": "section",
+          "startLine": 10,
+          "endLine": 14,
+          "tokens": 28
+        },
+        {
+          "name": "PartEditor",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 105,
+          "tokens": 1665
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/features/pieces/publishing.tsx": {
+      "description": "Platform chips: tick where the piece goes.",
+      "tokens": 2138,
+      "hash": "7bfea0d974771d1c",
+      "size": 7482,
+      "mtimeMs": 1795783157453.124,
+      "updatedAt": "2026-11-27T14:13:25.054Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PostingTo",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 37,
+          "tokens": 250
+        },
+        {
+          "name": "SharedPost",
+          "kind": "fn",
+          "startLine": 40,
+          "endLine": 76,
+          "tokens": 792
+        },
+        {
+          "name": "PlatformExtras",
+          "kind": "fn",
+          "startLine": 79,
+          "endLine": 127,
+          "tokens": 809
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export function PostingTo({ pieceId, posts }: { pieceId: string; posts: Post[] }) {\nexport function SharedPost({ piece, set, posts }: { piece: Piece; set: (patch: Partial<Piece>) => void; posts: Post[] }) {\nexport function PlatformExtras({ posts }: { posts: Post[] }) {",
+      "importance": 0.1176
+    },
+    "src/features/reminders/reminder-panel.tsx": {
+      "description": "Open from anywhere: openReminder() for a new one, openReminder(r) to edit.",
+      "tokens": 721,
+      "hash": "a9701c0fa735afd6",
+      "size": 2522,
+      "mtimeMs": 1795696932774.9636,
+      "updatedAt": "2026-11-27T14:13:25.056Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Target",
+          "kind": "section",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 17
+        },
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 13,
+          "tokens": 10
+        },
+        {
+          "name": "set",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 14,
+          "tokens": 19
+        },
+        {
+          "name": "openReminder",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 15,
+          "tokens": 26
+        },
+        {
+          "name": "ReminderPanel",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 58,
+          "tokens": 503
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/hooks/use-autosave.ts": {
+      "description": "Saves `value` a moment after it stops changing, and reports Saving / Saved / Could not save.",
+      "tokens": 251,
+      "hash": "e9b2885123b66e5f",
+      "size": 877,
+      "mtimeMs": 1795698344877.8735,
+      "updatedAt": "2026-11-27T14:13:25.058Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/hooks/use-keep-selected-visible.ts": {
+      "description": "For sideways-scrolling rows of chips or tabs: whenever the selected one changes,",
+      "tokens": 269,
+      "hash": "2183483bcb3396e8",
+      "size": 939,
+      "mtimeMs": 1795724315104.18,
+      "updatedAt": "2026-11-27T14:13:25.059Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/hooks/use-simulated-load.ts": {
+      "description": "Pretends to load for `ms`, then returns false. Only for demos until real data exists.",
+      "tokens": 118,
+      "hash": "87b0bda681ebf721",
+      "size": 412,
+      "mtimeMs": 1795695912575.549,
+      "updatedAt": "2026-11-27T14:13:25.061Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/index.css": {
+      "description": "Styles: 21 rules, 112 vars, 1 media queries, 6 animations, 1 layers",
+      "tokens": 1969,
+      "hash": "e2d89573318c3cac",
+      "size": 6890,
+      "mtimeMs": 1795778740025.1455,
+      "updatedAt": "2026-11-27T14:13:25.062Z",
+      "source": "scan",
+      "importance": 0.2176
+    },
+    "src/lib/__tests__/content-export.test.ts": {
+      "description": "Declares piece",
+      "tokens": 659,
+      "hash": "09bf46f48e9374b7",
+      "size": 2306,
+      "mtimeMs": 1795786014956.3406,
+      "updatedAt": "2026-11-27T14:13:25.066Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/content-export.ts",
+        "src/lib/content-import.ts",
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/__tests__/content-import.test.ts": {
+      "description": "Declares rows",
+      "tokens": 939,
+      "hash": "0dfab12115fd937b",
+      "size": 3294,
+      "mtimeMs": 1795786014958.9749,
+      "updatedAt": "2026-11-27T14:13:25.069Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/content-import.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/__tests__/embeds.test.ts": {
+      "description": "Declares d",
+      "tokens": 439,
+      "hash": "e31d0a3e4d8db82c",
+      "size": 1534,
+      "mtimeMs": 1795708832766.7078,
+      "updatedAt": "2026-11-27T14:13:25.070Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/embeds.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/__tests__/publishing.test.ts": {
+      "description": "Declares piece",
+      "tokens": 892,
+      "hash": "a606f04b79a865b3",
+      "size": 3120,
+      "mtimeMs": 1795783168613.5713,
+      "updatedAt": "2026-11-27T14:13:25.072Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "post",
+          "kind": "fn",
+          "startLine": 5,
+          "endLine": 5,
+          "tokens": 52
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/lib/publishing.ts",
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/agenda.ts": {
+      "description": "Reminders, pieces going out and brand key dates between two dates, in order.",
+      "tokens": 556,
+      "hash": "292901899edd460b",
+      "size": 1947,
+      "mtimeMs": 1795717950561.3076,
+      "updatedAt": "2026-11-27T14:13:25.073Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "AgendaItem",
+          "kind": "section",
+          "startLine": 4,
+          "endLine": 7,
+          "tokens": 108
+        },
+        {
+          "name": "agenda",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 24,
+          "tokens": 398
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/lib/dates.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/brand-profile.ts": {
+      "description": "A brand with every profile field filled in, so editors never meet undefined.",
+      "tokens": 251,
+      "hash": "78df1883f8129005",
+      "size": 877,
+      "mtimeMs": 1795697639708.0613,
+      "updatedAt": "2026-11-27T14:13:25.074Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/content-export.ts": {
+      "description": "Same columns, in the same order, as the import template, so an export can be imported back.",
+      "tokens": 1378,
+      "hash": "080c8b7051839523",
+      "size": 4823,
+      "mtimeMs": 1795786003138.5554,
+      "updatedAt": "2026-11-27T14:13:25.076Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "partText",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 9,
+          "tokens": 24
+        },
+        {
+          "name": "piecesToRows",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 39,
+          "tokens": 385
+        },
+        {
+          "name": "cell",
+          "kind": "fn",
+          "startLine": 41,
+          "endLine": 41,
+          "tokens": 24
+        },
+        {
+          "name": "toCSV",
+          "kind": "fn",
+          "startLine": 42,
+          "endLine": 42,
+          "tokens": 36
+        },
+        {
+          "name": "download",
+          "kind": "fn",
+          "startLine": 44,
+          "endLine": 51,
+          "tokens": 67
+        },
+        {
+          "name": "exportExcel",
+          "kind": "fn",
+          "startLine": 53,
+          "endLine": 61,
+          "tokens": 145
+        },
+        {
+          "name": "esc",
+          "kind": "fn",
+          "startLine": 63,
+          "endLine": 63,
+          "tokens": 39
+        },
+        {
+          "name": "printCalendar",
+          "kind": "fn",
+          "startLine": 66,
+          "endLine": 86,
+          "tokens": 479
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/lib/platforms.ts",
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1509
+    },
+    "src/lib/content-import.ts": {
+      "description": "One piece of content found in an imported file.",
+      "tokens": 4606,
+      "hash": "25c1cffce01e0923",
+      "size": 16144,
+      "mtimeMs": 1795786003132.7122,
+      "updatedAt": "2026-11-27T14:13:25.078Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ImportItem",
+          "kind": "section",
+          "startLine": 9,
+          "endLine": 31,
+          "tokens": 128
+        },
+        {
+          "name": "PLATFORM_ONLY",
+          "kind": "fn",
+          "startLine": 48,
+          "endLine": 48,
+          "tokens": 32
+        },
+        {
+          "name": "platformsIn",
+          "kind": "fn",
+          "startLine": 50,
+          "endLine": 57,
+          "tokens": 76
+        },
+        {
+          "name": "readDate",
+          "kind": "fn",
+          "startLine": 62,
+          "endLine": 84,
+          "tokens": 294
+        },
+        {
+          "name": "readTime",
+          "kind": "fn",
+          "startLine": 87,
+          "endLine": 95,
+          "tokens": 147
+        },
+        {
+          "name": "readStage",
+          "kind": "fn",
+          "startLine": 97,
+          "endLine": 105,
+          "tokens": 124
+        },
+        {
+          "name": "readFormat",
+          "kind": "fn",
+          "startLine": 107,
+          "endLine": 124,
+          "tokens": 232
+        },
+        {
+          "name": "splitList",
+          "kind": "fn",
+          "startLine": 127,
+          "endLine": 127,
+          "tokens": 33
+        },
+        {
+          "name": "key",
+          "kind": "fn",
+          "startLine": 130,
+          "endLine": 130,
+          "tokens": 16
+        },
+        {
+          "name": "Field",
+          "kind": "section",
+          "startLine": 135,
+          "endLine": 135,
+          "tokens": 62
+        },
+        {
+          "name": "guessField",
+          "kind": "fn",
+          "startLine": 161,
+          "endLine": 161,
+          "tokens": 34
+        },
+        {
+          "name": "findHeader",
+          "kind": "fn",
+          "startLine": 164,
+          "endLine": 170,
+          "tokens": 67
+        },
+        {
+          "name": "rowsToItems",
+          "kind": "fn",
+          "startLine": 172,
+          "endLine": 205,
+          "tokens": 491
+        },
+        {
+          "name": "textToItems",
+          "kind": "fn",
+          "startLine": 216,
+          "endLine": 271,
+          "tokens": 960
+        },
+        {
+          "name": "Parsed",
+          "kind": "section",
+          "startLine": 275,
+          "endLine": 277,
+          "tokens": 51
+        },
+        {
+          "name": "readImportFile",
+          "kind": "fn",
+          "startLine": 279,
+          "endLine": 291,
+          "tokens": 239
+        },
+        {
+          "name": "pdfText",
+          "kind": "fn",
+          "startLine": 293,
+          "endLine": 312,
+          "tokens": 285
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export interface ImportItem {\nconst PLATFORM_ONLY = new RegExp(PLATFORM_WORDS.map(([re]) => re.source).join(\"|\") + \"|[,&/+]|\\\\band\\\\b\", \"gi\")\nexport function platformsIn(text = \"\"): PlatformId[] {\nexport function readDate(raw: unknown, year = new Date().getFullYear()): string | undefined {\nexport function readTime(raw: unknown): string | undefined {\nconst readStage = (raw: string): Stage | undefined => {\nconst readFormat = (raw: string) => {\nconst splitList = (t: string) => t.split(/\\n|;/).map((x) => x.replace(/^\\s*\\d+[.)]\\s*/, \"\").trim()).filter(Boolean)\nconst key = () => `imp${Date.now().toString(36)}${n++}`\nexport type Field = \"title\" | \"brand\" | \"format\" | \"pillar\" | \"goal\" | \"campaign\" | \"series\" | \"stage\" | \"platform\" | \"date\" | \"time\" | \"caption\" | \"hashtags\" | \"hook\" | \"script\" | \"scenes\" | \"link\" | \"notes\" | \"skip\"\nexport const guessField = (header: string): Field => HEADER_WORDS.find(([re]) => re.test(header.trim()))?.[1] ?? \"skip\"\nexport function findHeader(rows: unknown[][]) {\nexport function rowsToItems(rows: unknown[][], headerIndex: number, mapping: Field[]): ImportItem[] {\nexport function textToItems(text: string): ImportItem[] {\nexport type Parsed =\nexport async function readImportFile(file: File): Promise<Parsed> {\nasync function pdfText(file: File) {",
+      "imports": [
+        "src/lib/dates.ts",
+        "src/lib/content-schema.ts",
+        "src/lib/types.ts",
+        "src/lib/link-details.ts"
+      ],
+      "importance": 0.2509
+    },
+    "src/lib/content-schema.ts": {
+      "description": "Kinds of parts a piece can be made of.",
+      "tokens": 2453,
+      "hash": "8e915a32df40b67b",
+      "size": 8585,
+      "mtimeMs": 1795697205796.796,
+      "updatedAt": "2026-11-27T14:13:25.081Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "makePart",
+          "kind": "fn",
+          "startLine": 47,
+          "endLine": 50,
+          "tokens": 60
+        },
+        {
+          "name": "partsProgress",
+          "kind": "fn",
+          "startLine": 53,
+          "endLine": 56,
+          "tokens": 70
+        },
+        {
+          "name": "FieldDef",
+          "kind": "section",
+          "startLine": 60,
+          "endLine": 65,
+          "tokens": 143
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export const makePart = (kind: string, id: string): Part => {\nexport const partsProgress = (parts: Part[] = []) => {\nexport type FieldDef =",
+      "imports": [
+        "src/lib/types.ts"
+      ],
+      "importance": 0.2422
+    },
+    "src/lib/dates.ts": {
+      "description": "\"Today\", \"Tomorrow\", \"Yesterday\" or \"Sat 28 Nov\".",
+      "tokens": 417,
+      "hash": "4325824530e81029",
+      "size": 1468,
+      "mtimeMs": 1795785914329.4177,
+      "updatedAt": "2026-11-27T14:13:25.082Z",
+      "source": "scan",
+      "importance": 0.3209
+    },
+    "src/lib/embeds.ts": {
+      "description": "Turns a pasted link into something the app can show itself:",
+      "tokens": 1185,
+      "hash": "051e3d628d5e3e39",
+      "size": 4147,
+      "mtimeMs": 1795708670686.698,
+      "updatedAt": "2026-11-27T14:13:25.084Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Embed",
+          "kind": "section",
+          "startLine": 5,
+          "endLine": 8,
+          "tokens": 64
+        },
+        {
+          "name": "getEmbed",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 48,
+          "tokens": 1022
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.2176
+    },
+    "src/lib/images.ts": {
+      "description": "Shrinks a picked image and returns it as a data URL. Swapped for Supabase Storage later.",
+      "tokens": 259,
+      "hash": "5e922bedb1cf6b3b",
+      "size": 904,
+      "mtimeMs": 1795697205806.6892,
+      "updatedAt": "2026-11-27T14:13:25.085Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/link-details.ts": {
+      "description": "Reads a link's title, description, author, thumbnail and hashtags through the",
+      "tokens": 362,
+      "hash": "37972cecc9d08f45",
+      "size": 1264,
+      "mtimeMs": 1795708726118.7637,
+      "updatedAt": "2026-11-27T14:13:25.086Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/supabase.ts",
+        "src/lib/links.ts"
+      ],
+      "importance": 0.1709
+    },
+    "src/lib/links.ts": {
+      "description": "Works out where a pasted link comes from. No network: real previews come from a server later.",
+      "tokens": 278,
+      "hash": "818192a3293722f5",
+      "size": 972,
+      "mtimeMs": 1795697205801.1375,
+      "updatedAt": "2026-11-27T14:13:25.087Z",
+      "source": "scan",
+      "importance": 0.1902
+    },
+    "src/lib/platforms.ts": {
+      "description": "Exports PLATFORMS",
+      "tokens": 167,
+      "hash": "dfa24568b3aad703",
+      "size": 584,
+      "mtimeMs": 1795695704445.5994,
+      "updatedAt": "2026-11-27T14:13:25.089Z",
+      "source": "scan",
+      "imports": [
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1817
+    },
+    "src/lib/publishing.ts": {
+      "description": "The field where each platform keeps its main text.",
+      "tokens": 2228,
+      "hash": "09351a0402b894d1",
+      "size": 7797,
+      "mtimeMs": 1795783134411.5476,
+      "updatedAt": "2026-11-27T14:13:25.090Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "HAS_HASHTAGS",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 9,
+          "tokens": 26
+        },
+        {
+          "name": "HAS_THUMB",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 10,
+          "tokens": 25
+        },
+        {
+          "name": "textLimit",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 16,
+          "tokens": 54
+        },
+        {
+          "name": "extraFields",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 20,
+          "tokens": 52
+        },
+        {
+          "name": "sharedTextFor",
+          "kind": "fn",
+          "startLine": 23,
+          "endLine": 27,
+          "tokens": 77
+        },
+        {
+          "name": "applyShared",
+          "kind": "fn",
+          "startLine": 33,
+          "endLine": 60,
+          "tokens": 352
+        },
+        {
+          "name": "toSharedModel",
+          "kind": "fn",
+          "startLine": 66,
+          "endLine": 90,
+          "tokens": 296
+        },
+        {
+          "name": "keepOldCaptions",
+          "kind": "fn",
+          "startLine": 96,
+          "endLine": 101,
+          "tokens": 152
+        },
+        {
+          "name": "ExtraField",
+          "kind": "section",
+          "startLine": 105,
+          "endLine": 105,
+          "tokens": 40
+        },
+        {
+          "name": "extrasSummary",
+          "kind": "fn",
+          "startLine": 145,
+          "endLine": 152,
+          "tokens": 99
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const HAS_HASHTAGS = (p: PlatformId) => PLATFORM_FIELDS[p].some((f) => f.id === \"hashtags\")\nconst HAS_THUMB = (p: PlatformId) => PLATFORM_FIELDS[p].some((f) => f.id === \"thumb\")\nexport const textLimit = (p: PlatformId) => {\nexport const extraFields = (p: PlatformId): FieldDef[] =>\nexport const sharedTextFor = (piece: Piece, p: PlatformId) => {\nexport function applyShared(piece: Piece, post: Post): Post {\nexport function toSharedModel(piece: Piece, posts: Post[]): { piece: Piece; posts: Post[] } {\nexport function keepOldCaptions(piece: Piece, posts: Post[], makeNote: (text: string) => Part): Piece {\nexport type ExtraField = { key: string; label: string; type: \"text\" | \"area\" | \"tags\"; placeholder?: string; max?: number; hash?: boolean }\nexport function extrasSummary(post: Post) {",
+      "imports": [
+        "src/lib/content-schema.ts",
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1676
+    },
+    "src/lib/sample-data.ts": {
+      "description": "Simple illustrated covers, so the example page needs no network.",
+      "tokens": 2811,
+      "hash": "d63263e825bc4aea",
+      "size": 9838,
+      "mtimeMs": 1795697639851.1758,
+      "updatedAt": "2026-11-27T14:13:25.092Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "art",
+          "kind": "fn",
+          "startLine": 5,
+          "endLine": 9,
+          "tokens": 64
+        },
+        {
+          "name": "brandById",
+          "kind": "fn",
+          "startLine": 69,
+          "endLine": 69,
+          "tokens": 21
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const art = (w: number, h: number, body: string): Media => ({\nexport const brandById = (id?: string) => BRANDS.find((b) => b.id === id)",
+      "imports": [
+        "src/lib/dates.ts",
+        "src/lib/types.ts"
+      ],
+      "importance": 0.1176
+    },
+    "src/lib/supabase.ts": {
+      "description": "Null when the keys are not set: the app then runs in this-browser-only mode.",
+      "tokens": 123,
+      "hash": "792b3892939436c3",
+      "size": 430,
+      "mtimeMs": 1795700144050.6155,
+      "updatedAt": "2026-11-27T14:13:25.094Z",
+      "source": "scan",
+      "importance": 0.1902
+    },
+    "src/lib/types.ts": {
+      "description": "Short label under the brand tile.",
+      "tokens": 1409,
+      "hash": "2d551254b04a0667",
+      "size": 4931,
+      "mtimeMs": 1795785807190.1274,
+      "updatedAt": "2026-11-27T14:13:25.096Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PlatformId",
+          "kind": "section",
+          "startLine": 1,
+          "endLine": 3,
+          "tokens": 43
+        },
+        {
+          "name": "Stage",
+          "kind": "section",
+          "startLine": 5,
+          "endLine": 5,
+          "tokens": 26
+        },
+        {
+          "name": "IdeaKind",
+          "kind": "section",
+          "startLine": 8,
+          "endLine": 8,
+          "tokens": 28
+        },
+        {
+          "name": "PostStatus",
+          "kind": "section",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 21
+        },
+        {
+          "name": "Media",
+          "kind": "section",
+          "startLine": 13,
+          "endLine": 18,
+          "tokens": 26
+        },
+        {
+          "name": "Pillar",
+          "kind": "section",
+          "startLine": 20,
+          "endLine": 20,
+          "tokens": 29
+        },
+        {
+          "name": "AudienceGroup",
+          "kind": "section",
+          "startLine": 21,
+          "endLine": 21,
+          "tokens": 34
+        },
+        {
+          "name": "Channel",
+          "kind": "section",
+          "startLine": 22,
+          "endLine": 22,
+          "tokens": 39
+        },
+        {
+          "name": "Offer",
+          "kind": "section",
+          "startLine": 23,
+          "endLine": 23,
+          "tokens": 26
+        },
+        {
+          "name": "Goal",
+          "kind": "section",
+          "startLine": 24,
+          "endLine": 24,
+          "tokens": 26
+        },
+        {
+          "name": "TagSet",
+          "kind": "section",
+          "startLine": 25,
+          "endLine": 25,
+          "tokens": 19
+        },
+        {
+          "name": "Contact",
+          "kind": "section",
+          "startLine": 26,
+          "endLine": 26,
+          "tokens": 29
+        },
+        {
+          "name": "Inspiration",
+          "kind": "section",
+          "startLine": 27,
+          "endLine": 27,
+          "tokens": 20
+        },
+        {
+          "name": "BrandLink",
+          "kind": "section",
+          "startLine": 28,
+          "endLine": 28,
+          "tokens": 20
+        },
+        {
+          "name": "BrandProfile",
+          "kind": "section",
+          "startLine": 30,
+          "endLine": 50,
+          "tokens": 145
+        },
+        {
+          "name": "Brand",
+          "kind": "section",
+          "startLine": 52,
+          "endLine": 62,
+          "tokens": 65
+        },
+        {
+          "name": "Idea",
+          "kind": "section",
+          "startLine": 64,
+          "endLine": 79,
+          "tokens": 98
+        },
+        {
+          "name": "PartType",
+          "kind": "section",
+          "startLine": 81,
+          "endLine": 81,
+          "tokens": 20
+        },
+        {
+          "name": "PartItem",
+          "kind": "section",
+          "startLine": 83,
+          "endLine": 89,
+          "tokens": 29
+        },
+        {
+          "name": "Part",
+          "kind": "section",
+          "startLine": 91,
+          "endLine": 98,
+          "tokens": 35
+        },
+        {
+          "name": "Asset",
+          "kind": "section",
+          "startLine": 100,
+          "endLine": 108,
+          "tokens": 44
+        },
+        {
+          "name": "Piece",
+          "kind": "section",
+          "startLine": 110,
+          "endLine": 139,
+          "tokens": 219
+        },
+        {
+          "name": "Post",
+          "kind": "section",
+          "startLine": 141,
+          "endLine": 159,
+          "tokens": 148
+        },
+        {
+          "name": "FieldValue",
+          "kind": "section",
+          "startLine": 161,
+          "endLine": 161,
+          "tokens": 20
+        },
+        {
+          "name": "Reminder",
+          "kind": "section",
+          "startLine": 163,
+          "endLine": 169,
+          "tokens": 30
+        },
+        {
+          "name": "Collection",
+          "kind": "section",
+          "startLine": 172,
+          "endLine": 185,
+          "tokens": 78
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 1
+    },
+    "src/lib/utils.ts": {
+      "description": "Exports initials, truncate",
+      "tokens": 90,
+      "hash": "a29e53c4b556fb73",
+      "size": 314,
+      "mtimeMs": 1795695704418.5083,
+      "updatedAt": "2026-11-27T14:13:25.098Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/main.tsx": {
+      "description": "",
+      "tokens": 164,
+      "hash": "acb4895a947d798c",
+      "size": 573,
+      "mtimeMs": 1795720323524.221,
+      "updatedAt": "2026-11-27T14:13:25.099Z",
+      "source": "scan",
+      "imports": [
+        "src/index.css"
+      ],
+      "importance": 0.1176
+    },
+    "src/pages/brand-page.tsx": {
+      "description": "TABS — uses useParams, useNavigate, useState",
+      "tokens": 2673,
+      "hash": "01ee613adfe651ef",
+      "size": 9355,
+      "mtimeMs": 1795785982362.2112,
+      "updatedAt": "2026-11-27T14:13:25.102Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Tab",
+          "kind": "section",
+          "startLine": 26,
+          "endLine": 26,
+          "tokens": 16
+        },
+        {
+          "name": "BrandPage",
+          "kind": "fn",
+          "startLine": 29,
+          "endLine": 150,
+          "tokens": 2268
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "type Tab = \"upcoming\" | \"drafts\" | \"feed\" | \"profile\"\nexport function BrandPage() {",
+      "importance": 0.1176
+    },
+    "src/pages/brands-page.tsx": {
+      "description": "BrandsPage — renders form — uses useState, useNavigate",
+      "tokens": 860,
+      "hash": "bd746d650f526b1c",
+      "size": 3009,
+      "mtimeMs": 1795728605690.5334,
+      "updatedAt": "2026-11-27T14:13:25.104Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "BrandsPage",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 64,
+          "tokens": 668
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/pages/calendar-page.tsx": {
+      "description": "CalendarPage — uses useNavigate, useState",
+      "tokens": 1609,
+      "hash": "91a575ee51fbc203",
+      "size": 5630,
+      "mtimeMs": 1795785973262.75,
+      "updatedAt": "2026-11-27T14:13:25.106Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "CalendarPage",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 88,
+          "tokens": 1292
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/pages/collection-page.tsx": {
+      "description": "A campaign or series: what it is, how it's going, and its pieces in order.",
+      "tokens": 2632,
+      "hash": "59e5472951ec6a73",
+      "size": 9215,
+      "mtimeMs": 1795788678121.4714,
+      "updatedAt": "2026-11-27T14:13:25.109Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "CollectionPage",
+          "kind": "fn",
+          "startLine": 23,
+          "endLine": 146,
+          "tokens": 2284
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export function CollectionPage() {",
+      "importance": 0.1176
+    },
+    "src/pages/components-page.tsx": {
+      "description": "Section — uses useState",
+      "tokens": 5899,
+      "hash": "7021cf5bd64e7ebe",
+      "size": 20655,
+      "mtimeMs": 1795722755043.257,
+      "updatedAt": "2026-11-27T14:13:25.113Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Section",
+          "kind": "fn",
+          "startLine": 41,
+          "endLine": 49,
+          "tokens": 157
+        },
+        {
+          "name": "Label",
+          "kind": "fn",
+          "startLine": 51,
+          "endLine": 51,
+          "tokens": 52
+        },
+        {
+          "name": "ComponentsPage",
+          "kind": "fn",
+          "startLine": 55,
+          "endLine": 288,
+          "tokens": 4905
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {\nconst Label = ({ children }: { children: ReactNode }) => <p className=\"mt-6 mb-2.5 text-[12.5px] font-medium tracking-wide text-muted-foreground uppercase first:mt-0\">{children}</p>\nexport function ComponentsPage() {",
+      "importance": 0.1176
+    },
+    "src/pages/content-page.tsx": {
+      "description": "TABS — uses useNavigate, useState",
+      "tokens": 2373,
+      "hash": "5cdb3920b9b8ac1a",
+      "size": 8304,
+      "mtimeMs": 1795787997305.4229,
+      "updatedAt": "2026-11-27T14:13:25.115Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "Tab",
+          "kind": "section",
+          "startLine": 27,
+          "endLine": 27,
+          "tokens": 12
+        },
+        {
+          "name": "ContentPage",
+          "kind": "fn",
+          "startLine": 30,
+          "endLine": 144,
+          "tokens": 1935
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "type Tab = \"all\" | \"campaigns\" | \"series\"\nexport function ContentPage() {",
+      "importance": 0.1176
+    },
+    "src/pages/home-page.tsx": {
+      "description": "greeting — uses useNavigate",
+      "tokens": 1962,
+      "hash": "a8c3f18ecf6be8cb",
+      "size": 6873,
+      "mtimeMs": 1795729579364.14,
+      "updatedAt": "2026-11-27T14:13:25.117Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "greeting",
+          "kind": "fn",
+          "startLine": 27,
+          "endLine": 30,
+          "tokens": 40
+        },
+        {
+          "name": "HomePage",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 109,
+          "tokens": 1522
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/pages/idea-page.tsx": {
+      "description": "/ideas/new and /ideas/:id. New ideas save on ✓; existing ones save as you type.",
+      "tokens": 3340,
+      "hash": "bfc0e3cda1dced82",
+      "size": 11697,
+      "mtimeMs": 1795708785720.5437,
+      "updatedAt": "2026-11-27T14:13:25.119Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "blank",
+          "kind": "fn",
+          "startLine": 28,
+          "endLine": 28,
+          "tokens": 28
+        },
+        {
+          "name": "IdeaPage",
+          "kind": "fn",
+          "startLine": 31,
+          "endLine": 37,
+          "tokens": 124
+        },
+        {
+          "name": "IdeaEditor",
+          "kind": "fn",
+          "startLine": 39,
+          "endLine": 199,
+          "tokens": 2766
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const blank = (): Idea => ({ id: newId(\"i\"), title: \"\", body: \"\", kind: \"Concept\", images: [] })\nexport function IdeaPage() {\nfunction IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {",
+      "importance": 0.1176
+    },
+    "src/pages/ideas-page.tsx": {
+      "description": "IdeasPage — uses useNavigate",
+      "tokens": 1132,
+      "hash": "bd2d0f24c6f6dfec",
+      "size": 3959,
+      "mtimeMs": 1795728605686.4927,
+      "updatedAt": "2026-11-27T14:13:25.120Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "IdeasPage",
+          "kind": "fn",
+          "startLine": 21,
+          "endLine": 68,
+          "tokens": 834
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "src/pages/landing-page.tsx": {
+      "description": "The loop drawn behind the hero: one line through idea, make, post and learn, with a dot travelling round it.",
+      "tokens": 5721,
+      "hash": "37bc5ac7ef9889be",
+      "size": 20023,
+      "mtimeMs": 1795724596370.1475,
+      "updatedAt": "2026-11-27T14:13:25.125Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "FloatCard",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 20,
+          "tokens": 110
+        },
+        {
+          "name": "Hero",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 89,
+          "tokens": 1591
+        },
+        {
+          "name": "Marquee",
+          "kind": "fn",
+          "startLine": 91,
+          "endLine": 101,
+          "tokens": 146
+        },
+        {
+          "name": "HowItWorks",
+          "kind": "fn",
+          "startLine": 110,
+          "endLine": 130,
+          "tokens": 349
+        },
+        {
+          "name": "Features",
+          "kind": "fn",
+          "startLine": 132,
+          "endLine": 182,
+          "tokens": 1050
+        },
+        {
+          "name": "Install",
+          "kind": "fn",
+          "startLine": 184,
+          "endLine": 213,
+          "tokens": 512
+        },
+        {
+          "name": "LandingPage",
+          "kind": "fn",
+          "startLine": 222,
+          "endLine": 309,
+          "tokens": 1380
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "function FloatCard({ className, style, children }: { className?: string; style?: React.CSSProperties; children: React.ReactNode }) {\nfunction Hero() {\nfunction Marquee() {\nfunction HowItWorks() {\nfunction Features() {\nfunction Install() {\nexport function LandingPage() {",
+      "importance": 0.1176
+    },
+    "src/pages/piece-page.tsx": {
+      "description": "Switching format swaps the writing parts to the new format's set, in its order.",
+      "tokens": 2666,
+      "hash": "74bb4fd1596e3830",
+      "size": 9329,
+      "mtimeMs": 1795785879875.0623,
+      "updatedAt": "2026-11-27T14:13:25.128Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PiecePage",
+          "kind": "fn",
+          "startLine": 25,
+          "endLine": 30,
+          "tokens": 109
+        },
+        {
+          "name": "PieceEditor",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 144,
+          "tokens": 2174
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export function PiecePage() {\nfunction PieceEditor({ initial }: { initial: Piece }) {",
+      "importance": 0.1176
+    },
+    "src/pages/placeholder-page.tsx": {
+      "description": "PlaceholderPage",
+      "tokens": 168,
+      "hash": "028d068e8797a0fe",
+      "size": 587,
+      "mtimeMs": 1795696997852.7046,
+      "updatedAt": "2026-11-27T14:13:25.129Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/pages/profile-page.tsx": {
+      "description": "Your profile and app settings, opened from the button on Home.",
+      "tokens": 2466,
+      "hash": "33a474971f079b7b",
+      "size": 8631,
+      "mtimeMs": 1795730186683.7678,
+      "updatedAt": "2026-11-27T14:13:25.132Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "ProfilePage",
+          "kind": "fn",
+          "startLine": 30,
+          "endLine": 149,
+          "tokens": 2029
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "export function ProfilePage() {",
+      "importance": 0.1176
+    },
+    "src/providers/app-providers.tsx": {
+      "description": "queryClient",
+      "tokens": 231,
+      "hash": "0588d300ebd9e033",
+      "size": 808,
+      "mtimeMs": 1795695912579.375,
+      "updatedAt": "2026-11-27T14:13:25.134Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/pwa/install-prompt.tsx": {
+      "description": "Steps for adding Loopee to an iPhone home screen (Safari has no install button).",
+      "tokens": 1031,
+      "hash": "2aa28749599a9835",
+      "size": 3607,
+      "mtimeMs": 1795722755028.4768,
+      "updatedAt": "2026-11-27T14:13:25.136Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "dismissedRecently",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 13,
+          "tokens": 40
+        },
+        {
+          "name": "IOSSteps",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 25,
+          "tokens": 313
+        },
+        {
+          "name": "InstallPrompt",
+          "kind": "fn",
+          "startLine": 28,
+          "endLine": 54,
+          "tokens": 504
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/pwa/install.ts"
+      ],
+      "importance": 0.1676
+    },
+    "src/pwa/install.ts": {
+      "description": "Android and desktop Chrome hand us this event; we hold on to it until the user taps Install.",
+      "tokens": 674,
+      "hash": "10a12266ade8a8ce",
+      "size": 2359,
+      "mtimeMs": 1795722755025.722,
+      "updatedAt": "2026-11-27T14:13:25.137Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "BeforeInstallPromptEvent",
+          "kind": "section",
+          "startLine": 3,
+          "endLine": 6,
+          "tokens": 41
+        },
+        {
+          "name": "ls",
+          "kind": "fn",
+          "startLine": 10,
+          "endLine": 10,
+          "tokens": 10
+        },
+        {
+          "name": "emit",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 12
+        },
+        {
+          "name": "ua",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 17,
+          "tokens": 23
+        },
+        {
+          "name": "isIOS",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 18,
+          "tokens": 37
+        },
+        {
+          "name": "isAndroid",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 19,
+          "tokens": 15
+        },
+        {
+          "name": "isIOSNotSafari",
+          "kind": "fn",
+          "startLine": 21,
+          "endLine": 21,
+          "tokens": 25
+        },
+        {
+          "name": "isStandalone",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 23,
+          "tokens": 48
+        },
+        {
+          "name": "InstallState",
+          "kind": "section",
+          "startLine": 25,
+          "endLine": 25,
+          "tokens": 31
+        },
+        {
+          "name": "useInstall",
+          "kind": "fn",
+          "startLine": 28,
+          "endLine": 50,
+          "tokens": 250
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.4025
+    },
+    "src/pwa/notifications-card.tsx": {
+      "description": "Turn reminder notifications on for this device.",
+      "tokens": 555,
+      "hash": "addb46c05eb0707f",
+      "size": 1941,
+      "mtimeMs": 1795722755027.7478,
+      "updatedAt": "2026-11-27T14:13:25.138Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "NotificationsCard",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 31,
+          "tokens": 462
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/pwa/notifications.ts",
+        "src/pwa/install-prompt.tsx"
+      ],
+      "importance": 0.1176
+    },
+    "src/pwa/notifications.ts": {
+      "description": "Whether this device gets reminder notifications, and switches to turn them on or off.",
+      "tokens": 706,
+      "hash": "1a83ca2eee9b7e4c",
+      "size": 2469,
+      "mtimeMs": 1795722755027.3594,
+      "updatedAt": "2026-11-27T14:13:25.139Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "PushState",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 7,
+          "tokens": 24
+        },
+        {
+          "name": "toBytes",
+          "kind": "fn",
+          "startLine": 9,
+          "endLine": 12,
+          "tokens": 58
+        },
+        {
+          "name": "currentSub",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 17,
+          "tokens": 43
+        },
+        {
+          "name": "state",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 26,
+          "tokens": 114
+        },
+        {
+          "name": "usePushNotifications",
+          "kind": "fn",
+          "startLine": 29,
+          "endLine": 64,
+          "tokens": 379
+        }
+      ],
+      "symbolSource": "ts",
+      "imports": [
+        "src/pwa/install.ts"
+      ],
+      "importance": 0.1676
+    },
+    "src/pwa/register.ts": {
+      "description": "Registers the service worker and keeps the app current: it checks for a new",
+      "tokens": 238,
+      "hash": "a14eaed8b58620bb",
+      "size": 832,
+      "mtimeMs": 1795722755028.0447,
+      "updatedAt": "2026-11-27T14:13:25.140Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/router.tsx": {
+      "description": "router",
+      "tokens": 545,
+      "hash": "bdb873fc6ba388da",
+      "size": 1905,
+      "mtimeMs": 1795785958899.3757,
+      "updatedAt": "2026-11-27T14:13:25.142Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/sw.ts": {
+      "description": "/ <reference lib=\"webworker\" />",
+      "tokens": 508,
+      "hash": "3a31a9ba9e211f89",
+      "size": 1775,
+      "mtimeMs": 1795722755008.1135,
+      "updatedAt": "2026-11-27T14:13:25.143Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "src/test/setup.ts": {
+      "description": "",
+      "tokens": 12,
+      "hash": "977afde26bba6a51",
+      "size": 42,
+      "mtimeMs": 1795694792228.5671,
+      "updatedAt": "2026-11-27T14:13:25.145Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/functions/delete-account/index.ts": {
+      "description": "Supabase Edge Function: permanently deletes the signed-in person's account.",
+      "tokens": 489,
+      "hash": "0de01b2f55fdccfb",
+      "size": 1710,
+      "mtimeMs": 1795730169745.0544,
+      "updatedAt": "2026-11-27T14:13:25.148Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/functions/link-preview/index.ts": {
+      "description": "Supabase Edge Function: reads a public link's details (title, description,",
+      "tokens": 2002,
+      "hash": "4315d1d2baf28f04",
+      "size": 7004,
+      "mtimeMs": 1795722755049.6592,
+      "updatedAt": "2026-11-27T14:13:25.150Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "json",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 12,
+          "tokens": 43
+        },
+        {
+          "name": "isPrivateIp",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 16,
+          "tokens": 46
+        },
+        {
+          "name": "assertPublic",
+          "kind": "fn",
+          "startLine": 18,
+          "endLine": 30,
+          "tokens": 237
+        },
+        {
+          "name": "safeFetch",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 42,
+          "tokens": 154
+        },
+        {
+          "name": "readText",
+          "kind": "fn",
+          "startLine": 44,
+          "endLine": 57,
+          "tokens": 124
+        },
+        {
+          "name": "OEMBED",
+          "kind": "fn",
+          "startLine": 59,
+          "endLine": 66,
+          "tokens": 202
+        },
+        {
+          "name": "decode",
+          "kind": "fn",
+          "startLine": 68,
+          "endLine": 68,
+          "tokens": 62
+        },
+        {
+          "name": "meta",
+          "kind": "fn",
+          "startLine": 69,
+          "endLine": 76,
+          "tokens": 96
+        },
+        {
+          "name": "tags",
+          "kind": "fn",
+          "startLine": 77,
+          "endLine": 77,
+          "tokens": 31
+        },
+        {
+          "name": "stripHtml",
+          "kind": "fn",
+          "startLine": 78,
+          "endLine": 78,
+          "tokens": 26
+        }
+      ],
+      "symbolSource": "ts",
+      "skeleton": "const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, \"Content-Type\": \"application/json\" } })\nconst isPrivateIp = (ip: string) =>\nasync function assertPublic(u: URL) {\nasync function safeFetch(start: string, accept: string) {\nasync function readText(res: Response, limit = 1_000_000) {\nconst OEMBED: [RegExp, (u: string) => string][] = [\nconst decode = (s = \"\") => s.replace(/&amp;/g, \"&\").replace(/&quot;/g, '\"').replace(/&#0?39;|&apos;/g, \"'\").replace(/&lt;/g, \"<\").replace(/&gt;/g, \">\").replace(/&#(\\d+);/g, (_, n) => String.fromCharCode(+n)).trim()\nconst meta = (html: string, names: string[]) => {\nconst tags = (text: string) => [...new Set((text.match(/#[\\p{L}\\p{N}_]+/gu) ?? []).map((t) => t.slice(1)))]\nconst stripHtml = (s: string) => decode(s.replace(/<[^>]+>/g, \" \").replace(/\\s+/g, \" \"))",
+      "importance": 0.1176
+    },
+    "supabase/functions/send-reminders/index.ts": {
+      "description": "\"2026-12-01\" + \"15:00\" in a time zone → the moment it happens.",
+      "tokens": 1308,
+      "hash": "627506df9376079e",
+      "size": 4578,
+      "mtimeMs": 1795720404947.0066,
+      "updatedAt": "2026-11-27T14:13:25.152Z",
+      "source": "scan",
+      "symbols": [
+        {
+          "name": "env",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 12,
+          "tokens": 14
+        },
+        {
+          "name": "zonedTime",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 24,
+          "tokens": 179
+        },
+        {
+          "name": "Note",
+          "kind": "section",
+          "startLine": 26,
+          "endLine": 26,
+          "tokens": 20
+        }
+      ],
+      "symbolSource": "ts",
+      "importance": 0.1176
+    },
+    "supabase/migrations/0001_init.sql": {
+      "description": "Loopee: first schema.",
+      "tokens": 679,
+      "hash": "690ce8fc1ac7c2e2",
+      "size": 2375,
+      "mtimeMs": 1795722755052.2268,
+      "updatedAt": "2026-11-27T14:13:25.154Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/migrations/0002_grants.sql": {
+      "description": "Let signed-in users use the tables. Row Level Security (from 0001) still limits",
+      "tokens": 108,
+      "hash": "71f663a671cc21f5",
+      "size": 378,
+      "mtimeMs": 1795707791048.3887,
+      "updatedAt": "2026-11-27T14:13:25.155Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/migrations/0003_push.sql": {
+      "description": "Phone notifications for reminders.",
+      "tokens": 328,
+      "hash": "3fbd0b01909c5203",
+      "size": 1146,
+      "mtimeMs": 1795720404925.2634,
+      "updatedAt": "2026-11-27T14:13:25.156Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/migrations/0004_schedule.sql": {
+      "description": "Runs the send-reminders function every minute.",
+      "tokens": 290,
+      "hash": "c3e48cab5b3332a2",
+      "size": 1013,
+      "mtimeMs": 1795720404931.8975,
+      "updatedAt": "2026-11-27T14:13:25.157Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "supabase/migrations/0005_collections.sql": {
+      "description": "Campaigns and series.",
+      "tokens": 230,
+      "hash": "484f5c9f6ae30eb0",
+      "size": 802,
+      "mtimeMs": 1795785807232.3591,
+      "updatedAt": "2026-11-27T14:13:25.159Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "tsconfig.app.json": {
+      "description": "",
+      "tokens": 219,
+      "hash": "4ba624f662abac3a",
+      "size": 765,
+      "mtimeMs": 1795720323524.919,
+      "updatedAt": "2026-11-27T14:13:25.160Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "tsconfig.json": {
+      "description": "TypeScript configuration",
+      "tokens": 66,
+      "hash": "a0f73022d6d35106",
+      "size": 229,
+      "mtimeMs": 1795694792211.3481,
+      "updatedAt": "2026-11-27T14:13:25.162Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "tsconfig.node.json": {
+      "description": "",
+      "tokens": 160,
+      "hash": "d366cc0827139db3",
+      "size": 558,
+      "mtimeMs": 1795694331814.4902,
+      "updatedAt": "2026-11-27T14:13:25.163Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "vercel.json": {
+      "description": "",
+      "tokens": 190,
+      "hash": "81eab629b33b6375",
+      "size": 664,
+      "mtimeMs": 1795722994978.5955,
+      "updatedAt": "2026-11-27T14:13:25.164Z",
+      "source": "scan",
+      "importance": 0.1176
+    },
+    "vite.config.ts": {
+      "description": "Vite build configuration",
+      "tokens": 517,
+      "hash": "48b2786a3cf2f10d",
+      "size": 1807,
+      "mtimeMs": 1795722755046.2637,
+      "updatedAt": "2026-11-27T14:13:25.165Z",
+      "source": "scan",
+      "importance": 0.1176
+    }
+  },
+  "preamble": [
+    "> Project structure index. Auto-maintained by OpenWolf hooks and daemon.",
+    "> Run `openwolf scan` to generate, or wait for the first Claude Code session.",
+    "> Status: Pending initial scan"
+  ]
+}

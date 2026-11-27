@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase"
 import { emptyData, getData, replaceData, setData, subscribeData, type Data } from "./store"
 
 /** Which store list lives in which table. */
-const TABLES = { brands: "brands", ideas: "ideas", pieces: "pieces", posts: "posts", reminders: "reminders", keyDates: "key_dates" } as const
+const TABLES = { brands: "brands", ideas: "ideas", pieces: "pieces", posts: "posts", reminders: "reminders", keyDates: "key_dates", collections: "collections" } as const
 type ListKey = keyof typeof TABLES
 const KEYS = Object.keys(TABLES) as ListKey[]
 
@@ -15,19 +15,26 @@ export const useSyncStatus = () => useSyncExternalStore((l) => { ls.add(l); retu
 
 /** What the cloud holds, as far as we know; pushes send only the difference. */
 let mirror: Data | null = null
+const missing = new Set<ListKey>()
 let stop: (() => void) | null = null
 
 async function pull(userId: string): Promise<Data | null> {
   const db = supabase!
   const lists = await Promise.all(KEYS.map((k) => db.from(TABLES[k]).select("id, data").eq("user_id", userId)))
-  const failed = lists.find((r) => r.error)
-  if (failed?.error) throw failed.error
+  // a table that hasn't been created yet (a newer migration not run) is treated as empty, not an error
+  missing.clear()
+  const rows: { id: string; data: unknown }[][] = []
+  lists.forEach((r, i) => {
+    if (r.error && /PGRST205|42P01|does not exist|schema cache/i.test(`${r.error.code} ${r.error.message}`)) { missing.add(KEYS[i]!); rows[i] = []; return }
+    if (r.error) throw r.error
+    rows[i] = (r.data ?? []) as { id: string; data: unknown }[]
+  })
   const profile = await db.from("profiles").select("data").eq("user_id", userId).maybeSingle()
   if (profile.error) throw profile.error
-  const empty = lists.every((r) => !r.data?.length) && !profile.data
+  const empty = rows.every((r) => !r.length) && !profile.data
   if (empty) return null
   const out = { ...emptyData(), me: { ...emptyData().me, ...(profile.data?.data ?? {}) } } as Data
-  KEYS.forEach((k, i) => { (out[k] as unknown[]) = (lists[i]!.data ?? []).map((r) => r.data) })
+  KEYS.forEach((k, i) => { (out[k] as unknown[]) = rows[i]!.map((r) => r.data) })
   return out
 }
 
@@ -37,6 +44,7 @@ async function push(userId: string) {
   const before = mirror
   const jobs: PromiseLike<{ error: unknown }>[] = []
   for (const k of KEYS) {
+    if (missing.has(k)) continue
     const prev = new Map((before?.[k] ?? []).map((r) => [r.id, JSON.stringify(r)]))
     const next = now[k] as { id: string }[]
     const changed = next.filter((r) => prev.get(r.id) !== JSON.stringify(r))

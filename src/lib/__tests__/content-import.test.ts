@@ -38,7 +38,7 @@ it("reads every content field from the template", async () => {
   const h = findHeader(rows)
   const [a] = rowsToItems(rows, h, rows[h]!.map((c) => guessField(String(c))))
   expect(a).toMatchObject({
-    title: "Cut faster without jump cuts", brandName: "My channel", format: "Short video", pillar: "Editing tips", goal: "Teach",
+    title: "Cut faster without jump cuts", brandName: "My channel", format: "Short video", pillar: "Editing tips", goal: "Teach", campaign: "Preset pack launch", series: "Editing tip Tuesdays",
     stage: "Planning", platforms: ["shorts", "tiktok"], date: "2026-12-01", time: "18:00", caption: "Three cuts. One faster story.",
     hook: "Your video is slow before anyone hears your point.", scenes: ["Slow version", "J-cut", "Side by side"], links: ["https://drive.google.com/file/d/example"], notes: "Film at the desk",
   })

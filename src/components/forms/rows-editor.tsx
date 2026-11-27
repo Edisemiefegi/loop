@@ -38,7 +38,14 @@ interface RowsEditorProps<T extends { id: string }> {
 export function RowsEditor<T extends { id: string }>({ rows, onChange, fields, blank, addLabel, rowName, summary }: RowsEditorProps<T>) {
   // rows start folded; a new row opens so you can fill it in
   const [open, setOpen] = useState<Set<string>>(new Set())
-  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
+  const add = () => {
+    const id = newId("x")
+    onChange([...rows, { ...blank, id } as T])
+    setOpen((s) => new Set(s).add(id))
+    // put the cursor in the new row's first field, so typing lands there
+    setTimeout(() => document.querySelector<HTMLElement>(`#row-${id} :is(input, textarea, select)`)?.focus(), 0)
+  }
   const set = (i: number, key: keyof T, value: unknown) => onChange(rows.map((r, j) => (j === i ? { ...r, [key]: value } : r)))
   return (
     <div className="grid gap-3">
@@ -80,7 +87,7 @@ export function RowsEditor<T extends { id: string }>({ rows, onChange, fields, b
           ) : null}
         </div>
       ))}
-      <button type="button" onClick={() => { const id = newId("x"); onChange([...rows, { ...blank, id } as T]); setOpen((s) => new Set(s).add(id)) }} className="inline-flex items-center gap-1.5 justify-self-start py-1 text-[13.5px] font-medium">
+      <button type="button" onClick={add} className="inline-flex items-center gap-1.5 justify-self-start py-1 text-[13.5px] font-medium">
         <Plus className="size-4" />{addLabel}
       </button>
     </div>

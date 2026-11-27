@@ -9,7 +9,7 @@ import { dayLabel, isPast } from "@/lib/dates"
 import type { Brand, Piece } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-export function PieceCard({ piece, brand, href = "#", className }: { piece: Piece; brand?: Brand; href?: string; className?: string }) {
+export function PieceCard({ piece, brand, href = "#", className, badge }: { piece: Piece; brand?: Brand; href?: string; className?: string; badge?: string }) {
   const late = !!piece.publishDate && isPast(piece.publishDate) && piece.stage !== "Posted"
   return (
     <Link to={href} className={cn("flex min-w-0 flex-col rounded-[25px] bg-card p-[7px] shadow-soft transition hover:-translate-y-0.5", className)}>
@@ -24,6 +24,7 @@ export function PieceCard({ piece, brand, href = "#", className }: { piece: Piec
         <b className="leading-snug font-semibold">{piece.title}</b>
         <span className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
           {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}
+          {badge ? <span className="rounded-full bg-muted px-1.5 font-medium text-foreground">{badge}</span> : null}
           <span>{piece.format}</span>
           {piece.publishDate ? <span className={cn(late && "text-destructive")}>{late ? "Late · " : "Posts "}{dayLabel(piece.publishDate)}</span> : null}
         </span>

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 export function useSelection() {
   const [on, setOn] = useState(false)
   const [ids, setIds] = useState<Set<string>>(new Set())
-  const toggle = (id: string) => setIds((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const toggle = (id: string) => setIds((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   const stop = () => { setOn(false); setIds(new Set()) }
   return { on, ids, toggle, start: () => setOn(true), stop, setAll: (all: string[]) => setIds(new Set(all)) }
 }

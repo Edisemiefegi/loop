@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from "react"
-import type { Brand, Idea, Media, Piece, Post, Reminder } from "@/lib/types"
+import type { Brand, Collection, Idea, Media, Piece, Post, Reminder } from "@/lib/types"
 import { applyShared, keepOldCaptions, toSharedModel } from "@/lib/publishing"
 import { makePart } from "@/lib/content-schema"
+
+export const newId = (prefix: string) => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
 /**
  * Local data store, saved in this browser. It stands in for Supabase:
@@ -32,6 +34,7 @@ export interface Data {
   posts: Post[]
   reminders: Reminder[]
   keyDates: KeyDate[]
+  collections: Collection[]
   me: Me
 }
 
@@ -39,7 +42,7 @@ const KEY = "loop-data-v1"
 // Sample data is switched off for now; the app starts empty.
 // To bring it back for demos, import from "@/lib/sample-data" and use:
 // const seed = (): Data => ({ brands: BRANDS, ideas: IDEAS, pieces: PIECES, posts: POSTS, reminders: REMINDERS, keyDates: KEY_DATES, me: emptyMe() })
-const seed = (): Data => ({ brands: [], ideas: [], pieces: [], posts: [], reminders: [], keyDates: [], me: emptyMe() })
+const seed = (): Data => ({ brands: [], ideas: [], pieces: [], posts: [], reminders: [], keyDates: [], collections: [], me: emptyMe() })
 
 /** Ids used by the old sample data, removed from saved workspaces once. */
 const SAMPLE_IDS = new Set(["b1", "b2", "b3", "i1", "i2", "i3", "i4", "i5", "i6", "p1", "p2", "p3", "p4", "p5", "p6", "o1", "o2", "o3", "o4", "r1", "r2", "d1", "d2"])
@@ -57,6 +60,30 @@ export function withSharedContent(d: Data): Data {
   const owned = new Set(posts.map((o) => o.id))
   return { ...d, pieces, posts: [...posts, ...d.posts.filter((o) => !owned.has(o.id))] }
 }
+
+/** Turns old free-text Series and Campaign names on pieces into proper campaigns and series. */
+export function withCollections(d: Data): Data {
+  const collections = [...(d.collections ?? [])]
+  let changed = !d.collections
+  const find = (kind: Collection["kind"], name: string, brandId?: string) => {
+    let c = collections.find((x) => x.kind === kind && x.name.toLowerCase() === name.toLowerCase() && (x.brandId ?? "") === (brandId ?? ""))
+    if (!c) { c = { id: newId(kind === "campaign" ? "c" : "s"), kind, name, brandId, color: COLLECTION_COLORS[collections.length % COLLECTION_COLORS.length]! }; collections.push(c) }
+    return c.id
+  }
+  const pieces = d.pieces.map((p) => {
+    if (!p.series?.trim() && !p.campaign?.trim()) return p
+    changed = true
+    const { series, campaign, ...rest } = p
+    return {
+      ...rest,
+      seriesId: p.seriesId ?? (series?.trim() ? find("series", series.trim(), p.brandId) : undefined),
+      campaignId: p.campaignId ?? (campaign?.trim() ? find("campaign", campaign.trim(), p.brandId) : undefined),
+    }
+  })
+  return changed ? { ...d, collections, pieces } : d
+}
+
+export const COLLECTION_COLORS = ["#5b7cff", "#ff7a5c", "#3fb8a9", "#f5b82e", "#a98bff", "#ff7fa8", "#55b8f5", "#8fcb5e"]
 
 export function withoutSamples(d: Data): Data {
   const keep = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !SAMPLE_IDS.has(x.id))
@@ -82,7 +109,7 @@ function load(): Data {
     if (raw) {
       const saved = { ...seed(), ...JSON.parse(raw) } as Data
       saved.me = { ...emptyMe(), ...saved.me }
-      return withSharedContent(withoutSamples(saved))
+      return withCollections(withSharedContent(withoutSamples(saved)))
     }
   } catch { /* storage blocked or corrupt: start empty */ }
   return seed()
@@ -105,7 +132,7 @@ export function resetData() { setData(() => seed()) }
 export function subscribeData(l: () => void) { listeners.add(l); return () => { listeners.delete(l) } }
 
 /** Replaces everything (after loading from the cloud). */
-export function replaceData(next: Data) { setData(() => withSharedContent(withoutSamples({ ...seed(), ...next, me: { ...emptyMe(), ...next.me } }))) }
+export function replaceData(next: Data) { setData(() => withCollections(withSharedContent(withoutSamples({ ...seed(), ...next, me: { ...emptyMe(), ...next.me } })))) }
 
 export const emptyData = seed
 
@@ -116,4 +143,3 @@ export function useData<T>(select: (d: Data) => T): T {
   return select(useSyncExternalStore(subscribe, getData))
 }
 
-export const newId = (prefix: string) => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`

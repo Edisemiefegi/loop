@@ -121,8 +121,12 @@ export interface Piece {
   ideaId?: string
   goal?: string
   start?: string
+  /** Old free-text names, moved into collections on load. */
   series?: string
   campaign?: string
+  /** The campaign and series this piece belongs to. */
+  campaignId?: string
+  seriesId?: string
   parts?: Part[]
   lesson?: string
   /** Files and links that belong to this piece: footage, references, drafts. */
@@ -162,4 +166,20 @@ export interface Reminder {
   date: string
   time?: string
   done?: boolean
+}
+
+/** A campaign (a push with dates and a goal) or a series (a repeating format, numbered in episodes). */
+export interface Collection {
+  id: string
+  kind: "campaign" | "series"
+  name: string
+  brandId?: string
+  color: string
+  /** Campaigns */
+  start?: string
+  end?: string
+  goal?: string
+  /** Series, e.g. "Every Tuesday" */
+  cadence?: string
+  description?: string
 }

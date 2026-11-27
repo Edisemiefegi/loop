@@ -48,11 +48,13 @@ interface ChipGroupProps<T extends string> {
   onChange: (value: T) => void
   /** "scroll" keeps one line that scrolls sideways; "wrap" wraps lines. */
   layout?: "scroll" | "wrap"
+  /** "sm" for secondary filters under tabs. */
+  size?: "md" | "sm"
   className?: string
 }
 
 /** Single-choice set of chips (filters, kinds, stages). */
-export function ChipGroup<T extends string>({ label, options, value, onChange, layout = "scroll", className }: ChipGroupProps<T>) {
+export function ChipGroup<T extends string>({ label, options, value, onChange, layout = "scroll", size = "md", className }: ChipGroupProps<T>) {
   const ref = useKeepSelectedVisible<HTMLDivElement>(value)
   return (
     <div
@@ -62,7 +64,7 @@ export function ChipGroup<T extends string>({ label, options, value, onChange, l
       className={cn("flex gap-2", layout === "wrap" ? "flex-wrap" : "no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0", className)}
     >
       {options.map((o) => (
-        <Chip key={o.value} selected={o.value === value} count={o.count} dot={o.dot} onClick={() => onChange(o.value)}>
+        <Chip key={o.value} selected={o.value === value} count={o.count} dot={o.dot} onClick={() => onChange(o.value)} className={size === "sm" ? "h-8 gap-1.5 px-3 text-[13px] [&>span:last-child]:h-[18px] [&>span:last-child]:min-w-[18px] [&>span:last-child]:text-[11px]" : undefined}>
           {o.label}
         </Chip>
       ))}

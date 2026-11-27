@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "bugs": [
+    {
+      "date": "2026-11-27",
+      "error_message": "Calendar/Home post cards show the piece name instead of the platform's own title (YouTube/Pinterest)",
+      "root_cause": "PostCard rendered post.title, but the per-platform title lives in post.fields.title (set by applyShared from xTitle)",
+      "fix": "PostCard uses post.fields.title when set, else post.title",
+      "tags": [
+        "post-card",
+        "publishing",
+        "ui"
+      ],
+      "file": "src/components/cards/post-card.tsx"
+    },
+    {
+      "date": "2026-11-27",
+      "error_message": "Typing after 'Add a pillar' (or any RowsEditor add) went into the previously focused field",
+      "root_cause": "New rows opened but never received focus",
+      "fix": "RowsEditor add() focuses the new row's first input after render",
+      "tags": [
+        "forms",
+        "rows-editor",
+        "focus"
+      ],
+      "file": "src/components/forms/rows-editor.tsx"
+    }
+  ]
+}

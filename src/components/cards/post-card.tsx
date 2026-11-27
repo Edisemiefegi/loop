@@ -24,17 +24,19 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className }: PostCardProps) {
+  // a platform with its own title (YouTube, Pinterest) shows that one
+  const title = (typeof post.fields?.title === "string" && post.fields.title.trim()) || post.title
   const tags = (post.hashtags ?? []).map((t) => `#${t.replace(/\s+/g, "")}`).join(" ")
   return (
     <article className={cn("flex min-w-0 flex-col rounded-[25px] bg-card p-[7px] shadow-soft", className)}>
       <Link to={href} className={cn("relative block overflow-hidden rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")}>
-        <Media media={post.cover} fallbackColor={brand?.color} fallbackText={post.title} />
+        <Media media={post.cover} fallbackColor={brand?.color} fallbackText={title} />
         <OverlayTag className="absolute top-2.5 left-2.5">{post.pillar ?? brand?.name}</OverlayTag>
         <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />
         <OverlayTag className="absolute bottom-2.5 left-2.5"><CalendarDays />{whenLabel(post.date, post.time)}</OverlayTag>
       </Link>
       <div className="grid gap-1 px-2 pt-3 pb-1.5">
-        <Link to={href} className="leading-snug font-semibold">{post.title}</Link>
+        <Link to={href} className="leading-snug font-semibold">{title}</Link>
         {post.caption ? <p className="line-clamp-2 text-[13px] text-muted-foreground">{post.caption}</p> : null}
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
           {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}

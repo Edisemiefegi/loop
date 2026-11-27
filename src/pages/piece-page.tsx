@@ -13,7 +13,8 @@ import { EmptyState } from "@/components/feedback/empty-state"
 import { SaveStatus } from "@/components/feedback/save-status"
 import { deletePiece, duplicatePiece, updatePiece } from "@/data/actions"
 import { newId, useData } from "@/data/store"
-import { pillarNames } from "@/data/selectors"
+import { episodeOf, pillarNames } from "@/data/selectors"
+import { CollectionPicker } from "@/features/collections/collection-picker"
 import { useAutosave } from "@/hooks/use-autosave"
 import { FORMATS, GOALS, PART_KINDS, makePart } from "@/lib/content-schema"
 import { STAGES, type Part, type Piece } from "@/lib/types"
@@ -33,6 +34,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
   const [piece, setPiece] = useState<Piece>(() => ({ ...initial, parts: initial.parts ?? (FORMATS[initial.format] ?? []).map((k) => makePart(k, newId("q"))) }))
   const posts = useData((d) => d.posts.filter((o) => o.pieceId === initial.id))
   const brands = useData((d) => d.brands)
+  const episode = useData((d) => (piece.seriesId ? episodeOf({ ...d, pieces: d.pieces.map((p) => (p.id === piece.id ? { ...p, seriesId: piece.seriesId, publishDate: piece.publishDate } : p)) }, piece.id) : undefined))
   const source = useData((d) => d.ideas.find((i) => i.id === initial.ideaId))
   const pillarList = useData((d) => pillarNames(d, piece.brandId))
   const [menu, setMenu] = useState(false)
@@ -91,6 +93,8 @@ function PieceEditor({ initial }: { initial: Piece }) {
             <SelectField label="Format" value={piece.format} onChange={(e) => changeFormat(e.target.value)} options={Object.keys(FORMATS)} />
             <SelectField label="Pillar" placeholder="None" value={piece.pillar ?? ""} onChange={(e) => set({ pillar: e.target.value || undefined })} options={pillarList.length ? pillarList : piece.pillar ? [piece.pillar] : []} />
             <SelectField label="Goal" placeholder="None" value={piece.goal ?? ""} onChange={(e) => set({ goal: e.target.value || undefined })} options={GOALS} />
+            <CollectionPicker kind="campaign" className="col-span-2" value={piece.campaignId} brandId={piece.brandId} onChange={(campaignId) => set({ campaignId })} />
+            <CollectionPicker kind="series" className="col-span-2" value={piece.seriesId} brandId={piece.brandId} badge={episode ? `Ep ${episode}` : undefined} onChange={(seriesId) => set({ seriesId })} />
           </Card>
 
           <SectionHeader title="Content" className="mt-7" />

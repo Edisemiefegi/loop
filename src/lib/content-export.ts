@@ -4,7 +4,7 @@ import { PLATFORMS } from "./platforms"
 import type { Piece } from "./types"
 
 /** Same columns, in the same order, as the import template, so an export can be imported back. */
-export const EXPORT_COLUMNS = ["Title", "Brand", "Format", "Pillar", "Goal", "Stage", "Posting to", "Date", "Time", "Caption", "Hashtags", "Hook", "Script", "Scenes", "Assets", "Notes"] as const
+export const EXPORT_COLUMNS = ["Title", "Brand", "Format", "Pillar", "Goal", "Campaign", "Series", "Stage", "Posting to", "Date", "Time", "Caption", "Hashtags", "Hook", "Script", "Scenes", "Assets", "Notes"] as const
 
 const partText = (p: Piece, kind: string) => p.parts?.find((x) => x.kind === kind)
 
@@ -21,6 +21,8 @@ export function piecesToRows(d: Data, pieces: Piece[]): string[][] {
       p.format,
       p.pillar ?? "",
       p.goal ?? "",
+      d.collections.find((c) => c.id === p.campaignId)?.name ?? "",
+      d.collections.find((c) => c.id === p.seriesId)?.name ?? "",
       p.stage,
       platforms.join(", "),
       p.publishDate ?? "",
@@ -62,9 +64,9 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 /** Opens the print dialog with a clean calendar table; choose "Save as PDF" there. */
 export function printCalendar(title: string, rows: string[][]) {
-  const cols = [0, 1, 6, 7, 8, 5, 9, 10, 11] // Title, Brand, Posting to, Date, Time, Stage, Caption, Hashtags, Hook
+  const cols = [0, 1, 5, 8, 9, 10, 7, 11, 12] // Title, Brand, Campaign, Posting to, Date, Time, Stage, Caption, Hashtags
   const head = cols.map((i) => `<th>${EXPORT_COLUMNS[i]}</th>`).join("")
-  const body = rows.map((r) => `<tr>${cols.map((i) => `<td>${esc(i === 7 && r[7] ? format(parseISO(r[7]), "EEE d MMM yyyy") : r[i] ?? "")}</td>`).join("")}</tr>`).join("")
+  const body = rows.map((r) => `<tr>${cols.map((i) => `<td>${esc(i === 9 && r[9] ? format(parseISO(r[9]), "EEE d MMM yyyy") : r[i] ?? "")}</td>`).join("")}</tr>`).join("")
   const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>
     @page { size: A4 landscape; margin: 12mm }
     body { font: 10px/1.4 -apple-system, "Segoe UI", Inter, sans-serif; color: #111 }

@@ -1,5 +1,5 @@
-import { getData, newId, setData, type Data, type KeyDate, type Me } from "./store"
-import type { Brand, FieldValue, Idea, Piece, PlatformId, Post, Reminder } from "@/lib/types"
+import { COLLECTION_COLORS, getData, newId, setData, type Data, type KeyDate, type Me } from "./store"
+import type { Brand, Collection, FieldValue, Idea, Piece, PlatformId, Post, Reminder } from "@/lib/types"
 import { FORMATS, PLATFORM_FIELDS, makePart, partsProgress } from "@/lib/content-schema"
 import { applyShared } from "@/lib/publishing"
 
@@ -212,4 +212,36 @@ export function deletePieces(ids: string[]) {
   const set = new Set(ids)
   setData((d) => ({ ...d, pieces: d.pieces.filter((p) => !set.has(p.id)), posts: d.posts.filter((o) => !set.has(o.pieceId)) }))
   return () => setData(() => before)
+}
+
+/* ---------- campaigns and series ---------- */
+
+export function createCollection(kind: Collection["kind"], name: string, brandId?: string): Collection {
+  let c!: Collection
+  setData((d) => {
+    c = { id: newId(kind === "campaign" ? "c" : "s"), kind, name: name.trim(), brandId, color: COLLECTION_COLORS[d.collections.length % COLLECTION_COLORS.length]! }
+    return { ...d, collections: [...d.collections, c] }
+  })
+  return c
+}
+
+export function updateCollection(id: string, patch: Partial<Collection>) {
+  setData((d) => ({ ...d, collections: d.collections.map((c) => (c.id === id ? { ...c, ...patch } : c)) }))
+}
+
+/** Deletes a campaign or series. Its pieces stay, just no longer grouped. */
+export function deleteCollection(id: string) {
+  const before = getData()
+  setData((d) => ({
+    ...d,
+    collections: d.collections.filter((c) => c.id !== id),
+    pieces: d.pieces.map((p) => (p.campaignId === id ? { ...p, campaignId: undefined } : p.seriesId === id ? { ...p, seriesId: undefined } : p)),
+  }))
+  return () => setData(() => before)
+}
+
+/** Finds a campaign or series by name (for import), creating it if it doesn't exist. */
+export function collectionByName(kind: Collection["kind"], name: string, brandId?: string) {
+  const n = name.trim()
+  return getData().collections.find((c) => c.kind === kind && c.name.toLowerCase() === n.toLowerCase() && (!brandId || !c.brandId || c.brandId === brandId)) ?? createCollection(kind, n, brandId)
 }

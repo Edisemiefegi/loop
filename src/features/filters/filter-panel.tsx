@@ -15,6 +15,7 @@ export function FilterButton({ keys }: { keys: FilterKey[] }) {
   const [open, setOpen] = useState(false)
   const f = useFilters()
   const brands = useData((d) => d.brands)
+  const collections = useData((d) => d.collections)
   const pieces = useData((d) => d.pieces)
   const n = countActive(f, keys)
   const formats = [...new Set(pieces.map((p) => p.format))]
@@ -47,6 +48,8 @@ export function FilterButton({ keys }: { keys: FilterKey[] }) {
         {group("platform", "Platform", Object.entries(PLATFORMS).map(([value, p]) => ({ value, label: p.name })))}
         {group("format", "Format", formats.map((x) => ({ value: x, label: x })))}
         {group("pillar", "Pillar", pillars.map((x) => ({ value: x, label: x })))}
+        {group("campaign", "Campaign", collections.filter((c) => c.kind === "campaign").map((c) => ({ value: c.id, label: c.name, dot: c.color })))}
+        {group("series", "Series", collections.filter((c) => c.kind === "series").map((c) => ({ value: c.id, label: c.name, dot: c.color })))}
         {group("stage", "Stage", STAGES.map((x) => ({ value: x, label: x })))}
       </Panel>
     </>

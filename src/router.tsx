@@ -10,6 +10,7 @@ import { HomePage } from "@/pages/home-page"
 import { IdeasPage } from "@/pages/ideas-page"
 import { IdeaPage } from "@/pages/idea-page"
 import { PiecePage } from "@/pages/piece-page"
+import { CollectionPage } from "@/pages/collection-page"
 import { PlaceholderPage } from "@/pages/placeholder-page"
 import { LandingPage } from "@/pages/landing-page"
 import { ProfilePage } from "@/pages/profile-page"
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
       { path: "ideas/:id", element: <IdeaPage /> },
       { path: "content", element: <ContentPage /> },
       { path: "content/:id", element: <PiecePage /> },
+      { path: "collections/:id", element: <CollectionPage /> },
       { path: "calendar", element: <CalendarPage /> },
       { path: "brands", element: <BrandsPage /> },
       { path: "brands/:id/:tab?", element: <BrandPage /> },

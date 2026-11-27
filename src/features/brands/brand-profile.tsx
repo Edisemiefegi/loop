@@ -52,7 +52,7 @@ export function BrandProfile({ brand: stored }: { brand: Brand }) {
   // name, colour and logo belong to the settings panel, so never write them back from here
   const save = useAutosave(b, ({ name: _n, color: _c, logo: _l, ...rest }) => updateBrand(rest.id, rest))
   const set = (patch: Partial<FullBrand>) => setB((x) => ({ ...x, ...patch }))
-  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
+  const toggle = (id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   const sec = (id: string, title: string, summary: string, children: ReactNode) => <Section id={id} title={title} summary={summary} open={open.has(id)} onToggle={toggle}>{children}</Section>
 
   return (

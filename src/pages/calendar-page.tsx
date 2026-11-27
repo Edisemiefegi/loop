@@ -50,7 +50,7 @@ export function CalendarPage() {
 
   return (
     <>
-      <PageHeader title="Calendar" actions={<FilterButton keys={["brand", "platform", "format", "pillar", "stage"]} />} />
+      <PageHeader title="Calendar" actions={<FilterButton keys={["brand", "platform", "format", "pillar", "campaign", "series", "stage"]} />} />
       <div className="grid items-start gap-x-8 lg:grid-cols-[400px_1fr]">
         <div className="grid gap-3 lg:sticky lg:top-6">
           {loading ? <CalendarCardSkeleton /> : <CalendarCard selected={day} onSelect={setDay} mode={mode} onModeChange={setMode} dots={dots} weekStartsOn={data.me.weekStart === "sunday" ? 0 : 1} />}

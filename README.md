@@ -59,3 +59,7 @@ Icons are generated from `public/logo.svg` with `npx pwa-assets-generator`.
 
 Deploy the function that lets people delete their own account (it uses Supabase's built-in admin key, so nothing else to set):
 `npx supabase functions deploy delete-account --project-ref <project-id>`
+
+## Campaigns and series
+
+Run `supabase/migrations/0005_collections.sql` in the Supabase SQL editor. Until you do, campaigns and series stay on the device they were made on.

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Panel } from "@/components/ui/panel"
 import { Spinner } from "@/components/feedback/spinner"
 import { SelectField } from "@/components/forms/inputs"
-import { addPlatform, addBrand, createPiece } from "@/data/actions"
+import { addPlatform, addBrand, collectionByName, createPiece } from "@/data/actions"
 import { getData, useData } from "@/data/store"
 import { FIELD_LABELS, readImportFile, rowsToItems, TEMPLATE_CSV, type Field, type ImportItem, type Parsed } from "@/lib/content-import"
 import { FORMATS, makePart } from "@/lib/content-schema"
@@ -41,7 +41,9 @@ function createAll(items: ImportItem[], brandId: string) {
     if (it.scenes?.length) fill("scenes", { items: it.scenes.map((t) => ({ id: newId("s"), t })) })
     if (it.notes) fill("notes", { text: it.notes })
     const assets: Asset[] = it.links.map((url) => ({ id: newId("a"), kind: "link", url, source: describeLink(url)?.source }))
-    const piece = createPiece({ title: it.title, brandId: bId, format, pillar: it.pillar, goal: it.goal, stage: it.stage ?? "Planning", parts, assets, caption: it.caption ?? "", hashtags: it.hashtags, publishDate: it.date, publishTime: it.time })
+    const campaignId = it.campaign ? collectionByName("campaign", it.campaign, bId).id : undefined
+    const seriesId = it.series ? collectionByName("series", it.series, bId).id : undefined
+    const piece = createPiece({ title: it.title, brandId: bId, format, pillar: it.pillar, goal: it.goal, campaignId, seriesId, stage: it.stage ?? "Planning", parts, assets, caption: it.caption ?? "", hashtags: it.hashtags, publishDate: it.date, publishTime: it.time })
     for (const p of it.platforms) addPlatform(piece.id, p)
     made++
   }
@@ -172,7 +174,7 @@ export function FileImport({ open }: { open: boolean }) {
                   })}
                 </div>
                 <p className="line-clamp-2 pl-7.5 text-[12.5px] text-muted-foreground">
-                  {[it.date ? format(parseISO(it.date), "EEE d MMM") : "No date", it.brandName, it.format, it.pillar, it.goal, it.stage, it.hook ? `Hook: ${it.hook}` : "", it.caption, it.links.length ? `${it.links.length} asset${it.links.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}
+                  {[it.date ? format(parseISO(it.date), "EEE d MMM") : "No date", it.brandName, it.format, it.pillar, it.goal, it.campaign ? `Campaign: ${it.campaign}` : "", it.series ? `Series: ${it.series}` : "", it.stage, it.hook ? `Hook: ${it.hook}` : "", it.caption, it.links.length ? `${it.links.length} asset${it.links.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}
                   {it.hashtags.length ? ` · ${it.hashtags.map((t) => `#${t}`).join(" ")}` : ""}
                 </p>
               </li>
