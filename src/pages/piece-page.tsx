@@ -18,7 +18,7 @@ import { useAutosave } from "@/hooks/use-autosave"
 import { FORMATS, GOALS, PART_KINDS, makePart } from "@/lib/content-schema"
 import { STAGES, type Part, type Piece } from "@/lib/types"
 import { PartEditor } from "@/features/pieces/part-editor"
-import { PostingTo, SharedPost } from "@/features/pieces/publishing"
+import { PlatformExtras, PostingTo, SharedPost } from "@/features/pieces/publishing"
 import { Assets } from "@/features/pieces/assets"
 
 export function PiecePage() {
@@ -97,6 +97,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
           <div className="grid gap-3">
             <Card className="p-3.5"><PostingTo pieceId={piece.id} posts={posts} /></Card>
             <SharedPost piece={piece} set={set} posts={posts} />
+            <PlatformExtras posts={posts} />
             <Assets assets={piece.assets ?? []} onChange={(assets) => set({ assets })} />
           </div>
           <SectionHeader title="Writing" actionLabel="Add part" actionIcon="add" onAction={() => setAdding("part")} className="mt-6" />

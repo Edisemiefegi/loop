@@ -40,3 +40,11 @@ it("converts separate captions to shared ones, keeping ones that differ", () => 
   expect(p.publishDate).toBe("2026-12-01")
   expect(posts.map((o) => o.custom?.caption)).toEqual([false, true])
 })
+
+it("uses a platform's own caption, title and tags only where set", () => {
+  const yt = applyShared(piece, post("youtube", { fields: { ownCaption: "Long YouTube description", xTitle: "Custom title", xTags: ["j cut"] } }))
+  expect(yt.fields).toMatchObject({ description: "Long YouTube description", title: "Custom title", tags: ["j cut"] })
+  expect(yt.caption).toBe("Long YouTube description")
+  const tt = applyShared(piece, post("tiktok", { fields: { ownCaption: "" } }))
+  expect(tt.fields?.caption).toBe("Three cuts.")
+})

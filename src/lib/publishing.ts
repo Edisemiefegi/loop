@@ -33,10 +33,13 @@ export const sharedTextFor = (piece: Piece, p: PlatformId) => {
 export function applyShared(piece: Piece, post: Post): Post {
   const p = post.platform
   const fields = { ...(post.fields ?? {}) }
-  fields[MAIN_TEXT[p]] = sharedTextFor(piece, p)
+  // a platform's own caption (optional) wins over the shared one for that platform only
+  const own = String(fields.ownCaption ?? "").trim()
+  fields[MAIN_TEXT[p]] = own || sharedTextFor(piece, p)
   if (HAS_HASHTAGS(p)) fields.hashtags = piece.hashtags ?? []
   if (HAS_THUMB(p)) fields.thumb = piece.cover ?? null
-  if (PLATFORM_FIELDS[p].some((f) => f.id === "title")) fields.title = piece.title
+  if (PLATFORM_FIELDS[p].some((f) => f.id === "title")) fields.title = String(fields.xTitle ?? "").trim() || piece.title
+  if (Array.isArray(fields.xTags) && fields.xTags.length) fields.tags = fields.xTags
   const tags = piece.hashtags ?? []
   // with no per-platform status any more, each post follows the piece's stage
   const status = piece.stage === "Posted" ? "posted" : piece.stage === "Ready" && piece.publishDate ? "scheduled" : "planned"
@@ -50,7 +53,7 @@ export function applyShared(piece: Piece, post: Post): Post {
     title: piece.title,
     brandId: piece.brandId,
     pillar: piece.pillar,
-    caption: piece.caption || undefined,
+    caption: own || piece.caption || undefined,
     hashtags: tags.length ? tags : undefined,
     cover: piece.cover,
   }
@@ -95,4 +98,55 @@ export function keepOldCaptions(piece: Piece, posts: Post[], makeNote: (text: st
   if (!own.length) return piece
   const text = own.map((o) => `${o.platform} caption:\n${String(o.fields?.[MAIN_TEXT[o.platform]])}`).join("\n\n")
   return { ...piece, parts: [...(piece.parts ?? []), { ...makeNote(text), name: "Earlier platform captions" }] }
+}
+
+/* ---------- optional per-platform extras ---------- */
+
+export type ExtraField = { key: string; label: string; type: "text" | "area" | "tags"; placeholder?: string; max?: number; hash?: boolean }
+
+/**
+ * Small, optional additions for each platform. Everything here can be left empty:
+ * the shared post is used. A platform's own caption replaces the shared one only for that platform.
+ */
+export const PLATFORM_EXTRAS: Record<PlatformId, ExtraField[]> = {
+  youtube: [
+    { key: "xTitle", label: "Title", type: "area", max: 100, placeholder: "Uses the piece's name if empty" },
+    { key: "xTags", label: "Tags", type: "tags", placeholder: "Type a tag, then a comma" },
+    { key: "pinned", label: "Pinned comment", type: "area", placeholder: "First comment you'll pin" },
+  ],
+  shorts: [
+    { key: "xTitle", label: "Title", type: "area", max: 100, placeholder: "Uses the piece's name if empty" },
+    { key: "xTags", label: "Tags", type: "tags", placeholder: "Type a tag, then a comma" },
+  ],
+  tiktok: [
+    { key: "pinned", label: "Pinned comment", type: "area", placeholder: "A comment to pin under the video" },
+    { key: "sound", label: "Sound", type: "text", placeholder: "Trending sound or original audio" },
+  ],
+  instagram: [
+    { key: "first", label: "First comment", type: "area", placeholder: "Extra hashtags or a question to start the chat" },
+    { key: "collab", label: "Collaborators", type: "tags", placeholder: "@handle, then a comma" },
+  ],
+  linkedin: [{ key: "first", label: "First comment", type: "area", placeholder: "Put the link here to keep reach up" }],
+  x: [{ key: "first", label: "First reply", type: "area", max: 280, placeholder: "The link or the rest of the thread" }],
+  threads: [{ key: "first", label: "Next post in thread", type: "area", max: 500, placeholder: "Keep the story going" }],
+  facebook: [{ key: "first", label: "First comment", type: "area", placeholder: "Link or a question" }],
+  pinterest: [
+    { key: "xTitle", label: "Pin title", type: "text", max: 100, placeholder: "Uses the piece's name if empty" },
+    { key: "board", label: "Board", type: "text", placeholder: "Editing tips" },
+    { key: "link", label: "Link", type: "text", placeholder: "https://" },
+  ],
+  newsletter: [
+    { key: "xTitle", label: "Subject line", type: "text", max: 150, placeholder: "Uses the piece's name if empty" },
+    { key: "preheader", label: "Preview text", type: "text", max: 150, placeholder: "The line people see before opening" },
+  ],
+}
+
+/** Which extras a post has filled in, as a short list for its folded row. */
+export function extrasSummary(post: Post) {
+  const f = post.fields ?? {}
+  const names = [
+    String(f.ownCaption ?? "").trim() ? "Own caption" : "",
+    ...PLATFORM_EXTRAS[post.platform].filter((x) => { const v = f[x.key]; return Array.isArray(v) ? v.length : String(v ?? "").trim() }).map((x) => x.label),
+  ].filter(Boolean)
+  return names
 }
