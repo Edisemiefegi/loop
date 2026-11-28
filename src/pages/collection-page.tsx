@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
+import { useGoBack } from "@/hooks/use-go-back"
 import { differenceInCalendarDays, parseISO } from "date-fns"
 import { ArrowLeft, Check, Plus, Settings, Trash2 } from "lucide-react"
 import { toast } from "sonner"
@@ -23,6 +24,7 @@ import { cn } from "@/lib/utils"
 export function CollectionPage() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const goBack = useGoBack("/content")
   const [params, setParams] = useSearchParams()
   const data = useData((d) => d)
   const c = data.collections.find((x) => x.id === id)
@@ -47,7 +49,7 @@ export function CollectionPage() {
   return (
     <div className="mx-auto max-w-[1120px]">
       <div className="mb-5 flex items-center gap-2.5">
-        <IconButton label="Back" icon={<ArrowLeft />} onClick={() => navigate(-1)} />
+        <IconButton label="Back" icon={<ArrowLeft />} onClick={goBack} />
         <span className="flex-1" />
         <IconButton label={`Edit ${isCampaign ? "campaign" : "series"}`} icon={<Settings />} onClick={() => setEditing(true)} />
       </div>

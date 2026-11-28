@@ -50,6 +50,18 @@
         "grants"
       ],
       "file": "supabase/functions/send-reminders/index.ts"
+    },
+    {
+      "date": "2026-11-28",
+      "error_message": "Share to Loopee on Android: 'Saved to Ideas' then 'Idea not found' seconds later; Go back does nothing",
+      "root_cause": "startSync replaced local data with the cloud copy after pull finished, wiping anything created while it loaded (the shared idea). Back used history.back() with no prior in-app entry",
+      "fix": "keepLocalEdits merges items added/edited/deleted since loading began over the cloud copy; useGoBack falls back to a parent route when there is no history",
+      "tags": [
+        "sync",
+        "share-target",
+        "navigation"
+      ],
+      "file": "src/data/sync.ts"
     }
   ]
 }

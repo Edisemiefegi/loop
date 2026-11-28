@@ -76,6 +76,8 @@ export interface Idea {
   platform?: PlatformId
   format?: string
   pillar?: string
+  /** Saved from outside the app (iPhone Shortcut): fill in the link's title and cover on next open. */
+  fillFromLink?: boolean
 }
 
 export type PartType = "text" | "list" | "blocks" | "images" | "links"

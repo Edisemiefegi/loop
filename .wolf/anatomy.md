@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-28T08:54:32.464Z
-> Files: 161 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-11-28T09:27:32.103Z
+> Files: 165 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -31,6 +31,10 @@
 - `tsconfig.node.json` (~160 tok)
 - `vercel.json` (~190 tok)
 - `vite.config.ts` — Vite build configuration (~517 tok)
+
+## docs/
+
+- `iphone-shortcut.md` — "Save to Loopee" for iPhone (~867 tok)
 
 ## samples/
 
@@ -186,6 +190,10 @@
 
 - `reminder-panel.tsx` — Open from anywhere: openReminder() for a new one, openReminder(r) to edit. (~721 tok)
 
+## src/features/share/
+
+- `share-key-card.tsx` — The "Save to Loopee" iPhone Shortcut, shared from iCloud. Set once it's made. (~1524 tok)
+
 ## src/hooks/
 
 - `use-autosave.ts` — Saves `value` a moment after it stops changing, and reports Saving / Saved / Could not save. (~251 tok)
@@ -260,6 +268,10 @@
 
 - `index.ts` — Supabase Edge Function: reads a public link's details (title, description, (~2002 tok)
 
+## supabase/functions/save-shared/
+
+- `index.ts` — Width and height from a JPEG or PNG's header, without decoding it. (~2075 tok)
+
 ## supabase/functions/send-reminders/
 
 - `index.ts` — "2026-12-01" + "15:00" in a time zone → the moment it happens. (~1308 tok)
@@ -272,3 +284,4 @@
 - `0004_schedule.sql` — Runs the send-reminders function every minute. (~290 tok)
 - `0005_collections.sql` — Campaigns and series. (~230 tok)
 - `0006_service_grants.sql` — Let the server-side functions (send-reminders, delete-account) use the tables. (~167 tok)
+- `0007_share_keys.sql` — Personal share keys for "Save to Loopee" from an iPhone Shortcut. (~258 tok)

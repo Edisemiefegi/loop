@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { ShareKeyCard } from "@/features/share/share-key-card"
+import { useGoBack } from "@/hooks/use-go-back"
 import { useTheme } from "next-themes"
 import { ArrowLeft, Download, RotateCcw, Sparkles, Upload, X } from "lucide-react"
 import { toast } from "sonner"
@@ -28,7 +29,7 @@ const ROLES = ["Creator", "Social media manager", "Video editor", "Freelancer", 
 
 /** Your profile and app settings, opened from the button on Home. */
 export function ProfilePage() {
-  const navigate = useNavigate()
+  const goBack = useGoBack("/")
   const stored = useData((d) => d.me)
   const counts = useData((d) => ({ brands: d.brands.length, ideas: d.ideas.length, pieces: d.pieces.length }))
   const [me, setMe] = useState<Me>(stored)
@@ -62,7 +63,7 @@ export function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-5 flex items-center gap-2.5">
-        <IconButton label="Back" icon={<ArrowLeft />} onClick={() => navigate(-1)} />
+        <IconButton label="Back" icon={<ArrowLeft />} onClick={goBack} />
         <span className="flex-1" />
         <SaveStatus state={save} />
       </div>
@@ -86,6 +87,7 @@ export function ProfilePage() {
         </button>
         <InstallPrompt />
         <NotificationsCard />
+        <ShareKeyCard />
       </div>
 
       <h2 className="mt-7 mb-2.5 text-sm font-medium">About you</h2>

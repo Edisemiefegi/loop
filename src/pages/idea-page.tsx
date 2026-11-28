@@ -14,6 +14,7 @@ import { SaveStatus } from "@/components/feedback/save-status"
 import { deleteIdea, pieceFromIdea, saveIdea } from "@/data/actions"
 import { newId, useData } from "@/data/store"
 import { pillarNames } from "@/data/selectors"
+import { useGoBack } from "@/hooks/use-go-back"
 import { useAutosave } from "@/hooks/use-autosave"
 import { FORMATS } from "@/lib/content-schema"
 import { filesToMedia } from "@/lib/images"
@@ -32,12 +33,18 @@ export function IdeaPage() {
   const { id } = useParams()
   const isNew = !id
   const stored = useData((d) => d.ideas.find((i) => i.id === id))
-  if (!isNew && !stored) return <EmptyState title="Idea not found" description="It may have been deleted." action={<Button size="sm" variant="outline" onClick={() => history.back()}>Go back</Button>} />
+  if (!isNew && !stored) return <EmptyState title="Idea not found" description="It may have been deleted." action={<BackToIdeas />} />
   return <IdeaEditor key={id ?? "new"} initial={stored ?? blank()} isNew={isNew} />
+}
+
+function BackToIdeas() {
+  const goBack = useGoBack("/ideas")
+  return <Button size="sm" variant="outline" onClick={goBack}>Go back</Button>
 }
 
 function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
   const navigate = useNavigate()
+  const goBack = useGoBack("/ideas")
   const [idea, setIdea] = useState<Idea>(initial)
   const [linkText, setLinkText] = useState(initial.link?.url ?? "")
   const [uploading, setUploading] = useState(false)
@@ -101,7 +108,7 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-5 flex items-center gap-2.5">
-        <IconButton label={isNew ? "Discard" : "Back"} icon={isNew ? <X /> : <ArrowLeft />} onClick={() => navigate(-1)} />
+        <IconButton label={isNew ? "Discard" : "Back"} icon={isNew ? <X /> : <ArrowLeft />} onClick={goBack} />
         <span className="flex-1" />
         {!isNew ? <SaveStatus state={save} /> : null}
         {!isNew ? <IconButton label={idea.pinned ? "Unpin" : "Pin to top"} aria-pressed={!!idea.pinned} icon={<Pin className={idea.pinned ? "fill-current" : ""} />} onClick={() => set({ pinned: !idea.pinned })} /> : null}

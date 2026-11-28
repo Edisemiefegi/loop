@@ -1,10 +1,11 @@
-import { Bell, BriefcaseBusiness, Clapperboard, Import, Lightbulb } from "lucide-react"
+import { Bell, BriefcaseBusiness, Clapperboard, ClipboardPaste, Import, Lightbulb } from "lucide-react"
 import { Panel } from "@/components/ui/panel"
 
-export type CreateKind = "idea" | "piece" | "reminder" | "brand" | "import"
+export type CreateKind = "idea" | "paste" | "piece" | "reminder" | "brand" | "import"
 
 const ITEMS = [
   { kind: "idea", icon: Lightbulb, title: "Idea", text: "A thought, link or picture" },
+  { kind: "paste", icon: ClipboardPaste, title: "Paste a link", text: "Save the link you just copied" },
   { kind: "piece", icon: Clapperboard, title: "Content", text: "Something you will make and post" },
   { kind: "reminder", icon: Bell, title: "Reminder", text: "A nudge on a date" },
   { kind: "brand", icon: BriefcaseBusiness, title: "Brand", text: "A client or your own channel" },

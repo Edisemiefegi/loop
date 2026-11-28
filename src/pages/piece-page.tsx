@@ -15,6 +15,7 @@ import { deletePiece, duplicatePiece, updatePiece } from "@/data/actions"
 import { newId, useData } from "@/data/store"
 import { episodeOf, pillarNames } from "@/data/selectors"
 import { CollectionPicker } from "@/features/collections/collection-picker"
+import { useGoBack } from "@/hooks/use-go-back"
 import { useAutosave } from "@/hooks/use-autosave"
 import { FORMATS, GOALS, PART_KINDS, makePart } from "@/lib/content-schema"
 import { STAGES, type Part, type Piece } from "@/lib/types"
@@ -25,12 +26,18 @@ import { Assets } from "@/features/pieces/assets"
 export function PiecePage() {
   const { id } = useParams()
   const stored = useData((d) => d.pieces.find((p) => p.id === id))
-  if (!stored) return <EmptyState title="Piece not found" description="It may have been deleted." action={<Button size="sm" variant="outline" onClick={() => history.back()}>Go back</Button>} />
+  if (!stored) return <EmptyState title="Piece not found" description="It may have been deleted." action={<BackToContent />} />
   return <PieceEditor key={stored.id} initial={stored} />
+}
+
+function BackToContent() {
+  const goBack = useGoBack("/content")
+  return <Button size="sm" variant="outline" onClick={goBack}>Go back</Button>
 }
 
 function PieceEditor({ initial }: { initial: Piece }) {
   const navigate = useNavigate()
+  const goBack = useGoBack("/content")
   const [piece, setPiece] = useState<Piece>(() => ({ ...initial, parts: initial.parts ?? (FORMATS[initial.format] ?? []).map((k) => makePart(k, newId("q"))) }))
   const posts = useData((d) => d.posts.filter((o) => o.pieceId === initial.id))
   const brands = useData((d) => d.brands)
@@ -68,7 +75,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
   return (
     <div className="mx-auto max-w-[1120px]">
       <div className="mb-5 flex items-center gap-2.5">
-        <IconButton label="Back" icon={<ArrowLeft />} onClick={() => navigate(-1)} />
+        <IconButton label="Back" icon={<ArrowLeft />} onClick={goBack} />
         <span className="flex-1" />
         <SaveStatus state={save} />
         <IconButton label="More actions" icon={<MoreHorizontal />} onClick={() => setMenu(true)} />

@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-11-28T08:54:32.464Z",
-    "fileCount": 161,
+    "lastScanned": "2026-11-28T09:27:32.103Z",
+    "fileCount": 165,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "3fb608d8e6a74c1577161ea1638671b6bb7dcbaf78b69b19c6e5bd0b661647ae",
-    "storeUpdatedAt": "2026-11-28T08:54:32.477Z",
-    "rootHash": "d8e5c17f23f251c3"
+    "renderedHash": "446f2725ac9e0232d4408a6f3c9bfc712e16f04673e258ba8e44a507c1ef798b",
+    "storeUpdatedAt": "2026-11-28T09:27:32.123Z",
+    "rootHash": "5edfa7e820291168"
   },
   "files": {
     ".gitignore": {
@@ -4206,6 +4206,130 @@
           "tokens": 430
         }
       ]
+    },
+    "supabase/migrations/0007_share_keys.sql": {
+      "description": "Personal share keys for \"Save to Loopee\" from an iPhone Shortcut.",
+      "tokens": 258,
+      "hash": "24d46000f398c4bb",
+      "size": 965,
+      "mtimeMs": 1795857838489.9863,
+      "updatedAt": "2026-11-28T09:23:58.686Z",
+      "source": "hook"
+    },
+    "supabase/functions/save-shared/index.ts": {
+      "description": "Width and height from a JPEG or PNG's header, without decoding it.",
+      "tokens": 2075,
+      "hash": "a1f7341b936a4777",
+      "size": 7268,
+      "mtimeMs": 1795857874283.1533,
+      "updatedAt": "2026-11-28T09:24:34.413Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "env",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 23,
+          "tokens": 70
+        },
+        {
+          "name": "reply",
+          "kind": "fn",
+          "startLine": 24,
+          "endLine": 26,
+          "tokens": 61
+        },
+        {
+          "name": "findUrl",
+          "kind": "fn",
+          "startLine": 27,
+          "endLine": 28,
+          "tokens": 28
+        },
+        {
+          "name": "describeLink",
+          "kind": "fn",
+          "startLine": 29,
+          "endLine": 39,
+          "tokens": 224
+        },
+        {
+          "name": "parseShared",
+          "kind": "fn",
+          "startLine": 40,
+          "endLine": 55,
+          "tokens": 213
+        },
+        {
+          "name": "imageSize",
+          "kind": "fn",
+          "startLine": 56,
+          "endLine": 69,
+          "tokens": 191
+        },
+        {
+          "name": "toBase64",
+          "kind": "fn",
+          "startLine": 70,
+          "endLine": 71,
+          "tokens": 48
+        },
+        {
+          "name": "sha256",
+          "kind": "fn",
+          "startLine": 72,
+          "endLine": 135,
+          "tokens": 1008
+        }
+      ]
+    },
+    "src/features/share/share-key-card.tsx": {
+      "description": "The \"Save to Loopee\" iPhone Shortcut, shared from iCloud. Set once it's made.",
+      "tokens": 1524,
+      "hash": "5f2bc524fd651df8",
+      "size": 5337,
+      "mtimeMs": 1795857939794.906,
+      "updatedAt": "2026-11-28T09:25:39.985Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "makeKey",
+          "kind": "fn",
+          "startLine": 13,
+          "endLine": 16,
+          "tokens": 56
+        },
+        {
+          "name": "sha256",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 18,
+          "tokens": 53
+        },
+        {
+          "name": "day",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 25,
+          "tokens": 107
+        },
+        {
+          "name": "ShareKeyCard",
+          "kind": "fn",
+          "startLine": 26,
+          "endLine": 106,
+          "tokens": 1165
+        }
+      ]
+    },
+    "docs/iphone-shortcut.md": {
+      "description": "\"Save to Loopee\" for iPhone",
+      "tokens": 867,
+      "hash": "c9ce8c3adb041b37",
+      "size": 3496,
+      "mtimeMs": 1795858051884.8115,
+      "updatedAt": "2026-11-28T09:27:32.102Z",
+      "source": "hook"
     }
   },
   "preamble": [

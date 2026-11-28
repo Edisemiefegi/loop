@@ -19,3 +19,7 @@ description: chronological action log per session, consolidated weekly
 | 21:45 | Created supabase/migrations/0006_service_grants.sql | — | ~167 |
 | 09:53 | Created src/lib/share.ts | — | ~534 |
 | 09:54 | Created src/pages/share-target-page.tsx | — | ~671 |
+| 10:23 | Created supabase/migrations/0007_share_keys.sql | — | ~258 |
+| 10:24 | Created supabase/functions/save-shared/index.ts | — | ~2075 |
+| 10:25 | Created src/features/share/share-key-card.tsx | — | ~1524 |
+| 10:27 | Created docs/iphone-shortcut.md | — | ~925 |
