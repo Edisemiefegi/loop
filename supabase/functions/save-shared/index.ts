@@ -39,15 +39,20 @@ Deno.serve(async (req) => {
   let fields: { title?: string; text?: string; url?: string } = {}
   const files: File[] = []
   try {
-    if ((req.headers.get("content-type") ?? "").includes("multipart/form-data")) {
+    const type = req.headers.get("content-type") ?? ""
+    // Shortcuts sends a Form as multipart when it has a file, and url-encoded when it's only text
+    if (type.includes("multipart/form-data") || type.includes("application/x-www-form-urlencoded")) {
       const form = await req.formData()
       key ||= String(form.get("key") ?? "")
       fields = { title: String(form.get("title") ?? ""), text: String(form.get("text") ?? ""), url: String(form.get("url") ?? "") }
       for (const f of form.getAll("media")) if (f instanceof File && f.size) files.push(f)
-    } else {
+    } else if (type.includes("json")) {
       const body = await req.json()
       key ||= String(body.key ?? "")
       fields = { title: String(body.title ?? ""), text: String(body.text ?? ""), url: String(body.url ?? "") }
+    } else {
+      // anything else (e.g. a plain-text body): the body is what was shared, the key comes in the header
+      fields = { text: await req.text() }
     }
   } catch {
     return reply(400, "Loopee couldn't read what was shared.")

@@ -24,28 +24,38 @@ taps the link, adds it, and pastes their own share key.
    - Set what it receives to **Images, Safari web pages, Text and URLs** (turn the rest off).
    - Set "If there's no input" to **Get Clipboard**. Then it also works from the home
      screen with a link you've copied.
-3. Add these actions, in order:
+3. Add these actions, in order. Shortcuts often fills an action's input with the
+   previous result by itself. Whenever an action below says *Shortcut Input*, tap its
+   input and pick **Shortcut Input**.
 
    | # | Action | Set it to |
    |---|---|---|
    | 1 | **Text** | paste your share key (starts with `lp_`) |
-   | 2 | **Set Variable** | name it `Key` (input: the Text above) |
-   | 3 | **Get Images from Input** | input: *Shortcut Input* |
-   | 4 | **Resize Image** | *Images* to width **1200**, height **Auto** |
-   | 5 | **Convert Image** | to **JPEG** |
-   | 6 | **Set Variable** | name it `Pictures` |
-   | 7 | **Get Text from Input** | input: *Shortcut Input* |
-   | 8 | **Set Variable** | name it `Shared` |
-   | 9 | **Get Contents of URL** | see below |
-   | 10 | **Show Notification** | *Contents of URL* |
+   | 2 | **Set Variable** | name it `Key` |
+   | 3 | **Get Text from Input** | input: *Shortcut Input* |
+   | 4 | **Set Variable** | name it `Shared` |
+   | 5 | **Get Contents of URL** | see below |
+   | 6 | **Show Notification** | only *Contents of URL* (delete the "Hello World" text) |
 
-   For **Get Contents of URL** (action 9):
+   For **Get Contents of URL** (action 5):
    - URL: `https://xxmcfksyxwpaeiochmgm.supabase.co/functions/v1/save-shared`
-   - Tap **Show More**. Method: **POST**. Request Body: **Form**.
-   - Add three fields:
-     - `key`: Text, value: the `Key` variable
-     - `text`: Text, value: the `Shared` variable
-     - `media`: File, value: the `Pictures` variable
+   - Tap the **›** arrow. Method: **POST**. Request Body: **Form**.
+   - Add two **Text** fields. For each value, tap it, then **Select Variable** above the
+     keyboard, and pick the variable (an orange chip, not typed words):
+     - `key`: the **Key** variable
+     - `text`: the **Shared** variable
+
+   **Optional: pictures.** Add these between actions 4 and 5. The **If** matters: without
+   it, sharing a plain link stops the shortcut with "There was a problem running the shortcut".
+   - **Get Images from Input** (input: *Shortcut Input*)
+   - **If** *Images* **has any value**
+     - **Resize Image**: *Images* to width **1200**, height **Auto**
+     - **Convert Image** to **JPEG**
+     - **Set Variable** `Pictures`
+   - **End If**
+
+   Then add a third field to Get Contents of URL: **File**, key `media`, value: the
+   **Pictures** variable.
 
 4. Tap **Done**. Try it: open TikTok, Instagram or Safari, tap **Share → Save to Loopee**.
    You should see **"Saved to Loopee ✓"**. Open Loopee and it's in Ideas.
@@ -53,7 +63,7 @@ taps the link, adds it, and pastes their own share key.
 ## Share it with others
 
 1. Open the shortcut, then **ⓘ → Set Up** (or the "Import Questions" setting,
-   depending on your iOS version). Add a question for the **Text** action from step 1:
+   depending on your iOS version). Add a question for the **Text** action (action 1):
    *"Paste your Loopee share key (Profile → Share from iPhone)"*. Then delete your own
    key from that Text action, so it isn't shared.
 2. Tap the share icon → **Copy iCloud Link**.
