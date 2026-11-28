@@ -1,5 +1,4 @@
 import { useRef, useState } from "react"
-import { ShareKeyCard } from "@/features/share/share-key-card"
 import { useGoBack } from "@/hooks/use-go-back"
 import { useTheme } from "next-themes"
 import { ArrowLeft, Download, RotateCcw, Sparkles, Upload, X } from "lucide-react"
@@ -87,7 +86,6 @@ export function ProfilePage() {
         </button>
         <InstallPrompt />
         <NotificationsCard />
-        <ShareKeyCard />
       </div>
 
       <h2 className="mt-7 mb-2.5 text-sm font-medium">About you</h2>

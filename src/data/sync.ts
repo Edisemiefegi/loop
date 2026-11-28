@@ -38,6 +38,37 @@ async function pull(userId: string): Promise<Data | null> {
   return out
 }
 
+/**
+ * A small fingerprint of what the cloud last confirmed: per list, each item's id and a
+ * hash of its contents (and the same for each profile field). Kept per account in this
+ * browser, so on the next start anything that differs is a change that never reached
+ * the cloud (app closed too soon, connection dropped) and is kept, not overwritten.
+ */
+export type Prints = { lists: Record<string, Record<string, string>>; me: Record<string, string> }
+const hash = (v: unknown) => {
+  const s = JSON.stringify(v) ?? ""
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
+  return `${(h >>> 0).toString(36)}.${s.length}`
+}
+export const prints = (d: Data): Prints => ({
+  lists: Object.fromEntries(KEYS.map((k) => [k, Object.fromEntries(((d[k] ?? []) as { id: string }[]).map((r) => [r.id, hash(r)]))])),
+  me: Object.fromEntries(Object.entries(d.me ?? {}).map(([k, v]) => [k, hash(v)])),
+})
+const printsKey = (userId: string) => `loopee-synced-${userId}`
+let syncedUser: string | null = null
+function remember(d: Data) {
+  if (!syncedUser) return
+  try { localStorage.setItem(printsKey(syncedUser), JSON.stringify(prints(d))) } catch { /* storage full or blocked */ }
+}
+function recall(userId: string): Prints | null {
+  try { const v = localStorage.getItem(printsKey(userId)); return v ? (JSON.parse(v) as Prints) : null } catch { return null }
+}
+/** On sign-out the browser is emptied; forget what the cloud held so that isn't read as deletions. */
+export function forgetSyncState() {
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("loopee-synced-")) localStorage.removeItem(k) } catch { /* blocked */ }
+}
+
 async function push(userId: string) {
   const db = supabase!
   const now = getData()
@@ -62,28 +93,29 @@ async function push(userId: string) {
     return
   }
   mirror = now
+  remember(now)
   setStatus("saved")
 }
 
 /**
- * The cloud copy, plus whatever changed in this browser while it was loading:
- * items added or edited since `before` win, items deleted since then stay deleted.
+ * The cloud copy, plus every change in this browser the cloud hasn't confirmed yet
+ * (compared with `base`, the fingerprint of what it last confirmed): items added or
+ * edited here win, items deleted here stay deleted, everything else is the cloud's.
+ * A list that is completely empty here is never read as "delete everything".
  */
-export function keepLocalEdits(remote: Data, before: Data, now: Data): Data {
+export function keepLocalEdits(remote: Data, base: Prints, now: Data): Data {
   const out = { ...remote }
   for (const k of KEYS) {
-    const was = new Map((before[k] ?? []).map((r) => [r.id, JSON.stringify(r)]))
+    const was = base.lists[k] ?? {}
     const cur = (now[k] ?? []) as { id: string }[]
-    const changed = cur.filter((r) => was.get(r.id) !== JSON.stringify(r))
-    const removed = new Set([...was.keys()].filter((id) => !cur.some((r) => r.id === id)))
+    const changed = cur.filter((r) => was[r.id] !== hash(r))
+    const removed = new Set(cur.length ? Object.keys(was).filter((id) => !cur.some((r) => r.id === id)) : [])
     if (!changed.length && !removed.size) continue
     const ids = new Set(changed.map((r) => r.id))
     ;(out[k] as unknown[]) = [...changed.filter((r) => !(remote[k] ?? []).some((x) => x.id === r.id)), ...(remote[k] ?? []).filter((r) => !removed.has(r.id)).map((r) => (ids.has(r.id) ? changed.find((c) => c.id === r.id)! : r))]
   }
-  if (JSON.stringify(before.me) !== JSON.stringify(now.me)) {
-    const edits = Object.fromEntries(Object.entries(now.me).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((before.me as unknown as Record<string, unknown>)[k])))
-    out.me = { ...remote.me, ...edits }
-  }
+  const edits = Object.fromEntries(Object.entries(now.me ?? {}).filter(([k, v]) => base.me[k] !== hash(v)))
+  if (Object.keys(edits).length) out.me = { ...remote.me, ...edits }
   return out
 }
 
@@ -96,16 +128,19 @@ export async function startSync(userId: string) {
   stopSync()
   if (!supabase) return
   setStatus("loading")
-  // what this browser held when loading began; anything changed after that (an idea
-  // shared into the app, a quick edit) must survive the cloud copy replacing it
-  const before = getData()
+  // what the cloud last confirmed for this account in this browser; without that (first
+  // time here), what this browser held as loading began. Anything that differs, like an
+  // idea shared into the app or an edit that never got uploaded, survives the cloud copy.
+  syncedUser = userId
+  const base = recall(userId) ?? prints(getData())
   try {
     const remote = await pull(userId)
     if (remote) {
       // a list whose table isn't set up yet stays as it is in this browser, never wiped
       for (const k of missing) (remote[k] as unknown[]) = getData()[k]
-      replaceData(keepLocalEdits(remote, before, getData()))
+      replaceData(keepLocalEdits(remote, base, getData()))
       mirror = remote // the cloud copy, so the next push uploads those edits
+      remember(remote)
     } else { mirror = null }
     // keep the time zone current, so reminders arrive at the right local time
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -118,31 +153,13 @@ export async function startSync(userId: string) {
   const unsub = subscribeData(() => { clearTimeout(t); setStatus("saving"); t = setTimeout(() => void push(userId), 800) })
   const retry = () => void push(userId)
   addEventListener("online", retry)
-  // coming back to Loopee: pick up ideas added elsewhere (e.g. the iPhone Shortcut)
-  const onShow = () => { if (document.visibilityState === "visible") void pullNewIdeas(userId) }
-  document.addEventListener("visibilitychange", onShow)
-  stop = () => { clearTimeout(t); unsub(); removeEventListener("online", retry); document.removeEventListener("visibilitychange", onShow) }
-}
-
-/**
- * Adds ideas the cloud has that this browser has never seen. Only adds: an idea this
- * browser knows about (or deleted and hasn't uploaded yet) is left alone, so unsaved
- * edits are never overwritten.
- */
-async function pullNewIdeas(userId: string) {
-  if (!supabase || !mirror || missing.has("ideas")) return
-  const { data, error } = await supabase.from("ideas").select("id, data").eq("user_id", userId)
-  if (error || !data) return
-  const known = new Set([...getData().ideas, ...mirror.ideas].map((i) => i.id))
-  const fresh = (data as { id: string; data: Data["ideas"][number] }[]).filter((r) => !known.has(r.id)).map((r) => r.data)
-  if (!fresh.length) return
-  mirror = { ...mirror, ideas: [...fresh, ...mirror.ideas] } // already in the cloud, nothing to upload
-  setData((d) => ({ ...d, ideas: [...fresh, ...d.ideas.filter((i) => !fresh.some((f) => f.id === i.id))] }))
+  stop = () => { clearTimeout(t); unsub(); removeEventListener("online", retry) }
 }
 
 export function stopSync() {
   stop?.()
   stop = null
   mirror = null
+  syncedUser = null
   setStatus("off")
 }

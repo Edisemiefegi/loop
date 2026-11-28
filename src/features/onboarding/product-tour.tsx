@@ -26,7 +26,7 @@ const ALL_STEPS: TourGuideStep[] = ([
   { id: "content", target: "nav-content", direction: "top", radius: 24, title: "Content", content: "Turn ideas into pieces: hook, script, scenes, one caption and where it's posting." },
   { id: "calendar", target: "nav-calendar", direction: "top", radius: 24, title: "Calendar", content: "Every post and reminder by day or month, with counts so you always know what's coming." },
   { id: "brands", target: "nav-brands", direction: "top", radius: 24, title: "Brands", content: "A home for each client or channel: voice, audience, pillars, colours and their own feed." },
-  { id: "create", target: "nav-create", direction: "top", radius: 32, title: "Create anything", content: "New idea, content, reminder or brand, or import a whole content calendar from a file." },
+  { id: "create", target: "nav-create", direction: "top", radius: 32, title: "Create anything", content: "A new idea, piece of content or brand, or import a whole content calendar from a file." },
   { id: "profile", target: "profile", direction: "bottom", radius: 24, title: "You and your app", content: "Your profile, the theme, installing Loopee on your phone and turning on reminders." },
 ] as TourGuideStep[]).map((s) => ({ ...s, showAction: true }))
 

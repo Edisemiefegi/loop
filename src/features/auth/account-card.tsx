@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card"
 import { Spinner } from "@/components/feedback/spinner"
 import { TextField } from "@/components/forms/inputs"
 import { resetData } from "@/data/store"
-import { stopSync, useSyncStatus, type SyncState } from "@/data/sync"
+import { forgetSyncState, stopSync, useSyncStatus, type SyncState } from "@/data/sync"
 import { cloudEnabled, supabase } from "@/lib/supabase"
 import { useCurrentSession } from "./auth-gate"
 
@@ -62,6 +62,7 @@ export function AccountCard() {
         onClick={async () => {
           stopSync()
           await supabase!.auth.signOut()
+          forgetSyncState()
           resetData() // don't leave this account's work in the browser for the next person
           localStorage.removeItem("loop-data-v1")
         }}

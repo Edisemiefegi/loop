@@ -62,6 +62,42 @@
         "navigation"
       ],
       "file": "src/data/sync.ts"
+    },
+    {
+      "date": "2026-11-28",
+      "error_message": "iPhone Shortcut: 'Loopee couldn't read what was shared' from save-shared",
+      "root_cause": "Shortcuts sends a text-only Form as application/x-www-form-urlencoded; save-shared only parsed multipart and otherwise called req.json()",
+      "fix": "Parse url-encoded with formData() too; JSON only for json content types; any other body is treated as the shared text",
+      "tags": [
+        "edge-function",
+        "shortcuts",
+        "ios"
+      ],
+      "file": "supabase/functions/save-shared/index.ts"
+    },
+    {
+      "date": "2026-11-28",
+      "error_message": "iPhone Shortcut: 'There was a problem running the shortcut' when sharing a link",
+      "root_cause": "Recipe ran Resize Image on Get Images from Input with no images (a plain link), which stops the shortcut",
+      "fix": "Guide builds the text/link version first; picture steps wrapped in If Images has any value",
+      "tags": [
+        "shortcuts",
+        "ios",
+        "docs"
+      ],
+      "file": "docs/iphone-shortcut.md"
+    },
+    {
+      "date": "2026-11-28",
+      "error_message": "Android share: shared idea can still disappear on a later open",
+      "root_cause": "startSync compared against a snapshot taken at startup, so a local change that never finished uploading (app closed within the 800 ms push delay, or offline) looked 'old' and the cloud copy replaced it",
+      "fix": "Persist a per-account fingerprint of what the cloud last confirmed (loopee-synced-<user>); keepLocalEdits keeps anything that differs; empty local lists never count as deletions; sign-out and account deletion forget the fingerprint",
+      "tags": [
+        "sync",
+        "share-target",
+        "data-loss"
+      ],
+      "file": "src/data/sync.ts"
     }
   ]
 }

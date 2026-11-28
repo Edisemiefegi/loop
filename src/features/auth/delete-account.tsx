@@ -8,7 +8,7 @@ import { Panel } from "@/components/ui/panel"
 import { TextField } from "@/components/forms/inputs"
 import { exportData } from "@/data/actions"
 import { resetData } from "@/data/store"
-import { stopSync } from "@/data/sync"
+import { forgetSyncState, stopSync } from "@/data/sync"
 import { download } from "@/lib/content-export"
 import { cloudEnabled, supabase } from "@/lib/supabase"
 import { useCurrentSession } from "./auth-gate"
@@ -29,6 +29,7 @@ export function DeleteAccount() {
 
   const clearThisBrowser = () => {
     stopSync()
+    forgetSyncState()
     resetData()
     try { localStorage.removeItem("loop-data-v1") } catch { /* ignore */ }
   }
