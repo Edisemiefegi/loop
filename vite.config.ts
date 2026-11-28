@@ -29,6 +29,14 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#f1f1f3',
         theme_color: '#f1f1f3',
+        // "Share to Loopee" from other apps' share sheets (Android / desktop Chrome, once installed).
+        // The service worker (src/sw.ts) receives it and opens the new idea.
+        share_target: {
+          action: '/share-target',
+          method: 'POST',
+          enctype: 'multipart/form-data',
+          params: { title: 'title', text: 'text', url: 'url', files: [{ name: 'media', accept: ['image/*'] }] },
+        },
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

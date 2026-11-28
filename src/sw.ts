@@ -2,8 +2,32 @@
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from "workbox-precaching"
 import { NavigationRoute, registerRoute } from "workbox-routing"
 import { clientsClaim } from "workbox-core"
+import { SHARE_CACHE, sharedFileKey } from "./lib/share-keys"
 
 declare let self: ServiceWorkerGlobalScope
+
+// "Share to Loopee": another app's share sheet posts here. Hold any images in a cache,
+// then open the app, which turns it all into an idea (see src/pages/share-target-page.tsx).
+// Registered first so it answers before the app routes below.
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url)
+  if (event.request.method !== "POST" || url.origin !== self.location.origin || url.pathname !== "/share-target") return
+  event.respondWith((async () => {
+    const next = new URLSearchParams()
+    try {
+      const form = await event.request.formData()
+      for (const k of ["title", "text", "url"]) { const v = form.get(k); if (typeof v === "string" && v.trim()) next.set(k, v) }
+      const files = form.getAll("media").filter((f): f is File => f instanceof File && f.type.startsWith("image/")).slice(0, 10)
+      await caches.delete(SHARE_CACHE)
+      if (files.length) {
+        const cache = await caches.open(SHARE_CACHE)
+        await Promise.all(files.map((f, i) => cache.put(sharedFileKey(i), new Response(f, { headers: { "Content-Type": f.type, "x-name": encodeURIComponent(f.name) } }))))
+        next.set("files", String(files.length))
+      }
+    } catch { /* unreadable share: open the page anyway, it explains */ }
+    return Response.redirect(`/share-target?${next}`, 303)
+  })())
+})
 
 // Take over straight away when a new version is deployed, so everyone is on the latest app.
 self.skipWaiting()

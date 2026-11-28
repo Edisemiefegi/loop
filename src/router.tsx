@@ -14,6 +14,7 @@ import { CollectionPage } from "@/pages/collection-page"
 import { PlaceholderPage } from "@/pages/placeholder-page"
 import { LandingPage } from "@/pages/landing-page"
 import { ProfilePage } from "@/pages/profile-page"
+import { ShareTargetPage } from "@/pages/share-target-page"
 
 export const router = createBrowserRouter([
   { path: "sign-in", element: <SignInRoute /> },
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "ideas", element: <IdeasPage /> },
       { path: "ideas/new", element: <IdeaPage /> },
+      { path: "share-target", element: <ShareTargetPage /> },
       { path: "ideas/:id", element: <IdeaPage /> },
       { path: "content", element: <ContentPage /> },
       { path: "content/:id", element: <PiecePage /> },

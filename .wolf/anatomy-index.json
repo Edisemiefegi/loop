@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-11-27T20:45:00.133Z",
-    "fileCount": 159,
+    "lastScanned": "2026-11-28T08:54:32.464Z",
+    "fileCount": 161,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "b21b82015a7d972d7633a03e13c9c9db63c070b8a50df57dac83e251778a0162",
-    "storeUpdatedAt": "2026-11-27T20:45:00.152Z",
-    "rootHash": "9701d81c15a62faa"
+    "renderedHash": "3fb608d8e6a74c1577161ea1638671b6bb7dcbaf78b69b19c6e5bd0b661647ae",
+    "storeUpdatedAt": "2026-11-28T08:54:32.477Z",
+    "rootHash": "d8e5c17f23f251c3"
   },
   "files": {
     ".gitignore": {
@@ -4149,6 +4149,63 @@
       "mtimeMs": 1795812299993.3594,
       "updatedAt": "2026-11-27T20:45:00.131Z",
       "source": "hook"
+    },
+    "src/lib/share.ts": {
+      "description": "Where the service worker keeps images shared into Loopee until the app picks them up.",
+      "tokens": 534,
+      "hash": "3cb3a3b81eb55896",
+      "size": 1866,
+      "mtimeMs": 1795856039823.7302,
+      "updatedAt": "2026-11-28T08:53:59.935Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "sharedFileKey",
+          "kind": "fn",
+          "startLine": 5,
+          "endLine": 6,
+          "tokens": 18
+        },
+        {
+          "name": "Shared",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 13,
+          "tokens": 96
+        },
+        {
+          "name": "parseShared",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 29,
+          "tokens": 228
+        },
+        {
+          "name": "takeSharedFiles",
+          "kind": "fn",
+          "startLine": 30,
+          "endLine": 43,
+          "tokens": 142
+        }
+      ]
+    },
+    "src/pages/share-target-page.tsx": {
+      "description": "/share-target: where \"Share to Loopee\" lands (the service worker sends it here).",
+      "tokens": 671,
+      "hash": "692cdc6929b50ab4",
+      "size": 2348,
+      "mtimeMs": 1795856072367.1875,
+      "updatedAt": "2026-11-28T08:54:32.463Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "ShareTargetPage",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 60,
+          "tokens": 430
+        }
+      ]
     }
   },
   "preamble": [

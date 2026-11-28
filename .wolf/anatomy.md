@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-27T20:45:00.133Z
-> Files: 159 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-11-28T08:54:32.464Z
+> Files: 161 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -207,6 +207,7 @@
 - `platforms.ts` — Exports PLATFORMS (~167 tok)
 - `publishing.ts` — The field where each platform keeps its main text. (~2228 tok)
 - `sample-data.ts` — Simple illustrated covers, so the example page needs no network. (~2811 tok)
+- `share.ts` — Where the service worker keeps images shared into Loopee until the app picks them up. (~534 tok)
 - `supabase.ts` — Null when the keys are not set: the app then runs in this-browser-only mode. (~123 tok)
 - `types.ts` — Short label under the brand tile. (~1409 tok)
 - `utils.ts` — Exports initials, truncate (~90 tok)
@@ -233,6 +234,7 @@
 - `piece-page.tsx` — Switching format swaps the writing parts to the new format's set, in its order. (~2666 tok)
 - `placeholder-page.tsx` — PlaceholderPage (~168 tok)
 - `profile-page.tsx` — Your profile and app settings, opened from the button on Home. (~2466 tok)
+- `share-target-page.tsx` — /share-target: where "Share to Loopee" lands (the service worker sends it here). (~671 tok)
 
 ## src/providers/
 

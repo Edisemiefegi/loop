@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { useNavigate, useParams } from "react-router-dom"
+import { useEffect, useRef, useState } from "react"
+import { useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { ArrowLeft, Check, ExternalLink, Link2, Pin, Sparkles, Trash2, X } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -79,6 +79,16 @@ function IdeaEditor({ initial, isNew }: { initial: Idea; isNew: boolean }) {
     if (media.length < files.length) toast.error("Some images could not be read. Try JPG or PNG.")
     set({ images: [...(idea.images ?? []), ...media] })
   }
+  // just shared into Loopee: fill the name, note and cover from the link, once
+  const [params, setParams] = useSearchParams()
+  const filled = useRef(false)
+  useEffect(() => {
+    if (filled.current || params.get("shared") !== "1") return
+    filled.current = true
+    setParams({}, { replace: true })
+    if (initial.link) applyLink(initial.link.url)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const finish = () => {
     if (isNew) {
       if (empty) return toast("Add a name, a note, a link or a picture first.")
