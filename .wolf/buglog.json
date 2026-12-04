@@ -116,6 +116,19 @@
       "last_seen": "2026-12-04T10:43:45.135Z",
       "occurrences": 1,
       "related_bugs": []
+    },
+    {
+      "date": "2026-12-04",
+      "error_message": "User's brands, pieces and posts replaced by test data in Supabase",
+      "root_cause": "Claude seeded sample data via localStorage into a localhost:5174 tab assuming it was its own browser-only server; the 5174 server was actually connected to Supabase and signed in, so sync uploaded the test data and deleted the real rows",
+      "fix": "Real data recovered from the browser's localhost:5173 localStorage copy into loopee-backup-2026-12-04.json (+ -restore.json with a newer cloud idea); restore via Profile \u2192 Restore a backup",
+      "tags": [
+        "data-loss",
+        "testing",
+        "sync",
+        "process"
+      ],
+      "file": "(process)"
     }
   ],
   "applied_observations": {

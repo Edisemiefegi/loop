@@ -26,3 +26,6 @@ dist-ssr
 .env
 .env.local
 supabase/functions.env
+
+# local data backups (personal data, never commit)
+loopee-backup-*.json

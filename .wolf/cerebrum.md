@@ -19,6 +19,7 @@ budget_tokens: 2000
 
 ## Do-Not-Repeat
 
+- NEVER write test/sample data into a running app you did not start yourself with empty VITE_SUPABASE_URL/ANON_KEY. If the test port is busy, stop and check the process env first (ps eww <pid>). On 2026-12-04 a Supabase-connected server on 5174 synced seeded test data over the user's real account (brands, pieces, posts). Recovered from a browser localStorage copy.
 - Don't add features or UI the user didn't ask for (they removed iPhone Shortcut sharing, Paste a link and the + menu Reminder). For new features, show mockups and wait for a go-ahead before building.
 - Keep screens calm: prefer one card with a progress line and rows over stacks of big-number cards and coloured banners.
 
