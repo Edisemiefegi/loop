@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useRemembered } from "@/hooks/use-remembered"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Selectable, SelectionBar, useSelection } from "@/components/layout/selection"
@@ -30,7 +31,7 @@ const TABS: [Tab, string][] = [["all", "All"], ["campaigns", "Campaigns"], ["ser
 export function ContentPage() {
   const { loading } = useInitialLoad()
   const f = useFilters()
-  const [stage, setStage] = useState<Stage | "all">("all")
+  const [stage, setStage] = useRemembered<Stage | "all">("loopee-content-stage", "all", ["all", ...STAGES])
   const pieces = useData((d) => d.pieces)
   const brands = useData((d) => d.brands)
   const data = useData((d) => d)

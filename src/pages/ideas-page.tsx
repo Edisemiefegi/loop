@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRemembered } from "@/hooks/use-remembered"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 import { Selectable, SelectionBar, useSelection } from "@/components/layout/selection"
@@ -22,7 +22,7 @@ export function IdeasPage() {
   const { loading } = useInitialLoad()
   const navigate = useNavigate()
   const f = useFilters()
-  const [kind, setKind] = useState<IdeaKind | "all">("all")
+  const [kind, setKind] = useRemembered<IdeaKind | "all">("loopee-ideas-kind", "all", ["all", ...IDEA_KINDS])
   const all = useData((d) => d.ideas)
   const brands = useData((d) => d.brands)
   const sel = useSelection()
