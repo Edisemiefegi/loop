@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-11-28T09:27:32.103Z",
-    "fileCount": 165,
+    "lastScanned": "2026-12-04T11:39:53.952Z",
+    "fileCount": 171,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "446f2725ac9e0232d4408a6f3c9bfc712e16f04673e258ba8e44a507c1ef798b",
-    "storeUpdatedAt": "2026-11-28T09:27:32.123Z",
-    "rootHash": "5edfa7e820291168"
+    "renderedHash": "d8461174db0c96f2afd0a924749ef05ab1af18168c1093fe72534942f9a67ea8",
+    "storeUpdatedAt": "2026-12-04T11:39:53.971Z",
+    "rootHash": "6b54fd9edaecfabd"
   },
   "files": {
     ".gitignore": {
@@ -4330,6 +4330,203 @@
       "mtimeMs": 1795858051884.8115,
       "updatedAt": "2026-11-28T09:27:32.102Z",
       "source": "hook"
+    },
+    "src/lib/insights.ts": {
+      "description": "Automatic numbers fetched in the cloud, by post id. They win over typed-in ones.",
+      "tokens": 2077,
+      "hash": "904571f0a9e008ef",
+      "size": 7271,
+      "mtimeMs": 1795874610919.3735,
+      "updatedAt": "2026-11-28T14:03:31.029Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "viewsOf",
+          "kind": "fn",
+          "startLine": 11,
+          "endLine": 11,
+          "tokens": 26
+        },
+        {
+          "name": "hasNumbers",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 14,
+          "tokens": 64
+        },
+        {
+          "name": "isOut",
+          "kind": "fn",
+          "startLine": 15,
+          "endLine": 15,
+          "tokens": 44
+        },
+        {
+          "name": "inRange",
+          "kind": "fn",
+          "startLine": 16,
+          "endLine": 16,
+          "tokens": 28
+        },
+        {
+          "name": "avg",
+          "kind": "fn",
+          "startLine": 17,
+          "endLine": 19,
+          "tokens": 50
+        },
+        {
+          "name": "best",
+          "kind": "fn",
+          "startLine": 20,
+          "endLine": 28,
+          "tokens": 70
+        },
+        {
+          "name": "BrandInsights",
+          "kind": "section",
+          "startLine": 29,
+          "endLine": 45,
+          "tokens": 177
+        },
+        {
+          "name": "brandInsights",
+          "kind": "fn",
+          "startLine": 46,
+          "endLine": 105,
+          "tokens": 828
+        },
+        {
+          "name": "WeekSummary",
+          "kind": "section",
+          "startLine": 106,
+          "endLine": 115,
+          "tokens": 82
+        },
+        {
+          "name": "weekSummary",
+          "kind": "fn",
+          "startLine": 116,
+          "endLine": 133,
+          "tokens": 275
+        },
+        {
+          "name": "stuckPieces",
+          "kind": "fn",
+          "startLine": 134,
+          "endLine": 141,
+          "tokens": 157
+        },
+        {
+          "name": "viewsForPieces",
+          "kind": "fn",
+          "startLine": 142,
+          "endLine": 146,
+          "tokens": 68
+        },
+        {
+          "name": "compact",
+          "kind": "fn",
+          "startLine": 147,
+          "endLine": 150,
+          "tokens": 44
+        }
+      ]
+    },
+    "src/data/auto-stats.ts": {
+      "description": "Numbers fetched automatically in the cloud (YouTube for now), by post id.",
+      "tokens": 449,
+      "hash": "7cb9b1633d8f9a07",
+      "size": 1571,
+      "mtimeMs": 1795874626694.673,
+      "updatedAt": "2026-11-28T14:03:46.789Z",
+      "source": "hook"
+    },
+    "src/features/insights/results-card.tsx": {
+      "description": "A piece's numbers, one row per platform it went to. Automatic numbers (YouTube) are",
+      "tokens": 1886,
+      "hash": "b74e140414cce646",
+      "size": 6603,
+      "mtimeMs": 1795874660302.1914,
+      "updatedAt": "2026-11-28T14:04:20.408Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "detailLine",
+          "kind": "fn",
+          "startLine": 24,
+          "endLine": 30,
+          "tokens": 103
+        },
+        {
+          "name": "ResultsCard",
+          "kind": "fn",
+          "startLine": 31,
+          "endLine": 94,
+          "tokens": 1007
+        },
+        {
+          "name": "ResultsPanel",
+          "kind": "fn",
+          "startLine": 95,
+          "endLine": 125,
+          "tokens": 546
+        }
+      ]
+    },
+    "src/features/insights/brand-insights.tsx": {
+      "description": "Brand → Insights: how this brand's posts are doing, and what to make more of.",
+      "tokens": 1757,
+      "hash": "2b539feede563317",
+      "size": 6151,
+      "mtimeMs": 1795874704582.8716,
+      "updatedAt": "2026-11-28T14:05:04.693Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "BrandInsights",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 119,
+          "tokens": 1540
+        }
+      ]
+    },
+    "src/features/insights/week-card.tsx": {
+      "description": "Home → This week, kept to one quiet card: how much of this week's plan is out,",
+      "tokens": 877,
+      "hash": "a0b3a695a059c183",
+      "size": 3071,
+      "mtimeMs": 1796381024877.6082,
+      "updatedAt": "2026-12-04T10:43:45.062Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "WeekCard",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 57,
+          "tokens": 708
+        }
+      ]
+    },
+    "src/components/ui/platform-icon.tsx": {
+      "description": "A platform's logo. In colour, black logos (TikTok, X, Threads) use the text colour",
+      "tokens": 508,
+      "hash": "3a133904d0ad46c7",
+      "size": 1777,
+      "mtimeMs": 1796384393806.177,
+      "updatedAt": "2026-12-04T11:39:53.951Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "PlatformIcon",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 43,
+          "tokens": 302
+        }
+      ]
     }
   },
   "preamble": [

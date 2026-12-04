@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { Media } from "@/components/ui/media"
 import { OverlayTag } from "@/components/ui/overlay-tag"
-import { PlatformBadge } from "@/components/ui/platform-badge"
+import { PlatformStack } from "@/components/ui/platform-badge"
 import { BrandDot } from "@/components/ui/brand-dot"
 import { ProgressBar } from "@/components/ui/progress-bar"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -16,9 +16,7 @@ export function PieceCard({ piece, brand, href = "#", className, badge }: { piec
       <span className="relative block aspect-[16/10] overflow-hidden rounded-[18px]">
         <Media media={piece.cover} fallbackColor={brand?.color} fallbackText={piece.format} />
         <OverlayTag className="absolute top-2.5 left-2.5">{piece.stage}</OverlayTag>
-        <span className="absolute top-2.5 right-2.5 flex gap-1">
-          {piece.platforms.slice(0, 3).map((p) => <PlatformBadge key={p} platform={p} />)}
-        </span>
+        {piece.platforms.length ? <PlatformStack platforms={piece.platforms} max={3} className="absolute top-2.5 right-2.5" /> : null}
       </span>
       <span className="grid gap-1 px-2 pt-3 pb-2">
         <b className="leading-snug font-semibold">{piece.title}</b>

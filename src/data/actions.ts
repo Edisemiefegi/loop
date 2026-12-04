@@ -17,7 +17,16 @@ export function setReminderDone(id: string, done: boolean) {
 }
 
 export function deleteReminder(id: string) {
+  const before = getData().reminders
   setData((d) => ({ ...d, reminders: d.reminders.filter((x) => x.id !== id) }))
+  // undo puts it back where it was
+  return () => setData((d) => ({ ...d, reminders: d.reminders.some((x) => x.id === id) ? d.reminders : before.filter((x) => x.id === id).concat(d.reminders) }))
+}
+
+/** Hide an item (a post going out, a key date) from Home's Reminders list. Returns undo. */
+export function clearAgendaItem(key: string) {
+  setData((d) => ({ ...d, me: { ...d.me, cleared: [...new Set([...(d.me.cleared ?? []), key])].slice(-200) } }))
+  return () => setData((d) => ({ ...d, me: { ...d.me, cleared: (d.me.cleared ?? []).filter((k) => k !== key) } }))
 }
 
 export function addBrand(name: string): Brand {
@@ -87,6 +96,8 @@ export function updatePiece(id: string, patch: Partial<Piece>) {
     const old = d.pieces.find((p) => p.id === id)
     if (!old) return d
     const next = { ...old, ...patch }
+    // note when the stage moves, so Home can point out pieces stuck in one stage
+    if (patch.stage && patch.stage !== old.stage) next.stageAt = new Date().toISOString()
     const piece = { ...next, progress: partsProgress(next.parts) }
     return {
       ...d,

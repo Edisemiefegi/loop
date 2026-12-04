@@ -22,6 +22,7 @@ import { STAGES, type Part, type Piece } from "@/lib/types"
 import { PartEditor } from "@/features/pieces/part-editor"
 import { PlatformExtras, PostingTo, SharedPost } from "@/features/pieces/publishing"
 import { Assets } from "@/features/pieces/assets"
+import { ResultsCard } from "@/features/insights/results-card"
 
 export function PiecePage() {
   const { id } = useParams()
@@ -46,8 +47,8 @@ function PieceEditor({ initial }: { initial: Piece }) {
   const pillarList = useData((d) => pillarNames(d, piece.brandId))
   const [menu, setMenu] = useState(false)
   const [adding, setAdding] = useState<"part" | null>(null)
-  // platforms and progress are owned by the store, so never write them back from here
-  const save = useAutosave(piece, ({ platforms: _p, progress: _g, ...rest }) => updatePiece(rest.id, rest))
+  // platforms, progress and the stage date are owned by the store, so never write them back from here
+  const save = useAutosave(piece, ({ platforms: _p, progress: _g, stageAt: _s, ...rest }) => updatePiece(rest.id, rest))
   const set = (patch: Partial<Piece>) => setPiece((p) => ({ ...p, ...patch }))
   const parts = piece.parts ?? []
   const setParts = (next: Part[]) => set({ parts: next })
@@ -125,6 +126,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
         </div>
 
         <div className="min-w-0">
+          <div className="mt-7 grid gap-3 empty:hidden"><ResultsCard piece={piece} posts={posts} /></div>
 
           <SectionHeader title="What did you learn?" className="mt-7" />
           <Card className="p-4">
@@ -142,7 +144,7 @@ function PieceEditor({ initial }: { initial: Piece }) {
       </Panel>
       <Panel open={menu} onOpenChange={setMenu} title={piece.title || "Piece"}>
         <div className="grid gap-2.5">
-          <Button variant="outline" block onClick={() => { const { platforms: _p, progress: _g, ...rest } = piece; updatePiece(piece.id, rest); const c = duplicatePiece(piece.id); setMenu(false); if (c) { toast("Duplicated."); navigate(`/content/${c.id}`) } }}><Copy />Duplicate</Button>
+          <Button variant="outline" block onClick={() => { const { platforms: _p, progress: _g, stageAt: _s, ...rest } = piece; updatePiece(piece.id, rest); const c = duplicatePiece(piece.id); setMenu(false); if (c) { toast("Duplicated."); navigate(`/content/${c.id}`) } }}><Copy />Duplicate</Button>
           <Button variant="destructive" block onClick={() => { const undo = deletePiece(piece.id); setMenu(false); navigate("/content"); toast("Piece deleted.", { action: { label: "Undo", onClick: undo } }) }}><Trash2 />Delete piece</Button>
         </div>
       </Panel>

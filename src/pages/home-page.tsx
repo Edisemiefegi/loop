@@ -20,8 +20,10 @@ import { buttonVariants } from "@/components/ui/button"
 import { useData } from "@/data/store"
 import { useInitialLoad } from "@/data/use-initial-load"
 import { AgendaList } from "@/features/agenda/agenda-list"
+import { WeekCard } from "@/features/insights/week-card"
 import { openReminder } from "@/features/reminders/reminder-panel"
-import { agenda } from "@/lib/agenda"
+import { agenda, agendaKey } from "@/lib/agenda"
+import { onePerPiece } from "@/lib/publishing"
 import { shiftISO, todayISO } from "@/lib/dates"
 
 const greeting = () => {
@@ -34,9 +36,10 @@ export function HomePage() {
   const navigate = useNavigate()
   const data = useData((d) => d)
   const today = todayISO()
-  const upcoming = data.posts.filter((p) => p.date >= today && p.status !== "posted" && p.status !== "skipped").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))
+  // one card per piece, with every platform it goes to
+  const upcoming = onePerPiece(data.posts.filter((p) => p.date >= today && p.status !== "posted" && p.status !== "skipped").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? ""))))
   const dueToday = data.pieces.filter((p) => p.publishDate === today && p.stage !== "Posted").length
-  const items = agenda(data, "0000-00-00", shiftISO(today, 3), today)
+  const items = agenda(data, "0000-00-00", shiftISO(today, 3), today).filter((i) => !data.me.cleared?.includes(agendaKey(i)))
   const ideas = [...data.ideas].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned)).slice(0, 6)
   const brand = (id?: string) => data.brands.find((b) => b.id === id)
 
@@ -64,6 +67,7 @@ export function HomePage() {
             { label: "scheduled", value: loading ? "–" : upcoming.length, href: "/calendar" },
           ]}
         />
+        {!loading ? <WeekCard /> : null}
 
         <section className="mt-7">
           <SectionHeader title="Brands" actionLabel="Manage" href="/brands" />
@@ -73,7 +77,7 @@ export function HomePage() {
 
         <section className="mt-7">
           <SectionHeader title="Reminders" actionLabel="Add" actionIcon="add" onAction={() => openReminder()} />
-          {loading ? <div className="grid gap-2">{Array.from({ length: 3 }, (_, i) => <ReminderRowSkeleton key={i} />)}</div> : <AgendaList items={items} empty="You're all clear" emptyHint="Reminders and posts due in the next few days show up here." emptyAction={<Button size="sm" variant="outline" onClick={() => openReminder()}><Plus />Add a reminder</Button>} />}
+          {loading ? <div className="grid gap-2">{Array.from({ length: 3 }, (_, i) => <ReminderRowSkeleton key={i} />)}</div> : <AgendaList clearable items={items} empty="You're all clear" emptyHint="Reminders and posts due in the next few days show up here." emptyAction={<Button size="sm" variant="outline" onClick={() => openReminder()}><Plus />Add a reminder</Button>} />}
         </section>
       </div>
 
@@ -84,7 +88,7 @@ export function HomePage() {
             <Rail className="lg:grid-flow-row lg:grid-cols-2 lg:overflow-visible">{Array.from({ length: 4 }, (_, i) => <PostCardSkeleton key={i} />)}</Rail>
           ) : upcoming.length ? (
             <Rail className="lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-2 lg:overflow-visible [&>*:nth-child(n+5)]:lg:hidden">
-              {upcoming.slice(0, 8).map((p) => <PostCard key={p.id} post={p} brand={brand(p.brandId)} href={`/content/${p.pieceId}?platform=${p.platform}`} />)}
+              {upcoming.slice(0, 8).map(({ post: p, platforms }) => <PostCard key={p.pieceId} post={p} platforms={platforms} brand={brand(p.brandId)} href={`/content/${p.pieceId}`} />)}
             </Rail>
           ) : (
             <EmptyState art="posts" title="Nothing scheduled yet" description="Plan a post with a date and platforms, and it lines up here." action={<Button size="sm" onClick={() => navigate(`/content/${createPiece({ brandId: data.brands[0]?.id }).id}`)}><Plus />Plan a post</Button>} />

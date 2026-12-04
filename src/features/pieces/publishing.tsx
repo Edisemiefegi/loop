@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { PlatformIcon } from "@/components/ui/platform-icon"
 import { ChevronDown, X } from "lucide-react"
 import { toast } from "sonner"
 import { Card } from "@/components/ui/card"
@@ -53,7 +54,7 @@ export function SharedPost({ piece, set, posts }: { piece: Piece; set: (patch: P
         {counts.length ? (
           <div className="flex flex-wrap gap-1.5 text-[11.5px]">
             {counts.map(({ o, limit, len }) => (
-              <span key={o.id} className={cn("rounded-full bg-muted px-2 py-0.5 text-muted-foreground", len > limit! && "bg-destructive/10 text-destructive")}>{PLATFORMS[o.platform].short} {len}/{limit}</span>
+              <span key={o.id} title={PLATFORMS[o.platform].name} className={cn("inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-muted-foreground", len > limit! && "bg-destructive/10 text-destructive")}><PlatformIcon platform={o.platform} mono className="size-3" />{len}/{limit}</span>
             ))}
           </div>
         ) : null}
@@ -91,7 +92,7 @@ export function PlatformExtras({ posts }: { posts: Post[] }) {
         return (
           <div key={o.id} className={cn("rounded-2xl", isOpen && "bg-muted/60")}>
             <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : o.id)} className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-left hover:bg-muted/60">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-[10.5px] font-bold">{PLATFORMS[o.platform].short}</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted"><PlatformIcon platform={o.platform} /></span>
               <span className="grid min-w-0 flex-1">
                 <b className="text-sm font-medium">{name}</b>
                 <small className="truncate text-[12px] text-muted-foreground">{filled.length ? filled.join(", ") : "Uses the shared post"}</small>

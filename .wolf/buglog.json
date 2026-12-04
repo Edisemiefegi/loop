@@ -98,6 +98,28 @@
         "data-loss"
       ],
       "file": "src/data/sync.ts"
+    },
+    {
+      "error_message": "Incorrect value in code",
+      "file": "src/features/insights/week-card.tsx",
+      "root_cause": "Had \"font-medium\"",
+      "fix": "Changed to \"truncate font-medium\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "status": "candidate",
+      "observed_worktree": "/Users/mac/Documents/code/react/loop",
+      "id": "bug-001",
+      "timestamp": "2026-12-04T10:43:45.135Z",
+      "last_seen": "2026-12-04T10:43:45.135Z",
+      "occurrences": 1,
+      "related_bugs": []
     }
-  ]
+  ],
+  "applied_observations": {
+    "78721642-ffb9-4d62-8b39-cd2084c45535": true
+  },
+  "next_id": 2
 }

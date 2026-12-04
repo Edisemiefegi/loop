@@ -3,11 +3,11 @@ import { CalendarDays, Copy } from "lucide-react"
 import { toast } from "sonner"
 import { Media } from "@/components/ui/media"
 import { OverlayTag } from "@/components/ui/overlay-tag"
-import { PlatformBadge } from "@/components/ui/platform-badge"
+import { PlatformBadge, PlatformStack } from "@/components/ui/platform-badge"
 import { BrandDot } from "@/components/ui/brand-dot"
 import { Skeleton } from "@/components/ui/skeleton"
 import { whenLabel } from "@/lib/dates"
-import type { Brand, Post } from "@/lib/types"
+import type { Brand, PlatformId, Post } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const STATUS = { planned: "Planned", scheduled: "Scheduled", posted: "Posted", skipped: "Skipped" }
@@ -21,9 +21,11 @@ interface PostCardProps {
   detailed?: boolean
   href?: string
   className?: string
+  /** Every platform this piece goes to; shows all their logos instead of just this post's. */
+  platforms?: PlatformId[]
 }
 
-export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className }: PostCardProps) {
+export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className, platforms }: PostCardProps) {
   // a platform with its own title (YouTube, Pinterest) shows that one
   const title = (typeof post.fields?.title === "string" && post.fields.title.trim()) || post.title
   const tags = (post.hashtags ?? []).map((t) => `#${t.replace(/\s+/g, "")}`).join(" ")
@@ -32,7 +34,7 @@ export function PostCard({ post, brand, shape = "tall", detailed, href = "#", cl
       <Link to={href} className={cn("relative block overflow-hidden rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")}>
         <Media media={post.cover} fallbackColor={brand?.color} fallbackText={title} />
         <OverlayTag className="absolute top-2.5 left-2.5">{post.pillar ?? brand?.name}</OverlayTag>
-        <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />
+        {platforms && platforms.length > 1 ? <PlatformStack platforms={platforms} max={3} className="absolute top-2.5 right-2.5" /> : <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />}
         <OverlayTag className="absolute bottom-2.5 left-2.5"><CalendarDays />{whenLabel(post.date, post.time)}</OverlayTag>
       </Link>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1 px-2 pt-3 pb-1.5">

@@ -1,4 +1,5 @@
 import { useId, useState } from "react"
+import { PlatformIcon } from "@/components/ui/platform-icon"
 import { useNavigate } from "react-router-dom"
 import { format, parseISO } from "date-fns"
 import { FileSpreadsheet, FileText, Upload } from "lucide-react"
@@ -167,8 +168,8 @@ export function FileImport({ open }: { open: boolean }) {
                   {(Object.keys(PLATFORMS) as PlatformId[]).filter((p) => p !== "newsletter" || it.platforms.includes(p)).map((p) => {
                     const on = it.platforms.includes(p)
                     return (
-                      <button key={p} type="button" aria-pressed={on} onClick={() => setItem(it.key, { platforms: on ? it.platforms.filter((x) => x !== p) : [...it.platforms, p] })} className={cn("h-7 rounded-full border px-2.5 text-[12px]", on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground")}>
-                        {PLATFORMS[p].short}
+                      <button key={p} type="button" aria-pressed={on} onClick={() => setItem(it.key, { platforms: on ? it.platforms.filter((x) => x !== p) : [...it.platforms, p] })} title={PLATFORMS[p].name} className={cn("grid h-7 w-9 place-items-center rounded-full border", on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground")}>
+                        <PlatformIcon platform={p} mono className="size-3.5" />
                       </button>
                     )
                   })}

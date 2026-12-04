@@ -15,6 +15,8 @@ import { SelectField, TextAreaField, TextField } from "@/components/forms/inputs
 import { createPiece, deleteCollection, updateCollection } from "@/data/actions"
 import { progressOf, seriesPieces } from "@/data/selectors"
 import { COLLECTION_COLORS, useData } from "@/data/store"
+import { useAutoStats } from "@/data/auto-stats"
+import { compact, viewsForPieces } from "@/lib/insights"
 import { ProgressLine } from "@/features/collections/progress-line"
 import { dateRange, dayLabel, todayISO } from "@/lib/dates"
 import type { Collection } from "@/lib/types"
@@ -27,6 +29,7 @@ export function CollectionPage() {
   const goBack = useGoBack("/content")
   const [params, setParams] = useSearchParams()
   const data = useData((d) => d)
+  const auto = useAutoStats()
   const c = data.collections.find((x) => x.id === id)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const editing = params.get("edit") === "1"
@@ -40,6 +43,7 @@ export function CollectionPage() {
     ? data.pieces.filter((p) => p.campaignId === c.id).sort((a, b) => (a.publishDate ?? "9999").localeCompare(b.publishDate ?? "9999"))
     : seriesPieces(data, c.id)
   const prog = progressOf(pieces)
+  const views = viewsForPieces(data, new Set(pieces.map((p) => p.id)), auto)
   const today = todayISO()
   const daysLeft = c.end ? differenceInCalendarDays(parseISO(c.end), parseISO(today)) : undefined
   const next = pieces.find((p) => p.publishDate && p.publishDate >= today && p.stage !== "Posted")
@@ -76,8 +80,8 @@ export function CollectionPage() {
             </span>
           </div>
           <ProgressLine pieces={pieces} className="mt-3" />
-          <div className="mt-4 grid grid-cols-3 divide-x divide-border text-center">
-            {[[prog.posted, "posted"], [prog.scheduled, "scheduled"], [prog.toMake, "to make"]].map(([n, l]) => (
+          <div className={cn("mt-4 grid divide-x divide-border text-center", views ? "grid-cols-4" : "grid-cols-3")}>
+            {[[prog.posted, "posted"], [prog.scheduled, "scheduled"], [prog.toMake, "to make"], ...(views ? [[compact(views), "views"]] : [])].map(([n, l]) => (
               <div key={l as string}><b className="text-lg font-semibold">{n}</b><p className="text-[12px] text-muted-foreground">{l}</p></div>
             ))}
           </div>

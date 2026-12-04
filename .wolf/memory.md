@@ -23,3 +23,12 @@ description: chronological action log per session, consolidated weekly
 | 10:24 | Created supabase/functions/save-shared/index.ts | — | ~2075 |
 | 10:25 | Created src/features/share/share-key-card.tsx | — | ~1524 |
 | 10:27 | Created docs/iphone-shortcut.md | — | ~925 |
+| 15:03 | Created src/lib/insights.ts | — | ~2077 |
+| 15:03 | Created src/data/auto-stats.ts | — | ~449 |
+| 15:04 | Created src/features/insights/results-card.tsx | — | ~1886 |
+| 15:05 | Created src/features/insights/brand-insights.tsx | — | ~1757 |
+| 15:05 | Created src/features/insights/week-card.tsx | — | ~710 |
+| 17:57 | Session end: 13 writes across 13 files (content-page.tsx, 0006_service_grants.sql, share.ts, share-target-page.tsx, 0007_share_keys.sql) | 6 reads | ~17025 tok |
+| 11:43 | Created src/features/insights/week-card.tsx | — | ~850 |
+| 11:43 | Edited src/features/insights/week-card.tsx | 2→2 lines | ~115 |
+| 12:39 | Created src/components/ui/platform-icon.tsx | — | ~508 |

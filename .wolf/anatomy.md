@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-28T09:27:32.103Z
-> Files: 165 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-04T11:39:53.952Z
+> Files: 171 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -116,6 +116,7 @@
 - `panel.tsx` — Bottom sheet on phones, centred card on larger screens. Used for filters, reminders, menus. (~695 tok)
 - `pill-tabs.tsx` — Tabs inside one white pill, e.g. Upcoming 4 · Drafts 2 · Feed view. (~458 tok)
 - `platform-badge.tsx` — Round white badge with the platform's short name, used on image cards. (~167 tok)
+- `platform-icon.tsx` — A platform's logo. In colour, black logos (TikTok, X, Threads) use the text colour (~508 tok)
 - `progress-bar.tsx` — 0 to 1. (~232 tok)
 - `section-header.tsx` — Text for the right-hand action, e.g. "See all". (~372 tok)
 - `segmented.tsx` — Two or three equal pill buttons, e.g. Weekly / Monthly. (~302 tok)
@@ -129,6 +130,7 @@
 ## src/data/
 
 - `actions.ts` — Turns an idea into a piece, carrying its words, pictures, link and platform. (~2962 tok)
+- `auto-stats.ts` — Numbers fetched automatically in the cloud (YouTube for now), by post id. (~449 tok)
 - `filters.ts` — Filters shared by Ideas, Content and Calendar, kept while you move between pages. (~558 tok)
 - `selectors.ts` — Pillar names for a brand (from its profile, then any used on pieces), or for all brands. (~496 tok)
 - `store.ts` — Local data store, saved in this browser. It stands in for Supabase: (~1776 tok)
@@ -175,6 +177,12 @@
 - `file-import.tsx` — Creates one piece per item, filled in the same way you'd fill the content editor. (~3230 tok)
 - `import-panel.tsx` — Import a content calendar from a file or pasted text. (~151 tok)
 
+## src/features/insights/
+
+- `brand-insights.tsx` — Brand → Insights: how this brand's posts are doing, and what to make more of. (~1757 tok)
+- `results-card.tsx` — A piece's numbers, one row per platform it went to. Automatic numbers (YouTube) are (~1886 tok)
+- `week-card.tsx` — Home → This week, kept to one quiet card: how much of this week's plan is out, (~877 tok)
+
 ## src/features/onboarding/
 
 - `getting-started.tsx` — First-run checklist on Home: five steps that set up a working loop. Each row is the shortcut to do it. (~1602 tok)
@@ -210,6 +218,7 @@
 - `dates.ts` — "Today", "Tomorrow", "Yesterday" or "Sat 28 Nov". (~417 tok)
 - `embeds.ts` — Turns a pasted link into something the app can show itself: (~1185 tok)
 - `images.ts` — Shrinks a picked image and returns it as a data URL. Swapped for Supabase Storage later. (~259 tok)
+- `insights.ts` — Automatic numbers fetched in the cloud, by post id. They win over typed-in ones. (~2077 tok)
 - `link-details.ts` — Reads a link's title, description, author, thumbnail and hashtags through the (~362 tok)
 - `links.ts` — Works out where a pasted link comes from. No network: real previews come from a server later. (~278 tok)
 - `platforms.ts` — Exports PLATFORMS (~167 tok)

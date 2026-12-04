@@ -136,6 +136,20 @@ export interface Piece {
   hashtags?: string[]
   publishDate?: string
   publishTime?: string
+  /** When the stage last changed, to spot pieces stuck in one stage. */
+  stageAt?: string
+}
+
+/** How a post did. Typed in by hand, or fetched automatically where a platform allows it. */
+export interface Results {
+  views?: number
+  likes?: number
+  comments?: number
+  shares?: number
+  saves?: number
+  updatedAt: string
+  /** "manual" when typed in; otherwise the source it was fetched from. */
+  source?: "manual" | "youtube"
 }
 
 export interface Post {
@@ -156,6 +170,8 @@ export interface Post {
   custom?: { caption?: boolean; schedule?: boolean; cover?: boolean }
   /** Platform-specific answers, keyed by field id from PLATFORM_FIELDS. */
   fields?: Record<string, FieldValue>
+  /** Numbers typed in by hand. Automatic ones live in the cloud (post_stats) and win. */
+  results?: Results
 }
 
 export type FieldValue = string | boolean | string[] | Media | null

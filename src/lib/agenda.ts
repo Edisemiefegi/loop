@@ -6,6 +6,9 @@ export type AgendaItem =
   | { kind: "due"; id: string; date: string; title: string; subtitle: string; late: boolean; color?: string }
   | { kind: "keydate"; id: string; date: string; title: string; subtitle: string; late: false; color?: string; brandId: string }
 
+/** Identifies an item in the list; includes the date, so moving it brings it back after clearing. */
+export const agendaKey = (i: AgendaItem) => `${i.kind}:${i.id}:${i.date}`
+
 /** Reminders, pieces going out and brand key dates between two dates, in order. */
 export function agenda(d: Data, from: string, to: string, today: string, brand = ""): AgendaItem[] {
   const color = (id?: string) => d.brands.find((b) => b.id === id)?.color

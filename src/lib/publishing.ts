@@ -150,3 +150,17 @@ export function extrasSummary(post: Post) {
   ].filter(Boolean)
   return names
 }
+
+/**
+ * One entry per piece from a list of posts (kept in the list's order): the first post
+ * stands for the piece, with every platform it's going to.
+ */
+export function onePerPiece(posts: Post[]): { post: Post; platforms: PlatformId[] }[] {
+  const out = new Map<string, { post: Post; platforms: PlatformId[] }>()
+  for (const o of posts) {
+    const e = out.get(o.pieceId)
+    if (e) { if (!e.platforms.includes(o.platform)) e.platforms.push(o.platform) }
+    else out.set(o.pieceId, { post: o, platforms: [o.platform] })
+  }
+  return [...out.values()]
+}

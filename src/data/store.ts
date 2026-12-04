@@ -23,6 +23,8 @@ export interface Me {
   hideGettingStarted?: boolean
   /** Set once the welcome tour has been finished or skipped. */
   tourDone?: boolean
+  /** Items cleared from Home's Reminders list (posts going out, key dates), by agenda key. */
+  cleared?: string[]
 }
 export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
 

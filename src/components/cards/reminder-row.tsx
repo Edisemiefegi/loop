@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import type { ReactNode } from "react"
-import { Check } from "lucide-react"
+import { Check, X } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
@@ -14,10 +14,13 @@ interface ReminderRowProps {
   onDone?: () => void
   onOpen?: () => void
   href?: string
+  /** Shows a small ✕ on the right: delete a reminder, or clear the item from the list. */
+  onClear?: () => void
+  clearLabel?: string
 }
 
 /** One row in Reminders: a reminder, due piece or key date. */
-export function ReminderRow({ title, subtitle, icon, iconColor, late, onDone, onOpen, href }: ReminderRowProps) {
+export function ReminderRow({ title, subtitle, icon, iconColor, late, onDone, onOpen, href, onClear, clearLabel }: ReminderRowProps) {
   const body = (
     <span className="grid min-w-0 flex-1 gap-0.5 text-left">
       <b className="truncate font-medium">{title}</b>
@@ -34,6 +37,11 @@ export function ReminderRow({ title, subtitle, icon, iconColor, late, onDone, on
         </button>
       )}
       {href ? <Link to={href} className="flex min-w-0 flex-1">{body}</Link> : <button type="button" onClick={onOpen} className="flex min-w-0 flex-1">{body}</button>}
+      {onClear ? (
+        <button type="button" aria-label={clearLabel ?? `Clear ${title}`} title={clearLabel} onClick={onClear} className="-mr-1 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+          <X className="size-4" />
+        </button>
+      ) : null}
     </div>
   )
 }

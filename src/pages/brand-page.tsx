@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { ArrowLeft, Plus, Settings } from "lucide-react"
 import { BrandAvatar } from "@/components/cards/brand-tile"
 import { PieceCard, PieceCardSkeleton } from "@/components/cards/piece-card"
-import { PostCard, PostCardSkeleton } from "@/components/cards/post-card"
 import { EmptyState } from "@/components/feedback/empty-state"
 import { CardGrid } from "@/components/layout/grids"
 import { Button } from "@/components/ui/button"
@@ -16,15 +15,15 @@ import { createPiece } from "@/data/actions"
 import { useData } from "@/data/store"
 import { useInitialLoad } from "@/data/use-initial-load"
 import { BrandProfile } from "@/features/brands/brand-profile"
+import { BrandInsights } from "@/features/insights/brand-insights"
 import { BrandSettings } from "@/features/brands/brand-settings"
-import { todayISO } from "@/lib/dates"
 import { PLATFORMS } from "@/lib/platforms"
 import type { PlatformId } from "@/lib/types"
 import { format, parseISO } from "date-fns"
 import { useKeepSelectedVisible } from "@/hooks/use-keep-selected-visible"
 
-type Tab = "upcoming" | "drafts" | "feed" | "profile"
-const TABS: Tab[] = ["upcoming", "drafts", "feed", "profile"]
+type Tab = "drafts" | "feed" | "profile" | "insights"
+const TABS: Tab[] = ["drafts", "feed", "profile", "insights"]
 
 export function BrandPage() {
   const { id, tab: tabParam } = useParams()
@@ -35,15 +34,14 @@ export function BrandPage() {
   const [settings, setSettings] = useState(false)
   const [feedPlatform, setFeedPlatform] = useState<PlatformId | "">("")
   const feedRow = useKeepSelectedVisible<HTMLDivElement>(feedPlatform)
-  const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : "upcoming"
+  const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : "drafts"
 
   if (!brand) return loading ? <Skeleton className="h-52 rounded-[28px]" /> : <EmptyState title="Brand not found" description="It may have been deleted." action={<Button size="sm" variant="outline" onClick={() => navigate("/brands")}>All brands</Button>} />
 
-  const today = todayISO()
   const pieces = data.pieces.filter((p) => p.brandId === brand.id)
   const posts = data.posts.filter((o) => o.brandId === brand.id && o.date && o.status !== "skipped")
-  const upcoming = posts.filter((o) => o.date >= today && o.status !== "posted").sort((a, b) => (a.date + (a.time ?? "")).localeCompare(b.date + (b.time ?? "")))
-  const drafts = pieces.filter((p) => p.stage !== "Posted")
+  // everything not posted yet: dated pieces first, soonest at the top, then the undated ones
+  const drafts = pieces.filter((p) => p.stage !== "Posted").sort((a, b) => (a.publishDate ?? "9999").localeCompare(b.publishDate ?? "9999"))
   const feedPlatforms = [...new Set(posts.map((o) => o.platform))]
   const feed = posts.filter((o) => !feedPlatform || o.platform === feedPlatform).sort((a, b) => (b.date + (b.time ?? "")).localeCompare(a.date + (a.time ?? "")))
   const coverImg = brand.mood?.[0] ?? brand.cover
@@ -75,20 +73,14 @@ export function BrandPage() {
         onChange={go}
         className="mt-5 mb-5"
         tabs={[
-          { value: "upcoming", label: "Upcoming", count: upcoming.length },
           { value: "drafts", label: "Drafts", count: drafts.length },
           { value: "feed", label: "Feed" },
           { value: "profile", label: "Profile" },
+          { value: "insights", label: "Insights" },
         ]}
       />
 
       <div role="tabpanel" aria-label={tab}>
-        {tab === "upcoming" ? (
-          loading ? <CardGrid>{Array.from({ length: 3 }, (_, i) => <PostCardSkeleton key={i} shape="wide" />)}</CardGrid>
-          : upcoming.length ? <CardGrid>{upcoming.map((o) => <PostCard key={o.id} post={o} brand={brand} shape="wide" href={`/content/${o.pieceId}?platform=${o.platform}`} />)}</CardGrid>
-          : <EmptyState art="posts" compact title={`Nothing scheduled for ${brand.name}`} description="Plan a post with a date and it shows here." action={<Button size="sm" onClick={() => navigate(`/content/${createPiece({ brandId: brand.id }).id}`)}><Plus />Plan a post</Button>} />
-        ) : null}
-
         {tab === "drafts" ? (
           <>
             {brandCollections.length ? (
@@ -141,6 +133,7 @@ export function BrandPage() {
           </div>
         ) : null}
 
+        {tab === "insights" ? <BrandInsights brandId={brand.id} brandName={brand.name} /> : null}
         {tab === "profile" ? (loading ? <div className="mx-auto grid max-w-3xl gap-3">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-14 rounded-3xl" />)}</div> : <BrandProfile key={brand.id} brand={brand} />) : null}
       </div>
 
