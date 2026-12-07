@@ -35,31 +35,39 @@ Deno.serve(async (req) => {
   if (error) { console.error("push_subscriptions", error); return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: { "Content-Type": "application/json" } }) }
   const users = [...new Set((subs ?? []).map((s) => s.user_id))]
   let sent = 0
+  if (!users.length) return new Response(JSON.stringify({ users: 0, sent }), { headers: { "Content-Type": "application/json" } })
+
+  // Runs every minute, so read as little as possible: only the fields used, only items
+  // dated around today (yesterday to tomorrow covers every time zone), in one query per
+  // table for everyone. Never select the whole `data` column: it holds images.
+  const day = (offset: number) => new Date(now + offset * 864e5).toISOString().slice(0, 10)
+  const [from, to] = [day(-1), day(1)]
+  const [{ data: profiles }, { data: reminders, error: rErr }, { data: pieces, error: pErr }, { data: done }] = await Promise.all([
+    db.from("profiles").select("user_id, tz:data->>timeZone").in("user_id", users),
+    db.from("reminders").select("user_id, id, text:data->>text, date:data->>date, time:data->>time, done:data->>done")
+      .in("user_id", users).gte("data->>date", from).lte("data->>date", to),
+    db.from("pieces").select("user_id, id, title:data->>title, date:data->>publishDate, time:data->>publishTime, stage:data->>stage")
+      .in("user_id", users).gte("data->>publishDate", from).lte("data->>publishDate", to),
+    db.from("sent_notifications").select("user_id, key").in("user_id", users).gte("sent_at", new Date(now - 3 * 864e5).toISOString()),
+  ])
+  if (rErr || pErr) { console.error("read", rErr ?? pErr); return new Response(JSON.stringify({ error: (rErr ?? pErr)!.message }), { status: 500, headers: { "Content-Type": "application/json" } }) }
 
   for (const userId of users) {
-    const [{ data: profile }, { data: reminders }, { data: pieces }, { data: done }] = await Promise.all([
-      db.from("profiles").select("data").eq("user_id", userId).maybeSingle(),
-      db.from("reminders").select("id, data").eq("user_id", userId),
-      db.from("pieces").select("id, data").eq("user_id", userId),
-      db.from("sent_notifications").select("key").eq("user_id", userId).gte("sent_at", new Date(now - 7 * 864e5).toISOString()),
-    ])
-    const tz = (profile?.data?.timeZone as string) || "UTC"
-    const already = new Set((done ?? []).map((r) => r.key))
+    const tz = (profiles ?? []).find((p) => p.user_id === userId)?.tz || "UTC"
+    const already = new Set((done ?? []).filter((r) => r.user_id === userId).map((r) => r.key))
     const notes: Note[] = []
 
-    for (const r of reminders ?? []) {
-      const x = r.data as { text?: string; date?: string; time?: string; done?: boolean }
-      if (!x.date || x.done) continue
-      const at = zonedTime(x.date, x.time, tz).getTime()
-      const key = `r:${r.id}:${x.date}:${x.time ?? ""}`
-      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Reminder", body: x.text || "You have a reminder.", url: "/calendar" })
+    for (const r of (reminders ?? []).filter((x) => x.user_id === userId)) {
+      if (!r.date || r.done === "true") continue
+      const at = zonedTime(r.date, r.time ?? undefined, tz).getTime()
+      const key = `r:${r.id}:${r.date}:${r.time ?? ""}`
+      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Reminder", body: r.text || "You have a reminder.", url: "/calendar" })
     }
-    for (const p of pieces ?? []) {
-      const x = p.data as { title?: string; publishDate?: string; publishTime?: string; stage?: string }
-      if (!x.publishDate || !x.publishTime || x.stage === "Posted") continue
-      const at = zonedTime(x.publishDate, x.publishTime, tz).getTime()
-      const key = `p:${p.id}:${x.publishDate}:${x.publishTime}`
-      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Time to post", body: `${x.title || "A piece"} is due to go out now.`, url: `/content/${p.id}` })
+    for (const p of (pieces ?? []).filter((x) => x.user_id === userId)) {
+      if (!p.date || !p.time || p.stage === "Posted") continue
+      const at = zonedTime(p.date, p.time, tz).getTime()
+      const key = `p:${p.id}:${p.date}:${p.time}`
+      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Time to post", body: `${p.title || "A piece"} is due to go out now.`, url: `/content/${p.id}` })
     }
 
     for (const n of notes) {
@@ -77,5 +85,7 @@ Deno.serve(async (req) => {
       await db.from("sent_notifications").upsert({ user_id: userId, key: n.key })
     }
   }
+  // once an hour, forget sent-notification records older than a week so the table stays small
+  if (new Date(now).getUTCMinutes() === 0) await db.from("sent_notifications").delete().lt("sent_at", new Date(now - 7 * 864e5).toISOString())
   return new Response(JSON.stringify({ users: users.length, sent }), { headers: { "Content-Type": "application/json" } })
 })

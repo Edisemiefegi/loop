@@ -24,7 +24,7 @@ const CORS = {
 }
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } })
 
-type Row = { user_id: string; id: string; data: { platform?: string; url?: string } }
+type Row = { user_id: string; id: string; url: string | null }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS })
@@ -57,14 +57,15 @@ Deno.serve(async (req) => {
     return json({ results: toResults(item.statistics, new Date().toISOString()) })
   }
 
-  let q = db.from("posts").select("user_id, id, data").in("data->>platform", ["youtube", "shorts"]).not("data->>url", "is", null)
+  // only the link, never the whole row (it can hold images)
+  let q = db.from("posts").select("user_id, id, url:data->>url").in("data->>platform", ["youtube", "shorts"]).not("data->>url", "is", null)
   if (onlyUser) q = q.eq("user_id", onlyUser)
   const { data: rows, error } = await q
   if (error) { console.error("posts", error); return json({ error: "Couldn't read posts." }, 500) }
 
   const byVideo = new Map<string, Row[]>()
   for (const r of (rows ?? []) as Row[]) {
-    const vid = youtubeId(r.data.url)
+    const vid = youtubeId(r.url)
     if (vid) byVideo.set(vid, [...(byVideo.get(vid) ?? []), r])
   }
 

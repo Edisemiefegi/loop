@@ -7,7 +7,6 @@ export const MAIN_TEXT: Record<PlatformId, string> = {
   x: "caption", threads: "caption", facebook: "caption", pinterest: "description", newsletter: "description",
 }
 const HAS_HASHTAGS = (p: PlatformId) => PLATFORM_FIELDS[p].some((f) => f.id === "hashtags")
-const HAS_THUMB = (p: PlatformId) => PLATFORM_FIELDS[p].some((f) => f.id === "thumb")
 
 /** Character limit of a platform's main text, if it has one. */
 export const textLimit = (p: PlatformId) => {
@@ -37,7 +36,8 @@ export function applyShared(piece: Piece, post: Post): Post {
   const own = String(fields.ownCaption ?? "").trim()
   fields[MAIN_TEXT[p]] = own || sharedTextFor(piece, p)
   if (HAS_HASHTAGS(p)) fields.hashtags = piece.hashtags ?? []
-  if (HAS_THUMB(p)) fields.thumb = piece.cover ?? null
+  // images live on the piece only; copying them into every post multiplied the data synced
+  delete fields.thumb
   if (PLATFORM_FIELDS[p].some((f) => f.id === "title")) fields.title = String(fields.xTitle ?? "").trim() || piece.title
   if (Array.isArray(fields.xTags) && fields.xTags.length) fields.tags = fields.xTags
   const tags = piece.hashtags ?? []
@@ -55,7 +55,7 @@ export function applyShared(piece: Piece, post: Post): Post {
     pillar: piece.pillar,
     caption: own || piece.caption || undefined,
     hashtags: tags.length ? tags : undefined,
-    cover: piece.cover,
+    cover: undefined,
   }
 }
 

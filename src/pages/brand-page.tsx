@@ -120,7 +120,7 @@ export function BrandPage() {
                     const future = o.status !== "posted"
                     return (
                       <button key={o.id} type="button" onClick={() => navigate(`/content/${o.pieceId}?platform=${o.platform}`)} aria-label={`${o.title}, ${PLATFORMS[o.platform].name}, ${format(parseISO(o.date), "d MMM")}`} className="relative aspect-[4/5] overflow-hidden">
-                        <Media media={o.cover} fallbackColor={brand.color} fallbackText={o.title} className="text-xs" />
+                        <Media media={pieces.find((p) => p.id === o.pieceId)?.cover ?? o.cover} fallbackColor={brand.color} fallbackText={o.title} className="text-xs" />
                         {future ? <span className="absolute inset-2 rounded-lg border-2 border-dashed border-white/80" /> : null}
                         <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">{format(parseISO(o.date), "d MMM")}</span>
                       </button>

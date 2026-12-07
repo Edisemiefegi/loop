@@ -18,26 +18,6 @@ let mirror: Data | null = null
 const missing = new Set<ListKey>()
 let stop: (() => void) | null = null
 
-async function pull(userId: string): Promise<Data | null> {
-  const db = supabase!
-  const lists = await Promise.all(KEYS.map((k) => db.from(TABLES[k]).select("id, data").eq("user_id", userId)))
-  // a table that hasn't been created yet (a newer migration not run) is treated as empty, not an error
-  missing.clear()
-  const rows: { id: string; data: unknown }[][] = []
-  lists.forEach((r, i) => {
-    if (r.error && /PGRST205|42P01|does not exist|schema cache/i.test(`${r.error.code} ${r.error.message}`)) { missing.add(KEYS[i]!); rows[i] = []; return }
-    if (r.error) throw r.error
-    rows[i] = (r.data ?? []) as { id: string; data: unknown }[]
-  })
-  const profile = await db.from("profiles").select("data").eq("user_id", userId).maybeSingle()
-  if (profile.error) throw profile.error
-  const empty = rows.every((r) => !r.length) && !profile.data
-  if (empty) return null
-  const out = { ...emptyData(), me: { ...emptyData().me, ...(profile.data?.data ?? {}) } } as Data
-  KEYS.forEach((k, i) => { (out[k] as unknown[]) = rows[i]!.map((r) => r.data) })
-  return out
-}
-
 /**
  * A small fingerprint of what the cloud last confirmed: per list, each item's id and a
  * hash of its contents (and the same for each profile field). Kept per account in this
@@ -119,6 +99,87 @@ export function keepLocalEdits(remote: Data, base: Prints, now: Data): Data {
   return out
 }
 
+type Row = { id: string; data: unknown; updated_at?: string }
+const isMissingTable = (e: { code?: string; message: string }) => /PGRST205|42P01|does not exist|schema cache/i.test(`${e.code} ${e.message}`)
+
+/**
+ * A list as the cloud holds it, built from: the ids it has now, the rows that changed
+ * since the last visit, and this browser's copy for everything else (unchanged, so the
+ * same). Ids with no copy anywhere are returned in `need`, to be fetched.
+ */
+export function assembleList(ids: string[], changed: Row[], local: { id: string }[]) {
+  const byId = new Map(changed.map((r) => [r.id, r.data]))
+  const mine = new Map(local.map((r) => [r.id, r]))
+  const rows: unknown[] = []
+  const need: string[] = []
+  for (const id of ids) {
+    if (byId.has(id)) rows.push(byId.get(id))
+    else if (mine.has(id)) rows.push(mine.get(id))
+    else need.push(id)
+  }
+  return { rows, need }
+}
+
+const sinceKey = (userId: string) => `loopee-synced-at-${userId}`
+/** Saved only once the downloaded copy is in place, so an interrupted start can't skip changes. */
+let pendingSince = ""
+const latest = (rows: Row[], start = "") => rows.reduce((m, r) => (r.updated_at && r.updated_at > m ? r.updated_at : m), start)
+
+/**
+ * Downloads the cloud copy. The first time on a device it fetches everything; after that
+ * only what changed since the last visit, plus each table's ids (a few bytes) to notice
+ * deletions. Rows hold images, so this keeps every app open from re-downloading them.
+ */
+async function pull(userId: string): Promise<Data | null> {
+  const db = supabase!
+  const local = getData()
+  let since = ""
+  try { since = recall(userId) ? localStorage.getItem(sinceKey(userId)) ?? "" : "" } catch { /* blocked */ }
+  missing.clear()
+  let newest = since
+  const rows: unknown[][] = []
+
+  await Promise.all(KEYS.map(async (k, i) => {
+    const table = TABLES[k]
+    if (!since) {
+      const r = await db.from(table).select("id, data, updated_at").eq("user_id", userId)
+      // a table that hasn't been created yet (a newer migration not run) is treated as empty, not an error
+      if (r.error && isMissingTable(r.error)) { missing.add(k); rows[i] = []; return }
+      if (r.error) throw r.error
+      const list = (r.data ?? []) as Row[]
+      newest = latest(list, newest)
+      rows[i] = list.map((x) => x.data)
+      return
+    }
+    const [idsRes, changedRes] = await Promise.all([
+      db.from(table).select("id").eq("user_id", userId),
+      db.from(table).select("id, data, updated_at").eq("user_id", userId).gte("updated_at", since),
+    ])
+    const err = idsRes.error ?? changedRes.error
+    if (err && isMissingTable(err)) { missing.add(k); rows[i] = []; return }
+    if (err) throw err
+    const changed = (changedRes.data ?? []) as Row[]
+    newest = latest(changed, newest)
+    const { rows: list, need } = assembleList(((idsRes.data ?? []) as { id: string }[]).map((x) => x.id), changed, local[k] as { id: string }[])
+    if (need.length) {
+      const extra = await db.from(table).select("id, data, updated_at").eq("user_id", userId).in("id", need)
+      if (extra.error) throw extra.error
+      newest = latest((extra.data ?? []) as Row[], newest)
+      list.push(...((extra.data ?? []) as Row[]).map((x) => x.data))
+    }
+    rows[i] = list
+  }))
+
+  const profile = await db.from("profiles").select("data").eq("user_id", userId).maybeSingle()
+  if (profile.error) throw profile.error
+  pendingSince = newest
+  const empty = rows.every((r) => !r.length) && !profile.data
+  if (empty) return null
+  const out = { ...emptyData(), me: { ...emptyData().me, ...(profile.data?.data ?? {}) } } as Data
+  KEYS.forEach((k, i) => { (out[k] as unknown[]) = rows[i]! })
+  return out
+}
+
 /**
  * Starts syncing for a signed-in person.
  * First time on an empty account: uploads what is in this browser.
@@ -141,6 +202,7 @@ export async function startSync(userId: string) {
       replaceData(keepLocalEdits(remote, base, getData()))
       mirror = remote // the cloud copy, so the next push uploads those edits
       remember(remote)
+      if (pendingSince) try { localStorage.setItem(sinceKey(userId), pendingSince) } catch { /* blocked */ }
     } else { mirror = null }
     // keep the time zone current, so reminders arrive at the right local time
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone

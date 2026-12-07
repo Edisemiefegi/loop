@@ -7,6 +7,7 @@ import { PlatformBadge, PlatformStack } from "@/components/ui/platform-badge"
 import { BrandDot } from "@/components/ui/brand-dot"
 import { Skeleton } from "@/components/ui/skeleton"
 import { whenLabel } from "@/lib/dates"
+import { useData } from "@/data/store"
 import type { Brand, PlatformId, Post } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -27,12 +28,14 @@ interface PostCardProps {
 
 export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className, platforms }: PostCardProps) {
   // a platform with its own title (YouTube, Pinterest) shows that one
+  // the image lives on the piece (posts no longer keep copies)
+  const cover = useData((d) => d.pieces.find((p) => p.id === post.pieceId)?.cover) ?? post.cover
   const title = (typeof post.fields?.title === "string" && post.fields.title.trim()) || post.title
   const tags = (post.hashtags ?? []).map((t) => `#${t.replace(/\s+/g, "")}`).join(" ")
   return (
     <article className={cn("flex min-w-0 flex-col rounded-[25px] bg-card p-[7px] shadow-soft", className)}>
       <Link to={href} className={cn("relative block overflow-hidden rounded-[18px]", shape === "tall" ? "aspect-[1/1.05]" : "aspect-[16/10]")}>
-        <Media media={post.cover} fallbackColor={brand?.color} fallbackText={title} />
+        <Media media={cover} fallbackColor={brand?.color} fallbackText={title} />
         <OverlayTag className="absolute top-2.5 left-2.5">{post.pillar ?? brand?.name}</OverlayTag>
         {platforms && platforms.length > 1 ? <PlatformStack platforms={platforms} max={3} className="absolute top-2.5 right-2.5" /> : <PlatformBadge platform={post.platform} className="absolute top-2.5 right-2.5" />}
         <OverlayTag className="absolute bottom-2.5 left-2.5"><CalendarDays />{whenLabel(post.date, post.time)}</OverlayTag>

@@ -49,6 +49,16 @@ const seed = (): Data => ({ brands: [], ideas: [], pieces: [], posts: [], remind
 /** Ids used by the old sample data, removed from saved workspaces once. */
 const SAMPLE_IDS = new Set(["b1", "b2", "b3", "i1", "i2", "i3", "i4", "i5", "i6", "p1", "p2", "p3", "p4", "p5", "p6", "o1", "o2", "o3", "o4", "r1", "r2", "d1", "d2"])
 /** Moves pieces saved before shared captions existed onto the shared model. */
+/** Posts used to carry copies of their piece's cover image (twice). The piece holds it now, so drop them. */
+export function withoutPostImages(d: Data): Data {
+  if (!d.posts.some((o) => o.cover || o.fields?.thumb)) return d
+  return { ...d, posts: d.posts.map((o) => {
+    if (!o.cover && !o.fields?.thumb) return o
+    const { thumb: _t, ...fields } = o.fields ?? {}
+    return { ...o, cover: undefined, fields }
+  }) }
+}
+
 export function withSharedContent(d: Data): Data {
   if (d.pieces.every((p) => p.caption !== undefined) && d.posts.every((o) => !o.custom)) return d
   const posts: Post[] = []
@@ -120,7 +130,7 @@ function load(): Data {
     if (raw) {
       const saved = { ...seed(), ...JSON.parse(raw) } as Data
       saved.me = { ...emptyMe(), ...saved.me }
-      return withCollections(withSharedContent(withoutSamples(saved)))
+      return withoutPostImages(withCollections(withSharedContent(withoutSamples(saved))))
     }
   } catch { /* storage blocked or corrupt: start empty */ }
   return seed()
@@ -143,7 +153,7 @@ export function resetData() { setData(() => seed()) }
 export function subscribeData(l: () => void) { listeners.add(l); return () => { listeners.delete(l) } }
 
 /** Replaces everything (after loading from the cloud). */
-export function replaceData(next: Data) { setData(() => withCollections(withSharedContent(withoutSamples({ ...seed(), ...next, me: { ...emptyMe(), ...next.me } })))) }
+export function replaceData(next: Data) { setData(() => withoutPostImages(withCollections(withSharedContent(withoutSamples({ ...seed(), ...next, me: { ...emptyMe(), ...next.me } }))))) }
 
 export const emptyData = seed
 
