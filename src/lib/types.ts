@@ -138,6 +138,8 @@ export interface Piece {
   publishTime?: string
   /** When the stage last changed, to spot pieces stuck in one stage. */
   stageAt?: string
+  /** Decided not to post it. Shown as skipped on the calendar, left out of on-time counts. */
+  skipped?: boolean
 }
 
 /** How a post did. Typed in by hand, or fetched automatically where a platform allows it. */

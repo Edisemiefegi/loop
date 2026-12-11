@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, Copy, Lightbulb, MoreHorizontal, Trash2 } from "lucide-react"
+import { ArrowLeft, Ban, Copy, Lightbulb, MoreHorizontal, RotateCcw, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -46,6 +46,8 @@ function PieceEditor({ initial }: { initial: Piece }) {
   const source = useData((d) => d.ideas.find((i) => i.id === initial.ideaId))
   const pillarList = useData((d) => pillarNames(d, piece.brandId))
   const [menu, setMenu] = useState(false)
+  // skipping is set from the calendar or this menu, so read it from the store
+  const stored = useData((d) => d.pieces.find((p) => p.id === initial.id)) ?? initial
   const [adding, setAdding] = useState<"part" | null>(null)
   // platforms, progress and the stage date are owned by the store, so never write them back from here
   const save = useAutosave(piece, ({ platforms: _p, progress: _g, stageAt: _s, ...rest }) => updatePiece(rest.id, rest))
@@ -145,6 +147,11 @@ function PieceEditor({ initial }: { initial: Piece }) {
       <Panel open={menu} onOpenChange={setMenu} title={piece.title || "Piece"}>
         <div className="grid gap-2.5">
           <Button variant="outline" block onClick={() => { const { platforms: _p, progress: _g, stageAt: _s, ...rest } = piece; updatePiece(piece.id, rest); const c = duplicatePiece(piece.id); setMenu(false); if (c) { toast("Duplicated."); navigate(`/content/${c.id}`) } }}><Copy />Duplicate</Button>
+          {piece.stage !== "Posted" ? (
+            <Button variant="outline" block onClick={() => { const skipped = !stored.skipped; updatePiece(piece.id, { skipped }); setMenu(false); toast(skipped ? "Skipped. It won't count as missed." : "Back on the plan.") }}>
+              {stored.skipped ? <RotateCcw /> : <Ban />}{stored.skipped ? "Put back on the plan" : "Skip this piece"}
+            </Button>
+          ) : null}
           <Button variant="destructive" block onClick={() => { const undo = deletePiece(piece.id); setMenu(false); navigate("/content"); toast("Piece deleted.", { action: { label: "Undo", onClick: undo } }) }}><Trash2 />Delete piece</Button>
         </div>
       </Panel>

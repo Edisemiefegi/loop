@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
     db.from("profiles").select("user_id, tz:data->>timeZone").in("user_id", users),
     db.from("reminders").select("user_id, id, text:data->>text, date:data->>date, time:data->>time, done:data->>done")
       .in("user_id", users).gte("data->>date", from).lte("data->>date", to),
-    db.from("pieces").select("user_id, id, title:data->>title, date:data->>publishDate, time:data->>publishTime, stage:data->>stage")
+    db.from("pieces").select("user_id, id, title:data->>title, date:data->>publishDate, time:data->>publishTime, stage:data->>stage, skipped:data->>skipped")
       .in("user_id", users).gte("data->>publishDate", from).lte("data->>publishDate", to),
     db.from("sent_notifications").select("user_id, key").in("user_id", users).gte("sent_at", new Date(now - 3 * 864e5).toISOString()),
   ])
@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
       if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Reminder", body: r.text || "You have a reminder.", url: "/calendar" })
     }
     for (const p of (pieces ?? []).filter((x) => x.user_id === userId)) {
-      if (!p.date || !p.time || p.stage === "Posted") continue
+      if (!p.date || !p.time || p.stage === "Posted" || p.skipped === "true") continue
       const at = zonedTime(p.date, p.time, tz).getTime()
       const key = `p:${p.id}:${p.date}:${p.time}`
       if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Time to post", body: `${p.title || "A piece"} is due to go out now.`, url: `/content/${p.id}` })

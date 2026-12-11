@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react"
+import { dayMarks } from "@/lib/post-state"
 import { useTheme } from "next-themes"
 import { toast } from "sonner"
 import { ArrowLeft, Bell, CalendarDays, Flag, Layers, ListFilter, Moon, MoreHorizontal, Plus, RotateCw, Sun, Trash2 } from "lucide-react"
@@ -74,9 +75,7 @@ export function ComponentsPage() {
   const [panel, setPanel] = useState(false)
   const [filters, setFilters] = useState(0)
 
-  const dots: Record<string, string[]> = {}
-  POSTS.forEach((p) => (dots[p.date] ??= []).push(brandById(p.brandId)?.color ?? "#999"))
-  REMINDERS.forEach((r) => (dots[r.date] ??= []).push("var(--foreground)"))
+  const marks = dayMarks(POSTS, todayISO(), REMINDERS.map((r) => r.date))
   const fakeWork = (set: (b: boolean) => void, ms = 1500) => { set(true); setTimeout(() => set(false), ms) }
 
   return (
@@ -244,9 +243,9 @@ export function ComponentsPage() {
         <MasonryGrid>{loading ? [1.6, 0, 0.75, 1, 0, 0.6].map((r, i) => <IdeaCardSkeleton key={i} imageRatio={r} />) : IDEAS.map((i) => <IdeaCard key={i.id} idea={i} brand={brandById(i.brandId)} />)}</MasonryGrid>
       </Section>
 
-      <Section id="calendar" title="Calendar" description="Weekly strip or monthly grid. Dots show brand-coloured posts and black reminders. Below, a day's post uses the detailed card.">
+      <Section id="calendar" title="Calendar" description="Weekly strip or monthly grid. Each day shows its posts' status: a green tick for posted, an amber ! for missed, a grey sign for skipped and a blue number for coming up. Below, a day's post uses the detailed card.">
         <div className="grid items-start gap-6 lg:grid-cols-[400px_1fr]">
-          {loading ? <CalendarCardSkeleton /> : <CalendarCard selected={day} onSelect={setDay} mode={view} onModeChange={setView} dots={dots} />}
+          {loading ? <CalendarCardSkeleton /> : <CalendarCard selected={day} onSelect={setDay} mode={view} onModeChange={setView} marks={marks} />}
           <div className="grid gap-3">
             <SectionHeader title={dayLabel(day)} className="mb-0" />
             {loading ? <PostCardSkeleton shape="wide" /> : POSTS.filter((p) => p.date === day).map((p) => <PostCard key={p.id} post={p} brand={brandById(p.brandId)} shape="wide" detailed />)}

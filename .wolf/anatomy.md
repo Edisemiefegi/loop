@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-04T11:39:53.952Z
-> Files: 171 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-11T13:15:00.601Z
+> Files: 173 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -35,6 +35,7 @@
 ## docs/
 
 - `iphone-shortcut.md` — "Save to Loopee" for iPhone (~867 tok)
+- `posthog-guide.md` — Using PostHog with Loopee (~2063 tok)
 
 ## samples/
 
@@ -211,6 +212,7 @@
 ## src/lib/
 
 - `agenda.ts` — Reminders, pieces going out and brand key dates between two dates, in order. (~556 tok)
+- `analytics.ts` — Product analytics (PostHog): which steps people reach, so we can see where they drop off. (~587 tok)
 - `brand-profile.ts` — A brand with every profile field filled in, so editors never meet undefined. (~251 tok)
 - `content-export.ts` — Same columns, in the same order, as the import template, so an export can be imported back. (~1378 tok)
 - `content-import.ts` — One piece of content found in an imported file. (~4606 tok)
@@ -240,7 +242,7 @@
 
 - `brand-page.tsx` — TABS — uses useParams, useNavigate, useState (~2673 tok)
 - `brands-page.tsx` — BrandsPage — renders form — uses useState, useNavigate (~860 tok)
-- `calendar-page.tsx` — CalendarPage — uses useNavigate, useState (~1609 tok)
+- `calendar-page.tsx` — CHIP_TEXT (~3430 tok)
 - `collection-page.tsx` — A campaign or series: what it is, how it's going, and its pieces in order. (~2632 tok)
 - `components-page.tsx` — Section — uses useState (~5899 tok)
 - `content-page.tsx` — TABS (~2427 tok)

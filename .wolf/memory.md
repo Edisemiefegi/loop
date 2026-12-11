@@ -32,3 +32,11 @@ description: chronological action log per session, consolidated weekly
 | 11:43 | Created src/features/insights/week-card.tsx | — | ~850 |
 | 11:43 | Edited src/features/insights/week-card.tsx | 2→2 lines | ~115 |
 | 12:39 | Created src/components/ui/platform-icon.tsx | — | ~508 |
+| 13:36 | Created src/pages/calendar-page.tsx | — | ~3430 |
+| 14:13 | Created src/lib/analytics.ts | — | ~587 |
+| 14:15 | Created docs/posthog-guide.md | — | ~2200 |
+
+## Session: 2026-12-11 17:34
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|

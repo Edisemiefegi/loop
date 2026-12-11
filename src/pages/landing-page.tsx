@@ -221,6 +221,7 @@ const FAQ = [
 
 export function LandingPage() {
   const [menu, setMenu] = useState(false)
+  useEffect(() => { document.title = "Loopee: content planner for creators and social media managers" }, [])
   useEffect(() => {
     if (!menu) return
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false) }

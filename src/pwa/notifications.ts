@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { track } from "@/lib/analytics"
 import { supabase } from "@/lib/supabase"
 import { isIOS, isStandalone } from "./install"
 
@@ -41,6 +42,7 @@ export function usePushNotifications() {
       const { error } = await supabase!.from("push_subscriptions").upsert({ endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth, user_agent: navigator.userAgent.slice(0, 200) })
       if (error) throw error
       setS("on")
+      track("notifications_enabled")
       return true
     } catch {
       return false

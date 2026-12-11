@@ -1,4 +1,5 @@
 import { useId, useState } from "react"
+import { track } from "@/lib/analytics"
 import { PlatformIcon } from "@/components/ui/platform-icon"
 import { useNavigate } from "react-router-dom"
 import { format, parseISO } from "date-fns"
@@ -86,6 +87,7 @@ export function FileImport({ open }: { open: boolean }) {
   const chosen = items.filter((i) => i.include)
   const create = () => {
     const n = createAll(chosen, brandId)
+    track("calendar_imported", { pieces: n })
     toast(`${n} ${n === 1 ? "piece" : "pieces"} imported.`)
     closeImport()
     reset()

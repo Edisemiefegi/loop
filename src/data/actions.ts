@@ -1,4 +1,5 @@
 import { COLLECTION_COLORS, getData, newId, setData, type Data, type KeyDate, type Me } from "./store"
+import { track } from "@/lib/analytics"
 import type { Brand, Collection, FieldValue, Idea, Piece, PlatformId, Post, Reminder } from "@/lib/types"
 import { FORMATS, PLATFORM_FIELDS, makePart, partsProgress } from "@/lib/content-schema"
 import { applyShared } from "@/lib/publishing"
@@ -35,6 +36,7 @@ export function addBrand(name: string): Brand {
     brand = { id: newId("b"), name, color: COLORS[d.brands.length % COLORS.length]! }
     return { ...d, brands: [...d.brands, brand] }
   })
+  track("brand_created")
   return brand
 }
 
@@ -70,6 +72,7 @@ export function createPiece(init: Partial<Piece> = {}): Piece {
     ...init,
   }
   setData((d) => ({ ...d, pieces: [piece, ...d.pieces] }))
+  track("piece_created")
   return piece
 }
 
@@ -92,6 +95,13 @@ export function pieceFromIdea(idea: Idea): Piece {
 }
 
 export function updatePiece(id: string, patch: Partial<Piece>) {
+  // milestones worth counting, only when they actually change (autosave calls this often)
+  const was = getData().pieces.find((p) => p.id === id)
+  if (was) {
+    if (patch.publishDate && !was.publishDate) track("post_scheduled")
+    if (patch.stage === "Posted" && was.stage !== "Posted") track("post_marked_posted")
+    if (patch.skipped && !was.skipped) track("post_skipped")
+  }
   setData((d) => {
     const old = d.pieces.find((p) => p.id === id)
     if (!old) return d

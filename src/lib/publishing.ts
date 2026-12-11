@@ -42,7 +42,7 @@ export function applyShared(piece: Piece, post: Post): Post {
   if (Array.isArray(fields.xTags) && fields.xTags.length) fields.tags = fields.xTags
   const tags = piece.hashtags ?? []
   // with no per-platform status any more, each post follows the piece's stage
-  const status = piece.stage === "Posted" ? "posted" : piece.stage === "Ready" && piece.publishDate ? "scheduled" : "planned"
+  const status = piece.stage === "Posted" ? "posted" : piece.skipped ? "skipped" : piece.stage === "Ready" && piece.publishDate ? "scheduled" : "planned"
   return {
     ...post,
     status,

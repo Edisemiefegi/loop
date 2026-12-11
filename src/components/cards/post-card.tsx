@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom"
+import type { PostState } from "@/lib/post-state"
+import { STATE_STYLE } from "@/components/calendar/calendar-card"
 import { CalendarDays, Copy } from "lucide-react"
 import { toast } from "sonner"
 import { Media } from "@/components/ui/media"
@@ -12,6 +14,7 @@ import type { Brand, PlatformId, Post } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
 const STATUS = { planned: "Planned", scheduled: "Scheduled", posted: "Posted", skipped: "Skipped" }
+const STATE_TEXT: Record<PostState, string> = { posted: "Posted", missed: "Missed", skipped: "Skipped", upcoming: "Coming up" }
 
 interface PostCardProps {
   post: Post
@@ -24,9 +27,11 @@ interface PostCardProps {
   className?: string
   /** Every platform this piece goes to; shows all their logos instead of just this post's. */
   platforms?: PlatformId[]
+  /** Show where it stands (posted, missed, skipped, coming up) as a coloured chip. */
+  state?: PostState
 }
 
-export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className, platforms }: PostCardProps) {
+export function PostCard({ post, brand, shape = "tall", detailed, href = "#", className, platforms, state }: PostCardProps) {
   // a platform with its own title (YouTube, Pinterest) shows that one
   // the image lives on the piece (posts no longer keep copies)
   const cover = useData((d) => d.pieces.find((p) => p.id === post.pieceId)?.cover) ?? post.cover
@@ -45,7 +50,7 @@ export function PostCard({ post, brand, shape = "tall", detailed, href = "#", cl
         {post.caption ? <p className="line-clamp-2 text-[13px] break-words text-muted-foreground">{post.caption}</p> : null}
         <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted-foreground">
           {brand ? <BrandDot color={brand.color} name={brand.name} /> : null}
-          <span>{STATUS[post.status]}</span>
+          {state ? <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-px text-[11.5px] font-medium", STATE_STYLE[state].chip)}>{STATE_TEXT[state]}</span> : <span>{STATUS[post.status]}</span>}
           {!detailed && tags ? <span className="max-w-full min-w-0 truncate">{tags}</span> : null}
         </div>
         {detailed && tags ? (

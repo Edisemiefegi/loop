@@ -1,0 +1,14 @@
+# Loopee: let search engines read the public pages, not people's private workspace.
+User-agent: *
+Allow: /$
+Allow: /welcome
+Disallow: /ideas
+Disallow: /content
+Disallow: /calendar
+Disallow: /brands
+Disallow: /collections
+Disallow: /profile
+Disallow: /share-target
+Disallow: /sign-in
+
+Sitemap: https://useloopee.vercel.app/sitemap.xml

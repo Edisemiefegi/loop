@@ -129,6 +129,18 @@
         "process"
       ],
       "file": "(process)"
+    },
+    {
+      "date": "2026-12-11",
+      "error_message": "Calendar 'Move to\u2026' button does nothing when tapped",
+      "root_cause": "It was a label over an invisible <input type=date>; desktop Chrome and others only open the picker from the input's own calendar icon, not from a click on the hidden field",
+      "fix": "Replaced with a Move to panel: quick picks (Today, Tomorrow, In 2 days, Next week), a visible date field and a Move button, with Undo",
+      "tags": [
+        "calendar",
+        "ux",
+        "date-input"
+      ],
+      "file": "src/pages/calendar-page.tsx"
     }
   ],
   "applied_observations": {

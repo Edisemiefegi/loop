@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-12-04T11:39:53.952Z",
-    "fileCount": 171,
+    "lastScanned": "2026-12-11T13:15:00.601Z",
+    "fileCount": 173,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "d8461174db0c96f2afd0a924749ef05ab1af18168c1093fe72534942f9a67ea8",
-    "storeUpdatedAt": "2026-12-04T11:39:53.971Z",
-    "rootHash": "6b54fd9edaecfabd"
+    "renderedHash": "c08eb9b5ff8541921f2f08b6e374b440a105aa4eee5442604f98d455a26a5c70",
+    "storeUpdatedAt": "2026-12-11T13:15:00.621Z",
+    "rootHash": "2ccab2e903ffd962"
   },
   "files": {
     ".gitignore": {
@@ -3371,24 +3371,29 @@
       "importance": 0.1176
     },
     "src/pages/calendar-page.tsx": {
-      "description": "CalendarPage — uses useNavigate, useState",
-      "tokens": 1609,
-      "hash": "91a575ee51fbc203",
-      "size": 5630,
-      "mtimeMs": 1795785973262.75,
-      "updatedAt": "2026-11-27T14:13:25.106Z",
-      "source": "scan",
+      "description": "CHIP_TEXT",
+      "tokens": 3430,
+      "hash": "c51b216dff82ecff",
+      "size": 12008,
+      "mtimeMs": 1796992570690.3496,
+      "updatedAt": "2026-12-11T12:36:10.809Z",
+      "source": "hook",
       "symbols": [
         {
           "name": "CalendarPage",
           "kind": "fn",
-          "startLine": 22,
-          "endLine": 88,
-          "tokens": 1292
+          "startLine": 34,
+          "endLine": 157,
+          "tokens": 2827
+        },
+        {
+          "name": "Action",
+          "kind": "fn",
+          "startLine": 158,
+          "endLine": 165,
+          "tokens": 104
         }
-      ],
-      "symbolSource": "ts",
-      "importance": 0.1176
+      ]
     },
     "src/pages/collection-page.tsx": {
       "description": "A campaign or series: what it is, how it's going, and its pieces in order.",
@@ -4527,6 +4532,54 @@
           "tokens": 302
         }
       ]
+    },
+    "src/lib/analytics.ts": {
+      "description": "Product analytics (PostHog): which steps people reach, so we can see where they drop off.",
+      "tokens": 587,
+      "hash": "b054c8c19d03adb4",
+      "size": 2054,
+      "mtimeMs": 1796994808131.9744,
+      "updatedAt": "2026-12-11T13:13:28.261Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "run",
+          "kind": "fn",
+          "startLine": 25,
+          "endLine": 27,
+          "tokens": 39
+        },
+        {
+          "name": "initAnalytics",
+          "kind": "fn",
+          "startLine": 28,
+          "endLine": 47,
+          "tokens": 189
+        },
+        {
+          "name": "track",
+          "kind": "fn",
+          "startLine": 48,
+          "endLine": 52,
+          "tokens": 64
+        },
+        {
+          "name": "identify",
+          "kind": "fn",
+          "startLine": 53,
+          "endLine": 56,
+          "tokens": 31
+        }
+      ]
+    },
+    "docs/posthog-guide.md": {
+      "description": "Using PostHog with Loopee",
+      "tokens": 2063,
+      "hash": "1532d842c52d7cad",
+      "size": 8298,
+      "mtimeMs": 1796994900424.3787,
+      "updatedAt": "2026-12-11T13:15:00.600Z",
+      "source": "hook"
     }
   },
   "preamble": [

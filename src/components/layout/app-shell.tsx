@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Outlet, useNavigate } from "react-router-dom"
 import { createPiece } from "@/data/actions"
 import { ImportPanel, openImport } from "@/features/import/import-panel"
@@ -10,6 +10,8 @@ import { ReminderPanel } from "@/features/reminders/reminder-panel"
 
 /** Page frame: content column, bottom fade, floating nav, create menu and shared panels. */
 export function AppShell() {
+  // the landing page uses the long, search-friendly title; inside the app it's just the name
+  useEffect(() => { document.title = "Loopee" }, [])
   const [creating, setCreating] = useState(false)
   const navigate = useNavigate()
   const pick = (kind: CreateKind) => {

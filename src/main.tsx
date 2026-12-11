@@ -1,4 +1,5 @@
 import { StrictMode } from "react"
+import { initAnalytics } from "@/lib/analytics"
 import { createRoot } from "react-dom/client"
 import { RouterProvider } from "react-router-dom"
 import "./index.css"
@@ -18,3 +19,4 @@ createRoot(document.getElementById("root")!).render(
 )
 
 registerPWA()
+initAnalytics()

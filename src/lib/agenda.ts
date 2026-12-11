@@ -17,7 +17,7 @@ export function agenda(d: Data, from: string, to: string, today: string, brand =
       .filter((r) => !r.done && r.date >= from && r.date <= to)
       .map((r) => ({ kind: "reminder" as const, id: r.id, date: r.date, time: r.time, title: r.text, subtitle: whenLabel(r.date, r.time), late: r.date < today })),
     ...d.pieces
-      .filter((p) => p.publishDate && p.publishDate >= from && p.publishDate <= to && p.stage !== "Posted" && (!brand || p.brandId === brand))
+      .filter((p) => p.publishDate && p.publishDate >= from && p.publishDate <= to && p.stage !== "Posted" && !p.skipped && (!brand || p.brandId === brand))
       .map((p) => ({ kind: "due" as const, id: p.id, date: p.publishDate!, title: `${p.title || "Untitled"} goes out`, subtitle: `${p.publishDate! < today ? "Late · " : ""}${dayLabel(p.publishDate!)} · ${p.stage}`, late: p.publishDate! < today, color: color(p.brandId) })),
     ...d.keyDates
       .filter((k) => k.date >= from && k.date <= to && (!brand || k.brandId === brand))
