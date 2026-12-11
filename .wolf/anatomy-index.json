@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-12-11T13:15:00.601Z",
-    "fileCount": 173,
+    "lastScanned": "2026-12-11T18:35:22.644Z",
+    "fileCount": 176,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "c08eb9b5ff8541921f2f08b6e374b440a105aa4eee5442604f98d455a26a5c70",
-    "storeUpdatedAt": "2026-12-11T13:15:00.621Z",
-    "rootHash": "2ccab2e903ffd962"
+    "renderedHash": "50eccae2e8cfd9cbe6b7ec984c2bcea6b2ce32c46e58b5caa700dedb08cc5333",
+    "storeUpdatedAt": "2026-12-11T18:35:22.664Z",
+    "rootHash": "62cf05e524f5b791"
   },
   "files": {
     ".gitignore": {
@@ -4580,6 +4580,144 @@
       "mtimeMs": 1796994900424.3787,
       "updatedAt": "2026-12-11T13:15:00.600Z",
       "source": "hook"
+    },
+    "supabase/functions/_shared/nudges.ts": {
+      "description": "Profile → Notifications. Anything missing counts as on; quiet hours are off unless set.",
+      "tokens": 2199,
+      "hash": "1bf06ece26eb74de",
+      "size": 7700,
+      "mtimeMs": 1797013003441.6548,
+      "updatedAt": "2026-12-11T18:16:43.616Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "NotifyPrefs",
+          "kind": "section",
+          "startLine": 7,
+          "endLine": 15,
+          "tokens": 50
+        },
+        {
+          "name": "ReminderRow",
+          "kind": "section",
+          "startLine": 16,
+          "endLine": 16,
+          "tokens": 38
+        },
+        {
+          "name": "PieceRow",
+          "kind": "section",
+          "startLine": 17,
+          "endLine": 18,
+          "tokens": 45
+        },
+        {
+          "name": "NudgeInput",
+          "kind": "section",
+          "startLine": 19,
+          "endLine": 35,
+          "tokens": 165
+        },
+        {
+          "name": "zonedTime",
+          "kind": "fn",
+          "startLine": 36,
+          "endLine": 45,
+          "tokens": 137
+        },
+        {
+          "name": "localParts",
+          "kind": "fn",
+          "startLine": 46,
+          "endLine": 52,
+          "tokens": 165
+        },
+        {
+          "name": "shiftDate",
+          "kind": "fn",
+          "startLine": 53,
+          "endLine": 53,
+          "tokens": 40
+        },
+        {
+          "name": "toMin",
+          "kind": "fn",
+          "startLine": 54,
+          "endLine": 56,
+          "tokens": 58
+        },
+        {
+          "name": "afterQuiet",
+          "kind": "fn",
+          "startLine": 57,
+          "endLine": 68,
+          "tokens": 122
+        },
+        {
+          "name": "views",
+          "kind": "fn",
+          "startLine": 69,
+          "endLine": 72,
+          "tokens": 88
+        },
+        {
+          "name": "nudges",
+          "kind": "fn",
+          "startLine": 73,
+          "endLine": 147,
+          "tokens": 1139
+        },
+        {
+          "name": "wrapUpWindow",
+          "kind": "fn",
+          "startLine": 148,
+          "endLine": 152,
+          "tokens": 56
+        }
+      ]
+    },
+    "src/pages/week-page.tsx": {
+      "description": "\"Your week\": what went out, how it did, the streak, and a nudge to plan next week. The Friday wrap-u",
+      "tokens": 1201,
+      "hash": "b9b1f1550fcd85cc",
+      "size": 4211,
+      "mtimeMs": 1797013090250.3794,
+      "updatedAt": "2026-12-11T18:18:10.432Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "WeekPage",
+          "kind": "fn",
+          "startLine": 14,
+          "endLine": 73,
+          "tokens": 1019
+        }
+      ]
+    },
+    "src/features/support/feedback-panel.tsx": {
+      "description": "Profile → Help and feedback: a row that opens a short form. Messages go to the Loopee team in PostHo",
+      "tokens": 1549,
+      "hash": "bbbe2a6a917d5be0",
+      "size": 5421,
+      "mtimeMs": 1797014122500.99,
+      "updatedAt": "2026-12-11T18:35:22.643Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "FeedbackCard",
+          "kind": "fn",
+          "startLine": 22,
+          "endLine": 34,
+          "tokens": 191
+        },
+        {
+          "name": "FeedbackPanel",
+          "kind": "fn",
+          "startLine": 35,
+          "endLine": 94,
+          "tokens": 1026
+        }
+      ]
     }
   },
   "preamble": [

@@ -1,5 +1,6 @@
-// Supabase Edge Function: sends phone notifications for reminders and for posts
-// that are due to go out. Called every minute by pg_cron (see migrations/0004_schedule.sql),
+// Supabase Edge Function: sends phone notifications: reminders, posts due to go out,
+// yesterday's missed posts, the start-of-week plan and the Friday wrap-up
+// (rules in ../_shared/nudges.ts, each one switchable in Profile). Called every minute by pg_cron (see migrations/0004_schedule.sql),
 // protected by a shared secret instead of a user token.
 //
 // Secrets it needs (set with: npx supabase secrets set --env-file supabase/functions.env):
@@ -8,27 +9,15 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2"
 import webpush from "npm:web-push@3.6.7"
+import { nudges, wrapUpWindow, type NotifyPrefs } from "../_shared/nudges.ts"
 
 const env = (k: string) => Deno.env.get(k) ?? ""
 webpush.setVapidDetails(env("VAPID_SUBJECT") || "mailto:hello@example.com", env("VAPID_PUBLIC_KEY"), env("VAPID_PRIVATE_KEY"))
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } })
 
-/** "2026-12-01" + "15:00" in a time zone → the moment it happens. */
-function zonedTime(date: string, time: string | undefined, tz: string) {
-  const [y, m, d] = date.split("-").map(Number)
-  const [hh, mm] = (time || "09:00").split(":").map(Number)
-  const guess = Date.UTC(y!, m! - 1, d!, hh!, mm!)
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(guess)).map((p) => [p.type, p.value]))
-  const shown = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute)
-  return new Date(guess - (shown - guess))
-}
-
-type Note = { key: string; title: string; body: string; url: string }
-
 Deno.serve(async (req) => {
   if (req.headers.get("x-cron-secret") !== env("CRON_SECRET") || !env("CRON_SECRET")) return new Response("Forbidden", { status: 403 })
   const now = Date.now()
-  const windowStart = now - 30 * 60_000 // catch up on anything missed in the last 30 minutes, never hours late
 
   const { data: subs, error } = await db.from("push_subscriptions").select("user_id, endpoint, p256dh, auth")
   // say so instead of quietly reporting no users (e.g. missing table grants for service_role)
@@ -38,37 +27,50 @@ Deno.serve(async (req) => {
   if (!users.length) return new Response(JSON.stringify({ users: 0, sent }), { headers: { "Content-Type": "application/json" } })
 
   // Runs every minute, so read as little as possible: only the fields used, only items
-  // dated around today (yesterday to tomorrow covers every time zone), in one query per
-  // table for everyone. Never select the whole `data` column: it holds images.
+  // dated in the 8 days either side of today (the week view for the Monday plan and the
+  // Friday wrap-up), in one query per table for everyone. Never select the whole `data`
+  // column: it holds images.
   const day = (offset: number) => new Date(now + offset * 864e5).toISOString().slice(0, 10)
-  const [from, to] = [day(-1), day(1)]
+  const [from, to] = [day(-8), day(8)]
   const [{ data: profiles }, { data: reminders, error: rErr }, { data: pieces, error: pErr }, { data: done }] = await Promise.all([
-    db.from("profiles").select("user_id, tz:data->>timeZone").in("user_id", users),
+    db.from("profiles").select("user_id, tz:data->>timeZone, weekStart:data->>weekStart, notify:data->notify").in("user_id", users),
     db.from("reminders").select("user_id, id, text:data->>text, date:data->>date, time:data->>time, done:data->>done")
-      .in("user_id", users).gte("data->>date", from).lte("data->>date", to),
+      .in("user_id", users).gte("data->>date", day(-1)).lte("data->>date", day(1)),
     db.from("pieces").select("user_id, id, title:data->>title, date:data->>publishDate, time:data->>publishTime, stage:data->>stage, skipped:data->>skipped")
       .in("user_id", users).gte("data->>publishDate", from).lte("data->>publishDate", to),
     db.from("sent_notifications").select("user_id, key").in("user_id", users).gte("sent_at", new Date(now - 3 * 864e5).toISOString()),
   ])
   if (rErr || pErr) { console.error("read", rErr ?? pErr); return new Response(JSON.stringify({ error: (rErr ?? pErr)!.message }), { status: 500, headers: { "Content-Type": "application/json" } }) }
+  const prof = (id: string) => (profiles ?? []).find((p) => p.user_id === id)
+  const tzOf = (id: string) => prof(id)?.tz || "UTC"
+
+  // views for the Friday wrap-up: only fetched on Friday evenings, only for people who get one
+  const wrapUsers = users.filter((u) => (prof(u)?.notify as NotifyPrefs | null)?.friday !== false && wrapUpWindow(now, tzOf(u)))
+  const views: Record<string, Record<string, number>> = {}
+  if (wrapUsers.length) {
+    const [typed, auto] = await Promise.all([
+      db.from("posts").select("user_id, id, piece:data->>pieceId, v:data->results->>views").in("user_id", wrapUsers).gte("data->>date", from).lte("data->>date", to),
+      db.from("post_stats").select("user_id, post_id, v:data->>views").in("user_id", wrapUsers),
+    ])
+    const autoV = new Map((auto.data ?? []).map((r) => [`${r.user_id}:${r.post_id}`, Number(r.v) || 0]))
+    for (const r of typed.data ?? []) {
+      const v = autoV.get(`${r.user_id}:${r.id}`) ?? (Number(r.v) || 0)
+      const m = (views[r.user_id] ??= {})
+      if (r.piece) m[r.piece] = (m[r.piece] ?? 0) + v
+    }
+  }
 
   for (const userId of users) {
-    const tz = (profiles ?? []).find((p) => p.user_id === userId)?.tz || "UTC"
-    const already = new Set((done ?? []).filter((r) => r.user_id === userId).map((r) => r.key))
-    const notes: Note[] = []
-
-    for (const r of (reminders ?? []).filter((x) => x.user_id === userId)) {
-      if (!r.date || r.done === "true") continue
-      const at = zonedTime(r.date, r.time ?? undefined, tz).getTime()
-      const key = `r:${r.id}:${r.date}:${r.time ?? ""}`
-      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Reminder", body: r.text || "You have a reminder.", url: "/calendar" })
-    }
-    for (const p of (pieces ?? []).filter((x) => x.user_id === userId)) {
-      if (!p.date || !p.time || p.stage === "Posted" || p.skipped === "true") continue
-      const at = zonedTime(p.date, p.time, tz).getTime()
-      const key = `p:${p.id}:${p.date}:${p.time}`
-      if (at <= now && at > windowStart && !already.has(key)) notes.push({ key, title: "Time to post", body: `${p.title || "A piece"} is due to go out now.`, url: `/content/${p.id}` })
-    }
+    const notes = nudges({
+      now,
+      tz: tzOf(userId),
+      prefs: (prof(userId)?.notify as NotifyPrefs | null) ?? {},
+      weekStart: prof(userId)?.weekStart === "sunday" ? "sunday" : "monday",
+      reminders: (reminders ?? []).filter((x) => x.user_id === userId),
+      pieces: (pieces ?? []).filter((x) => x.user_id === userId),
+      already: new Set((done ?? []).filter((r) => r.user_id === userId).map((r) => r.key)),
+      views: views[userId],
+    })
 
     for (const n of notes) {
       const mine = (subs ?? []).filter((s) => s.user_id === userId)

@@ -72,3 +72,23 @@ it("reads YouTube video ids from every kind of link", () => {
   expect(toResults({ viewCount: "1200", commentCount: "4" }, "t")).toEqual({ views: 1200, likes: undefined, comments: 4, updatedAt: "t", source: "youtube" })
   expect(compact(12400)).toMatch(/12\.4/)
 })
+
+it("builds the weekly report with a streak and next week's gaps", async () => {
+  const { weekReport } = await import("../insights")
+  const P = (id: string, date: string, stage: Piece["stage"], x: Partial<Piece> = {}) => piece(id, { publishDate: date, stage, ...x })
+  const d = {
+    ...emptyData(),
+    pieces: [
+      P("w1", "2026-11-23", "Posted"), P("w2", "2026-11-30", "Posted"), P("w3", "2026-12-01", "Posted"),
+      P("t1", "2026-12-07", "Posted"), P("t2", "2026-12-09", "Editing"), P("t3", "2026-12-10", "Planning", { skipped: true }),
+      P("n1", "2026-12-15", "Planning"),
+    ],
+    posts: [post("o1", "t1", "2026-12-07", 9800), post("o2", "w2", "2026-11-30", 4900)],
+  }
+  const r = weekReport(d, {}, 1, "2026-12-11")
+  expect([r.from, r.to, r.posted, r.due, r.views]).toEqual(["2026-12-07", "2026-12-13", 1, 2, 9800])
+  expect(r.change).toBeCloseTo(1)
+  expect(r.best?.piece.id).toBe("t1")
+  expect(r.streak).toBe(2)
+  expect(r.next).toEqual({ planned: 1, openDays: 6, from: "2026-12-14" })
+})

@@ -25,6 +25,16 @@ export interface Me {
   tourDone?: boolean
   /** Items cleared from Home's Reminders list (posts going out, key dates), by agenda key. */
   cleared?: string[]
+  /** Which notifications to send (missing = on); read by the send-reminders function. */
+  notify?: {
+    post?: boolean
+    reminders?: boolean
+    missed?: boolean
+    monday?: boolean
+    friday?: boolean
+    /** Hold notifications during these local hours, e.g. { from: "22:00", to: "08:00" }. */
+    quiet?: { from: string; to: string } | null
+  }
 }
 export const emptyMe = (): Me => ({ name: "", role: "", bio: "", email: "", weekStart: "monday", timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
 

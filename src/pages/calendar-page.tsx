@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { toast } from "sonner"
 import { endOfMonth, format, parseISO } from "date-fns"
 import { Ban, CalendarClock, Check, ChevronDown, Plus, RotateCcw } from "lucide-react"
@@ -39,7 +39,9 @@ export function CalendarPage() {
   const navigate = useNavigate()
   const f = useFilters()
   const data = useData((d) => d)
-  const [day, setDay] = useState(todayISO())
+  // a notification can open a particular day: /calendar?day=2026-12-09
+  const [params] = useSearchParams()
+  const [day, setDay] = useState(() => { const d = params.get("day"); return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : todayISO() })
   const [mode, setMode] = useState<CalendarMode>("week")
   // tap a status in the summary to see only those on the calendar and in the day list
   const [only, setOnly] = useState<PostState | null>(null)

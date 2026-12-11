@@ -28,6 +28,7 @@ export const router = createBrowserRouter([
           { path: "content", lazy: () => import("@/pages/content-page").then((m) => ({ Component: m.ContentPage })) },
           { path: "content/:id", lazy: () => import("@/pages/piece-page").then((m) => ({ Component: m.PiecePage })) },
           { path: "collections/:id", lazy: () => import("@/pages/collection-page").then((m) => ({ Component: m.CollectionPage })) },
+          { path: "week", lazy: () => import("@/pages/week-page").then((m) => ({ Component: m.WeekPage })) },
           { path: "calendar", lazy: () => import("@/pages/calendar-page").then((m) => ({ Component: m.CalendarPage })) },
           { path: "brands", lazy: () => import("@/pages/brands-page").then((m) => ({ Component: m.BrandsPage })) },
           { path: "brands/:id/:tab?", lazy: () => import("@/pages/brand-page").then((m) => ({ Component: m.BrandPage })) },

@@ -19,6 +19,7 @@ export type AnalyticsEvent =
   | "post_skipped"
   | "calendar_imported"
   | "notifications_enabled"
+  | "feedback_sent"
 
 let ph: PostHog | null = null
 let queue: ((p: PostHog) => void)[] = []
@@ -52,4 +53,27 @@ export function track(event: AnalyticsEvent, props?: Record<string, string | num
 /** Link events to the signed-in account (by id only), or forget it on sign-out. */
 export function identify(userId: string | null) {
   run((p) => (userId ? p.identify(userId) : p.reset()))
+}
+
+export type FeedbackType = "problem" | "idea" | "question" | "other"
+
+/**
+ * Send a message from Help and feedback to PostHog (event `feedback_sent`).
+ * Resolves false when it can't get there: analytics off, offline, or PostHog blocked
+ * by an ad blocker. The form then offers to email instead, so nothing is lost.
+ * The person chose to send this text, so it's the one place typed words are recorded.
+ */
+export async function sendFeedback(f: { type: FeedbackType; message: string; page: string; replyTo?: string }): Promise<boolean> {
+  if (!KEY) return false
+  try {
+    // ad blockers stop requests to PostHog without telling the page, so check it can be reached first
+    await fetch(`${HOST}/decide/?v=3`, { method: "HEAD", mode: "no-cors", cache: "no-store" })
+  } catch {
+    return false
+  }
+  if (!ph) initAnalytics()
+  for (let i = 0; i < 20 && !ph; i++) await new Promise((r) => setTimeout(r, 150))
+  if (!ph) return false
+  ph.capture("feedback_sent", { feedback_type: f.type, message: f.message.slice(0, 4000), page: f.page, ...(f.replyTo ? { reply_to: f.replyTo } : {}) }, { send_instantly: true })
+  return true
 }

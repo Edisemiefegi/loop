@@ -21,6 +21,8 @@ import { AccountCard } from "@/features/auth/account-card"
 import { DeleteAccount } from "@/features/auth/delete-account"
 import { InstallPrompt } from "@/pwa/install-prompt"
 import { NotificationsCard } from "@/pwa/notifications-card"
+import { NotificationPrefs } from "@/pwa/notification-prefs"
+import { FeedbackCard } from "@/features/support/feedback-panel"
 import { startProductTour } from "@/features/onboarding/product-tour"
 import { cloudEnabled } from "@/lib/supabase"
 
@@ -32,7 +34,8 @@ export function ProfilePage() {
   const stored = useData((d) => d.me)
   const counts = useData((d) => ({ brands: d.brands.length, ideas: d.ideas.length, pieces: d.pieces.length }))
   const [me, setMe] = useState<Me>(stored)
-  const save = useAutosave(me, ({ avatar: _a, ...rest }) => updateMe(rest))
+  // save only what this form edits; settings changed elsewhere (notifications, tour, cleared items) stay as they are
+  const save = useAutosave(me, ({ name, role, bio, email, weekStart }) => updateMe({ name, role, bio, email, weekStart }))
   const set = (patch: Partial<Me>) => setMe((m) => ({ ...m, ...patch }))
   const { theme = "system", setTheme } = useTheme()
   const [busy, setBusy] = useState(false)
@@ -86,6 +89,8 @@ export function ProfilePage() {
         </button>
         <InstallPrompt />
         <NotificationsCard />
+        <NotificationPrefs />
+        <FeedbackCard />
       </div>
 
       <h2 className="mt-7 mb-2.5 text-sm font-medium">About you</h2>

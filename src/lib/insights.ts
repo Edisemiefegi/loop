@@ -147,3 +147,61 @@ export function viewsForPieces(data: Data, pieceIds: Set<string>, auto: AutoStat
 export function compact(n: number) {
   return new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(Math.round(n))
 }
+
+export interface WeekReport {
+  from: string
+  to: string
+  posted: number
+  /** Pieces dated in the week up to today, not skipped. */
+  due: number
+  views: number
+  /** Change in views on the week before, e.g. 0.18 for +18%. */
+  change?: number
+  best?: { piece: Piece; views: number }
+  /** Weeks in a row (ending with the last full week, or this one if it's complete) with nothing missed. */
+  streak: number
+  next: { planned: number; openDays: number; from: string }
+}
+
+const weekStartOf = (iso: string, weekStartsOn: 0 | 1) => toISODate(startOfWeek(parseISO(iso), { weekStartsOn }))
+
+/** One piece per post group: the week's numbers for "Your week". */
+export function weekReport(data: Data, auto: AutoStats = {}, weekStartsOn: 0 | 1 = 1, today = todayISO()): WeekReport {
+  const from = weekStartOf(today, weekStartsOn)
+  const to = shiftISO(from, 6)
+  const live = data.pieces.filter((p) => p.publishDate && !p.skipped)
+  const inWeek = (start: string, end: string) => live.filter((p) => p.publishDate! >= start && p.publishDate! <= end)
+  const viewsOf = (ids: Set<string>) => data.posts.filter((o) => ids.has(o.pieceId)).reduce((n, o) => n + (resultsOf(o, auto)?.views ?? 0), 0)
+
+  const due = inWeek(from, today)
+  const posted = due.filter((p) => p.stage === "Posted")
+  const views = viewsOf(new Set(posted.map((p) => p.id)))
+  const lastFrom = shiftISO(from, -7)
+  const lastPosted = inWeek(lastFrom, shiftISO(from, -1)).filter((p) => p.stage === "Posted")
+  const lastViews = viewsOf(new Set(lastPosted.map((p) => p.id)))
+  const best = posted.map((piece) => ({ piece, views: viewsOf(new Set([piece.id])) })).sort((a, b) => b.views - a.views)[0]
+
+  // streak: count back week by week while every dated piece went out (an empty week ends it)
+  let streak = 0
+  const thisWeekDone = due.length > 0 && posted.length === due.length && today >= to
+  for (let start = thisWeekDone ? from : lastFrom; ; start = shiftISO(start, -7)) {
+    const week = inWeek(start, shiftISO(start, 6))
+    if (!week.length || week.some((p) => p.stage !== "Posted")) break
+    if (++streak > 104) break
+  }
+
+  const nextFrom = shiftISO(from, 7)
+  const nextWeek = inWeek(nextFrom, shiftISO(nextFrom, 6))
+  const days = Array.from({ length: 7 }, (_, i) => shiftISO(nextFrom, i))
+  return {
+    from,
+    to,
+    posted: posted.length,
+    due: due.length,
+    views,
+    change: lastViews > 0 ? (views - lastViews) / lastViews : undefined,
+    best: best && best.views > 0 ? best : undefined,
+    streak,
+    next: { planned: nextWeek.length, openDays: days.filter((d) => !nextWeek.some((p) => p.publishDate === d)).length, from: nextFrom },
+  }
+}

@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-11T13:15:00.601Z
-> Files: 173 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-11T18:35:22.644Z
+> Files: 176 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -203,6 +203,10 @@
 
 - `share-key-card.tsx` — The "Save to Loopee" iPhone Shortcut, shared from iCloud. Set once it's made. (~1524 tok)
 
+## src/features/support/
+
+- `feedback-panel.tsx` — Profile → Help and feedback: a row that opens a short form. Messages go to the Loopee team in PostHo (~1549 tok)
+
 ## src/hooks/
 
 - `use-autosave.ts` — Saves `value` a moment after it stops changing, and reports Saving / Saved / Could not save. (~251 tok)
@@ -254,6 +258,7 @@
 - `placeholder-page.tsx` — PlaceholderPage (~168 tok)
 - `profile-page.tsx` — Your profile and app settings, opened from the button on Home. (~2466 tok)
 - `share-target-page.tsx` — /share-target: where "Share to Loopee" lands (the service worker sends it here). (~671 tok)
+- `week-page.tsx` — "Your week": what went out, how it did, the streak, and a nudge to plan next week. The Friday wrap-u (~1201 tok)
 
 ## src/providers/
 
@@ -270,6 +275,10 @@
 ## src/test/
 
 - `setup.ts` (~12 tok)
+
+## supabase/functions/_shared/
+
+- `nudges.ts` — Profile → Notifications. Anything missing counts as on; quiet hours are off unless set. (~2199 tok)
 
 ## supabase/functions/delete-account/
 

@@ -78,6 +78,7 @@ Your own testing would skew everything while you have few users.
 | `post_skipped` | A piece is skipped |
 | `calendar_imported` | A file import finished (with `pieces`, how many) |
 | `notifications_enabled` | Someone turned on reminders on a device |
+| `feedback_sent` | A message from Profile → Help and feedback (see Part 6) |
 
 People are identified by their Loopee account id only, never their email or name.
 
@@ -166,6 +167,48 @@ A good weekly routine, 10 minutes:
   users drop below a number.
 - **Surveys** (optional, later): ask one question inside Loopee, like "What almost
   stopped you from using Loopee?". Needs a small code change; ask before turning on.
+
+---
+
+## Part 6. Reading feedback from users
+
+People send messages from **Profile → Help and feedback**. Each one arrives in PostHog
+as a `feedback_sent` event with:
+
+| Property | What it holds |
+|---|---|
+| `feedback_type` | `problem`, `idea`, `question` or `other` |
+| `message` | What they wrote |
+| `page` | The page they were on, like `/calendar` |
+| `reply_to` | Their email, only if they ticked "You can reply to me" |
+
+PostHog also adds their browser, device and country automatically.
+
+### See the messages as a list
+1. Left menu **Activity** (or **Events**).
+2. Click the event filter and choose **`feedback_sent`**.
+3. Click **Configure columns** (or the columns icon) and add the properties
+   `feedback_type`, `message`, `page` and `reply_to`. PostHog remembers the columns.
+4. Click **Save as view** (or bookmark the page) and name it "Feedback inbox".
+5. Click any row to open it, then **View person** to see everything that person did
+   before sending it. Very useful for bug reports.
+
+### Count them by type
+1. New insight → **Trends**, event `feedback_sent`, **Total count**, interval **Week**.
+2. **Breakdown** by `feedback_type`. Add it to the "Loopee health" dashboard.
+
+### Get told when one arrives
+1. Left menu **Data pipelines** (sometimes **Destinations**) → **+ New destination**.
+2. Pick **Slack** (or **Discord**, or **Webhook**), connect it, and set the filter to
+   event `feedback_sent`.
+3. Use a message like: `New {event.properties.feedback_type}: {event.properties.message}`.
+   PostHog then posts every new message to your channel.
+   Without Slack, check the Feedback inbox view a couple of times a week.
+
+### Replying
+If `reply_to` is filled in, email the person from your own inbox. If someone's ad
+blocker stops the form, it offers to send the message by email instead, so some
+feedback will arrive straight in your Gmail rather than PostHog.
 
 ---
 
