@@ -141,6 +141,17 @@
         "date-input"
       ],
       "file": "src/pages/calendar-page.tsx"
+    },
+    {
+      "date": "2026-12-11",
+      "error_message": "After signing in, Loopee always opens on Profile",
+      "root_cause": "Sign-out happens on /profile; RequireAuth then redirects to /sign-in?next=/profile, and after the next sign-in SignInRoute sends the user to that saved page",
+      "fix": "markSignedOut() sets a session flag before signOut (sign-out and account deletion); RequireAuth sends to plain /sign-in when it's set, so the next sign-in lands on Home",
+      "tags": [
+        "auth",
+        "navigation"
+      ],
+      "file": "src/features/auth/auth-gate.tsx"
     }
   ],
   "applied_observations": {

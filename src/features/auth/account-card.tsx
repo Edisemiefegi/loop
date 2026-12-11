@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { markSignedOut } from "@/features/auth/auth-gate"
 import { Cloud, CloudOff, LogOut } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -61,6 +62,7 @@ export function AccountCard() {
         variant="outline"
         onClick={async () => {
           stopSync()
+          markSignedOut()
           await supabase!.auth.signOut()
           forgetSyncState()
           resetData() // don't leave this account's work in the browser for the next person

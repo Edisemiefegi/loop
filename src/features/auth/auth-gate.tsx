@@ -10,6 +10,10 @@ type AuthState = { session: Session | null; ready: boolean }
 const AuthContext = createContext<AuthState>({ session: null, ready: true })
 export const useCurrentSession = () => useContext(AuthContext).session
 
+/** Set just before signing out, so the next sign-in starts at Home rather than the page you left. */
+export const SIGNED_OUT = "loopee-signed-out"
+export const markSignedOut = () => { try { sessionStorage.setItem(SIGNED_OUT, "1") } catch { /* storage blocked */ } }
+
 /** Tracks the session for the whole app. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const state = useSession()
@@ -23,7 +27,13 @@ export function RequireAuth() {
   if (!cloudEnabled) return <Outlet />
   if (!ready) return <PageLoader label="Opening Loopee" />
   // signed-out visitors to the front door see the landing page; deep links go to sign-in and come back
-  if (!session) return <Navigate to={location.pathname === "/" ? "/welcome" : `/sign-in?next=${encodeURIComponent(location.pathname + location.search)}`} replace />
+  if (!session) {
+    // after signing out, start fresh at sign-in instead of returning to the page you signed out from
+    let signedOut = false
+    try { signedOut = sessionStorage.getItem(SIGNED_OUT) === "1"; sessionStorage.removeItem(SIGNED_OUT) } catch { /* storage blocked */ }
+    if (signedOut) return <Navigate to="/sign-in" replace />
+    return <Navigate to={location.pathname === "/" ? "/welcome" : `/sign-in?next=${encodeURIComponent(location.pathname + location.search)}`} replace />
+  }
   return <Outlet />
 }
 

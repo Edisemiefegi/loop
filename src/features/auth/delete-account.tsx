@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { markSignedOut } from "@/features/auth/auth-gate"
 import { useNavigate } from "react-router-dom"
 import { Download, Trash2 } from "lucide-react"
 import { toast } from "sonner"
@@ -45,6 +46,7 @@ export function DeleteAccount() {
         return setError(data?.error || "Your account couldn't be deleted. Check your connection and try again.")
       }
       clearThisBrowser()
+      markSignedOut()
       await supabase!.auth.signOut().catch(() => {})
     } else {
       clearThisBrowser()
