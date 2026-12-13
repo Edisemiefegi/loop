@@ -40,6 +40,9 @@ export function applyShared(piece: Piece, post: Post): Post {
   delete fields.thumb
   if (PLATFORM_FIELDS[p].some((f) => f.id === "title")) fields.title = String(fields.xTitle ?? "").trim() || piece.title
   if (Array.isArray(fields.xTags) && fields.xTags.length) fields.tags = fields.xTags
+  const comment = commentFor(piece, post)
+  if (comment) fields.firstComment = comment
+  else delete fields.firstComment
   const tags = piece.hashtags ?? []
   // with no per-platform status any more, each post follows the piece's stage
   const status = piece.stage === "Posted" ? "posted" : piece.skipped ? "skipped" : piece.stage === "Ready" && piece.publishDate ? "scheduled" : "planned"
@@ -139,6 +142,22 @@ export const PLATFORM_EXTRAS: Record<PlatformId, ExtraField[]> = {
     { key: "xTitle", label: "Subject line", type: "text", max: 150, placeholder: "Uses the piece's name if empty" },
     { key: "preheader", label: "Preview text", type: "text", max: 150, placeholder: "The line people see before opening" },
   ],
+}
+
+/** What each platform calls the starter comment; platforms without one have none. */
+export const COMMENT_LABEL: Partial<Record<PlatformId, string>> = {
+  youtube: "Pinned comment", shorts: "Pinned comment", tiktok: "Pinned comment",
+  instagram: "First comment", facebook: "First comment", linkedin: "First comment",
+  x: "First reply", threads: "First reply",
+}
+/** The extra that holds a platform's own starter comment, if it has one. */
+export const COMMENT_KEY = (p: PlatformId) => PLATFORM_EXTRAS[p].find((x) => x.key === "first" || x.key === "pinned")?.key
+
+/** The starter comment a post goes out with: its own, else the shared one. */
+export function commentFor(piece: Piece, post: Post) {
+  if (!COMMENT_LABEL[post.platform]) return ""
+  const key = COMMENT_KEY(post.platform)
+  return (key ? String(post.fields?.[key] ?? "").trim() : "") || (piece.firstComment ?? "").trim()
 }
 
 /** Which extras a post has filled in, as a short list for its folded row. */

@@ -48,3 +48,12 @@ it("uses a platform's own caption, title and tags only where set", () => {
   const tt = applyShared(piece, post("tiktok", { fields: { ownCaption: "" } }))
   expect(tt.fields?.caption).toBe("Three cuts.")
 })
+
+it("uses the shared starter comment unless a platform has its own", () => {
+  const p = { ...piece, firstComment: "Which cut was your favourite?" }
+  expect(applyShared(p, post("instagram")).fields?.firstComment).toBe("Which cut was your favourite?")
+  expect(applyShared(p, post("tiktok", { fields: { pinned: "Part 2 tomorrow" } })).fields?.firstComment).toBe("Part 2 tomorrow")
+  // newsletters have no comments
+  expect(applyShared(p, post("newsletter")).fields?.firstComment).toBeUndefined()
+  expect(applyShared(piece, post("instagram")).fields?.firstComment).toBeUndefined()
+})

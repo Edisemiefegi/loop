@@ -1,13 +1,13 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-12-11T18:35:22.644Z",
-    "fileCount": 176,
+    "lastScanned": "2026-12-13T17:54:40.675Z",
+    "fileCount": 179,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "50eccae2e8cfd9cbe6b7ec984c2bcea6b2ce32c46e58b5caa700dedb08cc5333",
-    "storeUpdatedAt": "2026-12-11T18:35:22.664Z",
-    "rootHash": "62cf05e524f5b791"
+    "renderedHash": "64b5de2e8412c7a401e15b8f612abe757de4ba54c0fc8694e5cb0cc1353dd5a1",
+    "storeUpdatedAt": "2026-12-13T17:54:40.697Z",
+    "rootHash": "189002ba4a1b2de0"
   },
   "files": {
     ".gitignore": {
@@ -4716,6 +4716,161 @@
           "startLine": 35,
           "endLine": 94,
           "tokens": 1026
+        }
+      ]
+    },
+    "promo/index.html": {
+      "description": "Loopee — product film",
+      "tokens": 9264,
+      "hash": "60bce5f0b74bc0e8",
+      "size": 35988,
+      "mtimeMs": 1797184189758.6182,
+      "updatedAt": "2026-12-13T17:49:51.105Z",
+      "source": "hook"
+    },
+    "promo/render.mjs": {
+      "description": "Renders promo/index.html frame-by-frame with headless Chromium, then muxes with ffmpeg.",
+      "tokens": 643,
+      "hash": "216d0b31d9442890",
+      "size": 2413,
+      "mtimeMs": 1797184205193.4463,
+      "updatedAt": "2026-12-13T17:50:06.040Z",
+      "source": "hook"
+    },
+    "promo/soundtrack.py": {
+      "description": "Synthesises the Loopee film soundtrack (music bed + SFX), timed to index.html's timeline.",
+      "tokens": 2867,
+      "hash": "07918875a770e0b4",
+      "size": 10610,
+      "mtimeMs": 1797184480510.7698,
+      "updatedAt": "2026-12-13T17:54:40.674Z",
+      "source": "hook",
+      "symbols": [
+        {
+          "name": "add",
+          "kind": "fn",
+          "startLine": 12,
+          "endLine": 18,
+          "tokens": 64
+        },
+        {
+          "name": "env",
+          "kind": "fn",
+          "startLine": 19,
+          "endLine": 23,
+          "tokens": 50
+        },
+        {
+          "name": "lowpass",
+          "kind": "fn",
+          "startLine": 24,
+          "endLine": 31,
+          "tokens": 74
+        },
+        {
+          "name": "bandnoise",
+          "kind": "fn",
+          "startLine": 32,
+          "endLine": 36,
+          "tokens": 57
+        },
+        {
+          "name": "sine",
+          "kind": "fn",
+          "startLine": 37,
+          "endLine": 42,
+          "tokens": 85
+        },
+        {
+          "name": "kick",
+          "kind": "fn",
+          "startLine": 43,
+          "endLine": 49,
+          "tokens": 76
+        },
+        {
+          "name": "clap",
+          "kind": "fn",
+          "startLine": 50,
+          "endLine": 55,
+          "tokens": 66
+        },
+        {
+          "name": "hat",
+          "kind": "fn",
+          "startLine": 56,
+          "endLine": 59,
+          "tokens": 50
+        },
+        {
+          "name": "pluck",
+          "kind": "fn",
+          "startLine": 60,
+          "endLine": 64,
+          "tokens": 78
+        },
+        {
+          "name": "pop",
+          "kind": "fn",
+          "startLine": 65,
+          "endLine": 69,
+          "tokens": 54
+        },
+        {
+          "name": "tick",
+          "kind": "fn",
+          "startLine": 70,
+          "endLine": 73,
+          "tokens": 51
+        },
+        {
+          "name": "thock",
+          "kind": "fn",
+          "startLine": 74,
+          "endLine": 79,
+          "tokens": 74
+        },
+        {
+          "name": "whoosh",
+          "kind": "fn",
+          "startLine": 80,
+          "endLine": 89,
+          "tokens": 106
+        },
+        {
+          "name": "swish",
+          "kind": "fn",
+          "startLine": 90,
+          "endLine": 93,
+          "tokens": 40
+        },
+        {
+          "name": "bell",
+          "kind": "fn",
+          "startLine": 94,
+          "endLine": 99,
+          "tokens": 81
+        },
+        {
+          "name": "pad",
+          "kind": "fn",
+          "startLine": 100,
+          "endLine": 110,
+          "tokens": 128
+        },
+        {
+          "name": "sub",
+          "kind": "fn",
+          "startLine": 111,
+          "endLine": 192,
+          "tokens": 1358
+        },
+        {
+          "name": "reverb",
+          "kind": "fn",
+          "startLine": 193,
+          "endLine": 212,
+          "tokens": 285
         }
       ]
     }

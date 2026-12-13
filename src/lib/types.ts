@@ -134,6 +134,8 @@ export interface Piece {
   /** Shared publishing content, used by every platform unless that platform has its own. */
   caption?: string
   hashtags?: string[]
+  /** Starter comment (first, pinned or reply, depending on the platform), used everywhere unless a platform has its own. */
+  firstComment?: string
   publishDate?: string
   publishTime?: string
   /** When the stage last changed, to spot pieces stuck in one stage. */

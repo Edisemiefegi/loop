@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-11T18:35:22.644Z
-> Files: 176 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-13T17:54:40.675Z
+> Files: 179 tracked | Anatomy hits: 0 | Misses: 0
 
 > Project structure index. Auto-maintained by OpenWolf hooks and daemon.
 > Run `openwolf scan` to generate, or wait for the first Claude Code session.
@@ -36,6 +36,12 @@
 
 - `iphone-shortcut.md` — "Save to Loopee" for iPhone (~867 tok)
 - `posthog-guide.md` — Using PostHog with Loopee (~2063 tok)
+
+## promo/
+
+- `index.html` — Loopee — product film (~9264 tok)
+- `render.mjs` — Renders promo/index.html frame-by-frame with headless Chromium, then muxes with ffmpeg. (~643 tok)
+- `soundtrack.py` — Synthesises the Loopee film soundtrack (music bed + SFX), timed to index.html's timeline. (~2867 tok)
 
 ## samples/
 

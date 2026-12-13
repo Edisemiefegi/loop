@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Loopee — product film</title>
+<style>
+@font-face { font-family: 'Geist'; src: url(fonts/geist-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Geist'; src: url(fonts/geist-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F, U+2190-21FF; }
+:root { --bg:#0f0f11; --fg:#f4f4f5; --mute:#8b8b93; --card:#1b1b1f; --line:#2a2a30;
+        --amber:#f0a82c; --blue:#5b7cff; --green:#3fb8a9; --light:#f2f2f3; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: 'Geist', system-ui, sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.abs { position: absolute; left: 0; top: 0; will-change: transform, opacity, clip-path; }
+.panel { position: absolute; overflow: hidden; background: var(--bg); transform-origin: 50% 50%; }
+.panel iframe { position: absolute; left: 0; top: 0; border: 0; width: 390px; transform-origin: 0 0; pointer-events: none; background: var(--bg); }
+.mask { overflow: hidden; display: block; }
+.mask > span { display: inline-block; will-change: transform; }
+.big { font-weight: 640; letter-spacing: -0.055em; line-height: .92; }
+.tag { font-weight: 500; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-variant-numeric: tabular-nums; }
+.sub { font-size: 44px; font-weight: 450; letter-spacing: -0.02em; color: var(--mute); line-height: 1.2; }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.word > span { display: inline-block; }
+#grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; opacity: .07; mix-blend-mode: overlay; image-rendering: pixelated; }
+.pill { position: absolute; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<canvas id="grain" width="360" height="640"></canvas>
+<script>
+// ───────────────────────── utilities ─────────────────────────
+const W = 1080, H = 1920, FPS = 30, DUR = 28.5;
+const $stage = document.getElementById('stage');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = {
+  outExpo: k => k === 1 ? 1 : 1 - Math.pow(2, -10 * k),
+  inExpo: k => k === 0 ? 0 : Math.pow(2, 10 * k - 10),
+  inOutExpo: k => k === 0 ? 0 : k === 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2,
+  outQuart: k => 1 - Math.pow(1 - k, 4),
+  inQuart: k => k * k * k * k,
+  inOutCubic: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  inOutQuint: k => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2,
+  outBack: k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); },
+  outBackSoft: k => { const c1 = 1.1, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); },
+};
+const el = (tag, cls, parent = $stage, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const css = (e, o) => { for (const k in o) e.style[k] = o[k]; };
+const vis = (e, on) => { e.style.display = on ? '' : 'none'; };
+
+// kinetic text: splits words into masked spans
+function words(parent, text, style, cls = '') {
+  const box = el('div', 'abs ' + cls, parent);
+  css(box, style);
+  const ws = text.split(' ').map((w, i, a) => {
+    const o = el('span', 'word', box); const s = el('span', '', o); s.textContent = w; if (i < a.length - 1) box.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  box.words = ws; return box;
+}
+// reveal words: rise from below with stagger
+function riseWords(box, t, t0, stagger = .06, dur = .55, out = null) {
+  box.words.forEach((s, i) => {
+    const k = E.outExpo(P(t, t0 + i * stagger, t0 + i * stagger + dur));
+    let y = (1 - k) * 105, r = (1 - k) * 6;
+    if (out) { const o = E.inExpo(P(t, out + i * .03, out + i * .03 + .35)); y -= o * 105; }
+    s.style.transform = `translateY(${y}%) rotate(${r}deg)`;
+  });
+}
+
+// ───────────────────────── real UI panels ─────────────────────────
+const panels = [];
+function panel(name, { s = 2.6, vh = 844, w, h }) {
+  const p = el('div', 'panel'); const f = el('iframe', '', p);
+  f.src = `screens/${name}.html`; f.style.height = vh + 'px'; f.style.transform = `scale(${s})`;
+  css(p, { width: (w ?? 390 * s) + 'px', height: (h ?? vh * s) + 'px' });
+  p.f = f; p.s = s; panels.push(p); return p;
+}
+const D = p => p.f.contentDocument;
+const find = (doc, sel, txt) => [...doc.querySelectorAll(sel)].find(e => e.textContent.trim().includes(txt));
+function place(p, { x = 0, y = 0, sc = 1, r = 0, o = 1, clip = 'none', rot = 0 }) {
+  css(p, { left: x + 'px', top: y + 'px', transform: `scale(${sc}) rotate(${rot}deg)`, borderRadius: r + 'px', opacity: o, clipPath: clip });
+}
+// rect of an element inside panel → stage coordinates (ignores panel transform scale; we only use at sc≈1)
+function rectIn(p, e) {
+  const r = e.getBoundingClientRect(), s = p.s, px = parseFloat(p.style.left) || 0, py = parseFloat(p.style.top) || 0;
+  return { x: px + r.left * s, y: py + r.top * s, w: r.width * s, h: r.height * s };
+}
+
+// logo geometry (from public/logo.svg)
+const LOOP_D = 'M17 48C25 44 34 34 34 23C34 16 30.5 13 27.5 13C23.5 13 21 17 21 23C21 36 27 48 37 48C40.5 48 43 46.5 45 44.5';
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svg(parent, w, h) { const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.classList.add('abs'); parent.appendChild(s); return s; }
+function sv(parent, tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const logoSVG = (size, bg = '#111113', fg = '#fff') => `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/><path d="${LOOP_D}" fill="none" stroke="${fg}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="39.5" r="3.6" fill="${fg}"/></svg>`;
+
+// ───────────────────────── SCENE 1 · the mess (0 → 4.0) ─────────────────────────
+const S1 = el('div', 'abs'); css(S1, { width: W + 'px', height: H + 'px' });
+const rows = [
+  ['Ideas', 'in my notes app'],
+  ['Dates', 'in my head'],
+  ['Captions', 'in five drafts'],
+  ['Numbers', 'in screenshots'],
+].map(([a, b], i) => {
+  const r = el('div', 'abs', S1); css(r, { left: '84px', top: (360 + i * 270) + 'px', width: '920px', transformOrigin: '0 50%' });
+  const big = el('div', 'mask big', r); css(big, { fontSize: '182px' }); const bs = el('span', '', big); bs.textContent = a;
+  const sm = el('div', 'mask sub', r); css(sm, { marginTop: '6px', marginLeft: '8px' }); const ss = el('span', '', sm); ss.textContent = b;
+  const strike = el('div', 'abs', r); css(strike, { top: '86px', left: '-20px', height: '12px', width: '960px', background: 'var(--fg)', transformOrigin: '0 50%', borderRadius: '6px' });
+  return { r, bs, ss, strike };
+});
+// the app's own "missed" chip, on "Dates"
+const missed = el('div', 'abs', S1, `<span style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a2a10;color:var(--amber);font-weight:700;font-size:22px;margin-right:12px">!</span>1 missed`);
+css(missed, { left: '640px', top: '668px', padding: '14px 26px 14px 16px', borderRadius: '999px', background: 'rgba(240,168,44,.16)', color: 'var(--amber)', fontSize: '34px', fontWeight: 550, display: 'flex', alignItems: 'center' });
+const S1tag = el('div', 'abs tag', S1); css(S1tag, { left: '90px', top: '250px' }); S1tag.textContent = 'My content, before';
+
+// the loop stroke (logo path), huge
+const LS = 17, LOX = 540 - 32 * LS, LOY = 860 - 32 * LS;
+const loopSvg = svg($stage, W, H);
+const loopG = sv(loopSvg, 'g', { transform: `translate(${LOX} ${LOY}) scale(${LS})` });
+const loopPath = sv(loopG, 'path', { d: LOOP_D, fill: 'none', stroke: '#f4f4f5', 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+const loopDot = sv(loopG, 'circle', { cx: 49, cy: 39.5, r: 3.6, fill: '#f4f4f5' });
+const LOOPLEN = loopPath.getTotalLength();
+const built = words($stage, 'So I built a loop.', { left: '0', top: '1430px', width: W + 'px', textAlign: 'center', fontSize: '96px', fontWeight: 620, letterSpacing: '-0.045em' });
+const DOT = { x: LOX + 49 * LS, y: LOY + 39.5 * LS };
+
+// ───────────────────────── SCENE 2 · ideas (4.0 → 7.5) ─────────────────────────
+const pIdeas = panel('ideas', { s: 2.77, vh: 693 });
+const S2tag = el('div', 'abs tag'); css(S2tag, { left: '84px', top: '1450px' }); S2tag.innerHTML = '<b style="color:var(--fg)">01</b>&nbsp;&nbsp;Ideas';
+const S2h = words($stage, 'Catch the idea.', { left: '80px', top: '1500px', fontSize: '128px' }, 'big');
+const S2s = words($stage, 'Links, references, half-thoughts.', { left: '84px', top: '1650px', }, 'sub');
+const tap = el('div', 'abs'); css(tap, { width: '120px', height: '120px', borderRadius: '50%', border: '4px solid #fff', marginLeft: '-60px', marginTop: '-60px' });
+const morph = el('div', 'abs'); css(morph, { background: '#1b1b1f' });
+
+// ───────────────────────── SCENE 3 · shape it (7.5 → 11.5) ─────────────────────────
+const pPieceA = panel('piece', { s: 2.6, vh: 262 });
+const pPieceB = panel('piece', { s: 2.6, vh: 215 });
+const S3tag = el('div', 'abs tag'); css(S3tag, { left: '84px', top: '880px' }); S3tag.innerHTML = '<b style="color:var(--fg)">02</b>&nbsp;&nbsp;Plan';
+const S3h = words($stage, 'Shape it.', { left: '80px', top: '928px', fontSize: '150px' }, 'big');
+const S3s = words($stage, 'Stage by stage, platform by platform.', { left: '84px', top: '1100px' }, 'sub');
+const S3rule = el('div', 'abs'); css(S3rule, { left: '84px', width: '912px', height: '2px', background: 'var(--line)', transformOrigin: '0 50%' });
+const S3rule2 = el('div', 'abs'); css(S3rule2, { left: '84px', width: '912px', height: '2px', background: 'var(--line)', transformOrigin: '100% 50%' });
+const pill = el('div', 'abs'); css(pill, { background: 'var(--fg)' });
+
+// ───────────────────────── SCENE 4 · calendar (11.5 → 15.0) ─────────────────────────
+const pCal = panel('calendar', { s: 2.6, vh: 452 });
+const S4tag = el('div', 'abs tag'); css(S4tag, { left: '84px', top: '1480px' }); S4tag.innerHTML = '<b style="color:var(--fg)">03</b>&nbsp;&nbsp;Calendar';
+const S4h = words($stage, 'Give it a date.', { left: '80px', top: '1528px', fontSize: '128px' }, 'big');
+const S4s = words($stage, 'Week or month, every brand in view.', { left: '84px', top: '1672px' }, 'sub');
+const slats = Array.from({ length: 6 }, (_, i) => { const s = el('div', 'abs'); css(s, { left: (i * 180) + 'px', width: '181px', height: H + 'px', background: 'var(--bg)' }); return s; });
+
+// ───────────────────────── SCENE 5 · reminders (15.0 → 18.0) ─────────────────────────
+const pHome = panel('home', { s: 2.6, vh: 520 });
+const S5tag = el('div', 'abs tag'); css(S5tag, { left: '84px', top: '250px' }); S5tag.innerHTML = '<b style="color:var(--fg)">04</b>&nbsp;&nbsp;Reminders';
+const S5h = words($stage, 'Get a nudge.', { left: '80px', top: '300px', fontSize: '150px' }, 'big');
+const notif = el('div', 'abs', $stage, `
+  <div style="display:flex;gap:26px;align-items:center">
+    <div style="flex:none;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px #2c2c33">${logoSVG(92)}</div>
+    <div style="min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:30px;color:#a1a1aa"><span style="font-weight:600;color:#e4e4e7">Loopee</span><span>now</span></div>
+      <div style="font-size:36px;font-weight:620;margin-top:4px">Time to post</div>
+      <div style="font-size:32px;color:#c4c4cc;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Two games. One challenge. We're in. goes out</div>
+    </div></div>`);
+css(notif, { left: '60px', width: '960px', padding: '30px 34px', borderRadius: '44px', background: 'rgba(38,38,44,.86)', backdropFilter: 'blur(30px)', boxShadow: '0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,255,255,.07)' });
+
+// ───────────────────────── SCENE 6 · insights (18.0 → 21.5) ─────────────────────────
+const pIns = panel('insights', { s: 2.6, vh: 560 });
+const S6tag = el('div', 'abs tag'); css(S6tag, { left: '84px', top: '250px' }); S6tag.innerHTML = '<b style="color:var(--fg)">05</b>&nbsp;&nbsp;Insights';
+const S6h = words($stage, 'Log what worked.', { left: '80px', top: '300px', fontSize: '128px' }, 'big');
+const S6s = words($stage, 'Your numbers, in. What’s working, out.', { left: '84px', top: '440px' }, 'sub');
+const underline = el('div', 'abs'); css(underline, { height: '6px', background: 'var(--fg)', borderRadius: '3px', transformOrigin: '0 50%' });
+
+// ───────────────────────── SCENE 7 · the loop (21.5 → 24.5) ─────────────────────────
+const ring = [
+  ['ideas', 'Idea', 0], ['piece', 'Plan', 0], ['calendar', 'Calendar', 0], ['home', 'Nudge', 640], ['insights', 'Insights', 330],
+].map(([n, label, scroll]) => {
+  const p = panel(n, { s: .8, vh: 700 }); p.scrollTo = scroll;
+  p.style.boxShadow = '0 0 0 2px #26262c, 0 40px 80px rgba(0,0,0,.6)';
+  const l = el('div', 'abs'); css(l, { fontSize: '34px', fontWeight: 560, letterSpacing: '-0.02em', whiteSpace: 'nowrap' }); l.textContent = label;
+  return { p, l };
+});
+const S7h = words($stage, 'Then it loops back.', { left: '0', top: '250px', width: W + 'px', textAlign: 'center', fontSize: '104px' }, 'big');
+const ringSvg = svg($stage, W, H);
+const ringEll = sv(ringSvg, 'ellipse', { cx: 540, cy: 1000, rx: 360, ry: 170, fill: 'none', stroke: '#3a3a42', 'stroke-width': 3, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round' });
+
+// ───────────────────────── SCENE 8 · reveal (24.5 → 28.5) ─────────────────────────
+const light = el('div', 'abs'); css(light, { width: W + 'px', height: H + 'px', background: 'var(--light)' });
+const endLogo = el('div', 'abs', $stage, logoSVG(240)); css(endLogo, { left: '420px', top: '560px', width: '240px', height: '240px', borderRadius: '60px', boxShadow: '0 40px 90px rgba(17,17,19,.25)' });
+const endSvgPath = endLogo.querySelector('path'), endDot = endLogo.querySelector('circle');
+const endName = words($stage, 'Loopee', { left: 0, top: '850px', width: W + 'px', textAlign: 'center', fontSize: '190px', color: '#111113' }, 'big');
+endName.words.forEach(s => s.parentElement.style.overflow = 'hidden');
+const endLine = words($stage, 'One loop, from spark to posted.', { left: 0, top: '1060px', width: W + 'px', textAlign: 'center', fontSize: '54px', fontWeight: 560, letterSpacing: '-0.03em', color: '#111113' });
+const endNote = el('div', 'abs'); css(endNote, { left: 0, top: '1170px', width: W + 'px', textAlign: 'center', fontSize: '36px', lineHeight: 1.4, color: '#6b6b74', letterSpacing: '-0.01em' });
+endNote.innerHTML = 'A little tool I built to run my own content.<br>Version one, and growing.';
+const endUrl = el('div', 'abs'); css(endUrl, { left: '50%', top: '1350px', padding: '22px 40px', borderRadius: '999px', background: '#111113', color: '#f4f4f5', fontSize: '36px', fontWeight: 560, letterSpacing: '-0.01em', whiteSpace: 'nowrap' });
+endUrl.textContent = 'useloopee.vercel.app';
+
+// HUD
+const hud = el('div', 'abs'); css(hud, { left: '84px', top: '96px', display: 'flex', alignItems: 'center', gap: '16px', fontSize: '28px', fontWeight: 560, letterSpacing: '-0.01em' });
+hud.innerHTML = `<span style="border-radius:11px;overflow:hidden;display:flex;box-shadow:0 0 0 1.5px #2c2c33">${logoSVG(46)}</span><span>Loopee</span><span style="color:var(--mute);font-weight:450">v1</span>`;
+const hudR = el('div', 'abs tag'); css(hudR, { right: '84px', left: 'auto', top: '106px' });
+const hudBar = el('div', 'abs'); css(hudBar, { left: '84px', top: '1800px', height: '3px', width: '912px', background: '#26262c', borderRadius: '2px', overflow: 'hidden' });
+const hudFill = el('div', '', hudBar); css(hudFill, { height: '100%', width: '100%', background: 'var(--fg)', transformOrigin: '0 50%' });
+
+// grain
+const gc = document.getElementById('grain').getContext('2d'); const gimg = gc.createImageData(360, 640);
+function grain(frame) { let s = (frame * 9301 + 49297) % 233280; for (let i = 0; i < gimg.data.length; i += 4) { s = (s * 9301 + 49297) % 233280; const v = (s / 233280) * 255; gimg.data[i] = gimg.data[i + 1] = gimg.data[i + 2] = v; gimg.data[i + 3] = 255; } gc.putImageData(gimg, 0, 0); }
+
+// ───────────────────────── iframe helpers ─────────────────────────
+const ON = { background: 'var(--primary)', color: 'var(--primary-foreground)', borderColor: 'var(--primary)' };
+const setOn = (b, on) => { b.style.background = on ? ON.background : ''; b.style.color = on ? ON.color : ''; b.style.borderColor = on ? ON.borderColor : ''; };
+let R = {};
+function prepare() {
+  for (const p of panels) { const d = D(p); const st = d.createElement('style'); st.textContent = 'nav[aria-label="Main"], [aria-label="Main"], [aria-label="Create something new"], section[aria-label^="Notifications"] { display:none !important }'; d.head.appendChild(st); }
+  const di = D(pIdeas);
+  R.ideaCards = [...di.querySelectorAll('a[href^="/ideas/"]')];
+  R.drawamIdea = R.ideaCards.find(a => a.textContent.includes('artist in drawam'));
+  const dp = D(pPieceA), dq = D(pPieceB);
+  R.stagesA = [...dp.querySelectorAll('[aria-label="Stage"] button')];
+  R.stageRowA = dp.querySelector('[aria-label="Stage"]');
+  R.platB = [...dq.querySelectorAll('[aria-label="Posting to"] button')];
+  const postingLabel = find(dq, 'span', 'Posting to');
+  R.platScroll = postingLabel ? postingLabel.getBoundingClientRect().top + dq.scrollingElement.scrollTop - 30 : 900;
+  R.platOrig = R.platB.map(b => b.getAttribute('aria-pressed') === 'true');
+  const dc = D(pCal);
+  R.days = [...dc.querySelectorAll('button[aria-label]')].filter(b => /^\w+day \d+ \w+/.test(b.getAttribute('aria-label')));
+  R.today = R.days.find(b => b.getAttribute('aria-label').startsWith('Sunday 13 December'));
+  const chip = find(dc, 'span,div,button', '2 missed');
+  R.calChips = chip ? [...chip.closest('div').parentElement.querySelectorAll(':scope > *')] : [];
+  R.calChipRow = chip ? chip.closest('div') : null;
+  const ofPosted = find(dc, 'span,div,p', 'of 8 posted');
+  R.calCard = ofPosted ? ofPosted.closest('section,div').parentElement : null;
+  R.calChips = R.calChipRow ? [...R.calChipRow.children] : [];
+  const dh = D(pHome);
+  const h2 = [...dh.querySelectorAll('h2')].find(h => h.textContent.trim().startsWith('Reminders'));
+  R.remRows = h2 ? [...h2.parentElement.nextElementSibling.children] : [];
+  R.remScroll = h2 ? h2.getBoundingClientRect().top + dh.scrollingElement.scrollTop - 26 : 600;
+  const ds = D(pIns);
+  const tl = ds.querySelector('[role="tablist"]') || find(ds, 'button', 'Insights');
+  R.insScroll = tl ? tl.getBoundingClientRect().top + ds.scrollingElement.scrollTop - 24 : 330;
+  R.views = [...ds.querySelectorAll('b')].find(b => b.textContent.trim() === '210');
+  R.posted = [...ds.querySelectorAll('b')].find(b => b.textContent.trim().startsWith('8'));
+  R.workRows = [...ds.querySelectorAll('dl > div')];
+  R.bestTime = R.workRows.find(r => r.textContent.includes('Best time'));
+  R.insCards = R.views ? [R.views.parentElement, R.posted.parentElement] : [];
+  placeCal(12.0); { const tb = R.today.querySelector('b') || R.today; R.todayRect = rectIn(pCal, tb); }
+  for (const r of ring) { const d = D(r.p); d.scrollingElement.scrollTop = r.scrollTo; }
+  ring[1].p.f.contentDocument.scrollingElement.scrollTop = 0;
+}
+
+// ───────────────────────── the timeline ─────────────────────────
+function seek(t) {
+  const frame = Math.round(t * FPS);
+  // ---------- S1
+  const s1 = t < 4.1; vis(S1, s1);
+  if (s1) {
+    rows.forEach((o, i) => {
+      const t0 = .08 + i * .42;
+      const k = E.outExpo(P(t, t0, t0 + .5)), k2 = E.outExpo(P(t, t0 + .12, t0 + .62));
+      o.bs.style.transform = `translateY(${(1 - k) * 110}%) skewY(${(1 - k) * 8}deg)`;
+      o.ss.style.transform = `translateY(${(1 - k2) * 110}%)`;
+      const sk = E.inOutCubic(P(t, 1.95 + i * .09, 2.3 + i * .09));
+      o.strike.style.transform = `scaleX(${sk})`;
+      // collapse into the line
+      const c = E.inExpo(P(t, 2.55 + i * .04, 2.95 + i * .04));
+      const ty = (860 - (360 + i * 270) - 90) * c;
+      o.r.style.transform = `translateY(${ty}px) scaleY(${1 - c})`;
+      o.r.style.opacity = 1 - c * .6;
+      // slight drift for life
+      o.r.style.left = (84 + Math.sin(t * 1.3 + i) * 4) + 'px';
+    });
+    const mk = E.outBack(P(t, 1.25, 1.6)), mc = E.inExpo(P(t, 2.4, 2.7));
+    css(missed, { transform: `scale(${mk * (1 - mc)}) rotate(${(1 - mk) * -8}deg)`, opacity: clamp(mk) });
+    const tk = E.outExpo(P(t, 0, .5)); css(S1tag, { opacity: tk * (1 - P(t, 2.4, 2.7)) });
+  }
+  // loop stroke
+  const lk = E.inOutQuint(P(t, 2.55, 3.35));
+  vis(loopSvg, t < 4.6 && t > 2.5);
+  loopPath.setAttribute('stroke-dasharray', LOOPLEN); loopPath.setAttribute('stroke-dashoffset', LOOPLEN * (1 - lk));
+  const dk = E.outBack(P(t, 3.3, 3.6)); loopDot.setAttribute('r', 3.6 * dk);
+  const lo = 1 - P(t, 4.0, 4.35); loopSvg.style.opacity = lo;
+  const lsc = 1 + E.inExpo(P(t, 3.75, 4.35)) * .25; loopSvg.style.transformOrigin = `${DOT.x}px ${DOT.y}px`; loopSvg.style.transform = `scale(${lsc})`;
+  vis(built, t > 2.9 && t < 4.4); riseWords(built, t, 3.0, .07, .5, 3.85);
+
+  // ---------- S2 · ideas
+  const s2 = t > 3.8 && t < 7.75; vis(pIdeas, s2); [S2tag, S2h, S2s, tap].forEach(e => vis(e, s2));
+  if (s2 && R.ideaCards) {
+    const iris = E.inOutExpo(P(t, 3.85, 4.55));
+    const settle = E.inOutCubic(P(t, 4.55, 5.25));
+    const sc = lerp(1.08, .84, settle);
+    const yOff = lerp(0, 40, settle);
+    const rr = lerp(0, 64, settle);
+    place(pIdeas, { x: 0, y: yOff, sc, r: rr / sc, clip: iris < 1 ? `circle(${iris * 1500}px at ${DOT.x}px ${DOT.y - yOff}px)` : `inset(0 0 ${settle * (1920 - ((1390 - 40 - 960) / .84 + 960))}px 0 round ${rr / sc}px)` });
+    pIdeas.style.transformOrigin = `540px ${960}px`;
+    R.ideaCards.forEach((a, i) => {
+      const k = E.outExpo(P(t, 4.35 + i * .1, 5.0 + i * .1));
+      a.style.transform = `translateY(${(1 - k) * 60}px) scale(${.94 + .06 * k})`; a.style.opacity = k;
+    });
+    // tap on the drawam idea
+    const a = R.drawamIdea;
+    const tk = P(t, 6.35, 6.85);
+    if (a) {
+      const hk = E.outBack(P(t, 6.3, 6.55));
+      a.style.outline = t > 6.3 ? `${2 * hk}px solid #fff` : 'none'; a.style.outlineOffset = '2px'; a.style.borderRadius = '22px';
+      const r = a.getBoundingClientRect();
+      const cx = (r.left + r.width / 2) * 2.77, cy = (r.top + r.height / 2) * 2.77;
+      // map through panel transform (origin 540,960)
+      const X = 540 + (cx - 540) * sc, Y = yOff + 960 + (cy - 960) * sc;
+      css(tap, { left: X + 'px', top: Y + 'px', transform: `scale(${.4 + tk * 1.2})`, opacity: tk > 0 && tk < 1 ? (1 - tk) : 0 });
+      // shared-element morph: card grows to full screen
+      const m = E.inOutExpo(P(t, 6.85, 7.55));
+      vis(morph, t > 6.85 && t < 7.75);
+      const x0 = 540 + (r.left * 2.77 - 540) * sc, y0 = yOff + 960 + (r.top * 2.77 - 960) * sc, w0 = r.width * 2.77 * sc, h0 = r.height * 2.77 * sc;
+      css(morph, { left: lerp(x0, 0, m) + 'px', top: lerp(y0, 0, m) + 'px', width: lerp(w0, W, m) + 'px', height: lerp(h0, H, m) + 'px', borderRadius: lerp(60, 0, m) + 'px', background: m < 1 ? '#1b1b1f' : 'var(--bg)', opacity: 1 - P(t, 7.5, 7.75) });
+    }
+    S2tag.style.opacity = E.outExpo(P(t, 4.9, 5.3)) * (1 - P(t, 6.8, 7.0));
+    riseWords(S2h, t, 5.0, .07, .6, 6.75); riseWords(S2s, t, 5.35, .025, .5, 6.8);
+  } else vis(morph, false);
+
+  // ---------- S3 · shape it (split screen)
+  const s3 = t > 7.4 && t < 11.75; [pPieceA, pPieceB, S3tag, S3h, S3s, S3rule, S3rule2].forEach(e => vis(e, s3));
+  if (s3 && R.stagesA) {
+    const inA = E.outExpo(P(t, 7.45, 8.2)), inB = E.outExpo(P(t, 7.6, 8.35));
+    const outK = E.inOutExpo(P(t, 11.0, 11.6));
+    place(pPieceA, { x: 32, y: lerp(-300, 150, inA) - outK * 900, r: 48, clip: `inset(0 0 ${(1 - inA) * 100}% 0 round 48px)` });
+    place(pPieceB, { x: 32, y: lerp(1900, 1240, inB) + outK * 900, r: 48, clip: `inset(${(1 - inB) * 100}% 0 0 0 round 48px)` });
+    css(pPieceA, { width: '1014px' }); css(pPieceB, { width: '1014px' });
+    // stage choreography: Planning → … → Posted
+    const order = ['Planning', 'Filming', 'Editing', 'Feedback', 'Ready', 'Posted'];
+    const step = Math.floor(clamp((t - 8.1) / .4, -1, 5));
+    R.stagesA.forEach(b => setOn(b, false));
+    if (step >= 0 && !(order[step] === 'Posted' && t > 10.75)) { const b = R.stagesA.find(x => x.textContent.trim() === order[step]); if (b) setOn(b, true); }
+    const sp = clamp((t - 8.1) / 2.0); R.stageRowA.scrollLeft = E.inOutCubic(sp) * (R.stageRowA.scrollWidth - R.stageRowA.clientWidth);
+    D(pPieceA).scrollingElement.scrollTop = 0;
+    // platforms toggling on in panel B
+    D(pPieceB).scrollingElement.scrollTop = R.platScroll;
+    const plan = { 'YouTube Shorts': 8.75, 'TikTok': 9.15, 'Instagram': 9.55, 'Threads': 9.95 };
+    R.platB.forEach((b, i) => { const n = b.textContent.trim(); const on = plan[n] != null ? t > plan[n] : false; setOn(b, on); b.style.transform = plan[n] != null ? `scale(${1 + .12 * Math.sin(Math.PI * P(t, plan[n], plan[n] + .25))})` : ''; });
+    // middle type band
+    S3tag.style.opacity = E.outExpo(P(t, 8.0, 8.4)) * (1 - P(t, 10.8, 11.0));
+    riseWords(S3h, t, 8.05, .08, .6, 10.85); riseWords(S3s, t, 8.4, .025, .5, 10.9);
+    const rk = E.inOutCubic(P(t, 7.9, 8.6)), ro = E.inOutCubic(P(t, 10.9, 11.3));
+    css(S3rule, { top: '850px', transform: `scaleX(${rk * (1 - ro)})` }); css(S3rule2, { top: '1180px', transform: `scaleX(${rk * (1 - ro)})` });
+  }
+  // pill → today circle (match cut)
+  const pk = E.inOutExpo(P(t, 10.75, 11.75));
+  vis(pill, t > 10.6 && t < 12.05);
+  if (t > 10.6 && t < 12.05 && R.stagesA) {
+    const posted = R.stagesA.find(x => x.textContent.trim() === 'Posted');
+    D(pPieceA).scrollingElement.scrollTop = 0;
+    const a = rectIn(pPieceA, posted);
+    // calendar's today cell in final position
+    const b = R.todayRect;
+    const sz = lerp(a.h, b.h, pk);
+    css(pill, { left: lerp(a.x, b.x + (b.w - b.h) / 2, pk) + 'px', top: lerp(a.y, b.y, pk) + 'px', width: lerp(a.w, b.h, pk) + 'px', height: sz + 'px', borderRadius: '999px', opacity: 1 - P(t, 11.85, 12.05) });
+    if (pk > 0 && pk < 1) setOn(posted, false);
+  }
+
+  // ---------- S4 · calendar
+  const s4 = t > 11.3 && t < 15.3; [pCal, S4tag, S4h, S4s].forEach(e => vis(e, s4));
+  if (s4 && R.days) {
+    placeCal(t);
+    R.days.forEach((d, i) => {
+      const r = Math.floor(i / 7), c = i % 7, t0 = 11.55 + (r + c) * .045;
+      const k = E.outBack(P(t, t0, t0 + .45));
+      d.style.transform = `scale(${.4 + .6 * k})`; d.style.opacity = clamp(k * 1.2);
+    });
+    const tb = R.today.querySelector('b') || R.today; tb.style.opacity = t > 11.95 ? 1 : 0;
+    S4tag.style.opacity = E.outExpo(P(t, 12.0, 12.4)) * (1 - P(t, 14.5, 14.7));
+    riseWords(S4h, t, 12.05, .07, .6, 14.45); riseWords(S4s, t, 12.4, .025, .5, 14.5);
+  }
+  // slat wipe 14.6 → 15.4
+  slats.forEach((s, i) => {
+    const a = E.inOutQuint(P(t, 14.55 + i * .04, 14.95 + i * .04)), b = E.inOutQuint(P(t, 15.0 + i * .04, 15.4 + i * .04));
+    vis(s, t > 14.5 && t < 15.7);
+    css(s, { top: '0', height: H + 'px', transformOrigin: b > 0 ? '50% 100%' : '50% 0%', transform: `scaleY(${b > 0 ? 1 - b : a})` });
+  });
+
+  // ---------- S5 · reminders
+  const s5 = t > 14.9 && t < 18.3; [pHome, S5tag, S5h, notif].forEach(e => vis(e, s5));
+  if (s5 && R.remRows) {
+    const sc = lerp(1.06, 1, E.outQuart(P(t, 14.9, 17.9)));
+    const outK = E.inOutExpo(P(t, 17.6, 18.25));
+    place(pHome, { x: 32, y: 560 - outK * 300, sc, r: 48, o: 1 - outK, clip: 'inset(0 round 48px)' }); css(pHome, { width: '1014px' });
+    D(pHome).scrollingElement.scrollTop = R.remScroll;
+    R.remRows.forEach((r, i) => { const k = E.outExpo(P(t, 15.35 + i * .13, 15.95 + i * .13)); r.style.transform = `translateX(${(1 - k) * 260}px)`; r.style.opacity = k; });
+    S5tag.style.opacity = E.outExpo(P(t, 15.2, 15.6)) * (1 - outK);
+    riseWords(S5h, t, 15.25, .08, .6, 17.55);
+    const nk = E.outBackSoft(P(t, 16.35, 16.85)), no = E.inExpo(P(t, 17.45, 17.8));
+    css(notif, { top: lerp(-260, 1380, nk) - no * 0 + 'px', transform: `scale(${1 - no * .1})`, opacity: 1 - no });
+  }
+
+  // ---------- S6 · insights
+  const s6 = t > 17.7 && t < 21.8; [pIns, S6tag, S6h, S6s, underline].forEach(e => vis(e, s6));
+  if (s6 && R.views) {
+    const ink = E.outExpo(P(t, 17.8, 18.6));
+    const outK = E.inOutExpo(P(t, 21.1, 21.7));
+    place(pIns, { x: 32, y: lerp(1500, 620, ink), sc: 1 - outK * .2, r: 48, o: 1 - outK, clip: 'inset(0 round 48px)' }); css(pIns, { width: '1014px' });
+    D(pIns).scrollingElement.scrollTop = R.insScroll;
+    const v = Math.round(210 * E.outExpo(P(t, 18.4, 19.6))); R.views.firstChild.textContent = String(v);
+    const pn = Math.round(8 * E.outExpo(P(t, 18.55, 19.5))); R.posted.firstChild.textContent = pn + ' ';
+    R.insCards.forEach((c, i) => { const k = E.outBack(P(t, 18.3 + i * .1, 18.8 + i * .1)); c.style.transform = `translateY(${(1 - k) * 40}px)`; });
+    R.workRows.forEach((r, i) => { const k = E.outExpo(P(t, 19.2 + i * .16, 19.8 + i * .16)); r.style.transform = `translateX(${(1 - k) * -120}px)`; r.style.opacity = k; });
+    if (R.bestTime) {
+      const dd = R.bestTime.querySelector('dd'); const rr = rectIn(pIns, dd);
+      const uk = E.inOutCubic(P(t, 20.2, 20.65));
+      css(underline, { left: rr.x + 'px', top: (rr.y + rr.h + 4) + 'px', width: rr.w + 'px', transform: `scaleX(${uk})`, opacity: 1 - outK });
+    }
+    S6tag.style.opacity = E.outExpo(P(t, 18.2, 18.6)) * (1 - P(t, 21.0, 21.2));
+    riseWords(S6h, t, 18.25, .07, .6, 21.0); riseWords(S6s, t, 18.6, .025, .5, 21.05);
+  }
+
+  // ---------- S7 · the loop
+  const s7 = t > 21.3 && t < 24.7; ring.forEach(o => { vis(o.p, s7); vis(o.l, s7); }); vis(S7h, s7); vis(ringSvg, s7);
+  if (s7) {
+    const ink = E.outExpo(P(t, 21.35, 22.1));
+    const col = E.inExpo(P(t, 23.75, 24.35));
+    const rot = E.inOutCubic(P(t, 21.4, 24.2)) * Math.PI * 2.0 + Math.PI / 2;
+    const rx = 360 * (1 - col), ry = 170 * (1 - col);
+    ringEll.setAttribute('rx', rx * ink); ringEll.setAttribute('ry', ry * ink); ringSvg.style.opacity = ink * (1 - col);
+    const items = ring.map((o, i) => {
+      const a = rot + i * (Math.PI * 2 / ring.length);
+      const x = 540 + Math.cos(a) * rx * lerp(.3, 1, ink), y = 1000 + Math.sin(a) * ry * lerp(.3, 1, ink);
+      const depth = (Math.sin(a) + 1) / 2; // 0 back → 1 front
+      return { o, x, y, depth, i };
+    }).sort((a, b) => a.depth - b.depth);
+    items.forEach((it, z) => {
+      const sc = lerp(.62, 1.05, it.depth) * (1 - col * .9) * lerp(.5, 1, ink);
+      const w = 390 * .8, h = 700 * .8;
+      place(it.o.p, { x: it.x - w / 2, y: it.y - h / 2, sc, r: 26 / sc, o: clamp(ink * 1.5) * lerp(.45, 1, it.depth) * (1 - col), clip: 'none' });
+      it.o.p.style.zIndex = 10 + z; it.o.p.style.filter = `brightness(${lerp(.45, 1, it.depth)})`;
+      css(it.o.l, { left: (it.x - 200) + 'px', width: '400px', textAlign: 'center', top: (it.y + h / 2 * sc + 18) + 'px', opacity: clamp(ink * 1.5) * Math.pow(it.depth, 3) * (1 - col), zIndex: 30, transform: `scale(${lerp(.7, 1, it.depth)})` });
+    });
+    riseWords(S7h, t, 21.5, .07, .6, 23.7);
+  }
+
+  // ---------- S8 · reveal
+  const lw = E.inOutExpo(P(t, 24.1, 24.75));
+  vis(light, t > 24.1); css(light, { clipPath: `circle(${lw * 1300}px at 540px 1000px)` });
+  const s8 = t > 24.3; [endLogo, endName, endLine, endNote, endUrl].forEach(e => vis(e, s8));
+  if (s8) {
+    const lk2 = E.outBack(P(t, 24.45, 25.0));
+    css(endLogo, { transform: `scale(${lk2}) rotate(${(1 - lk2) * -20}deg)` });
+    const pl = endSvgPath.getTotalLength(); const dk2 = E.inOutCubic(P(t, 24.6, 25.4));
+    endSvgPath.setAttribute('stroke-dasharray', pl); endSvgPath.setAttribute('stroke-dashoffset', pl * (1 - dk2));
+    endDot.setAttribute('r', 3.6 * E.outBack(P(t, 25.3, 25.6)));
+    endName.words[0].textContent = 'Loopee';
+    riseWords(endName, t, 25.05, .1, .7);
+    riseWords(endLine, t, 25.6, .06, .6);
+    css(endNote, { opacity: E.outQuart(P(t, 26.2, 26.8)), transform: `translateY(${(1 - E.outExpo(P(t, 26.2, 26.9))) * 30}px)` });
+    const uk = E.outBack(P(t, 26.6, 27.1));
+    css(endUrl, { transform: `translateX(-50%) scale(${uk})`, opacity: clamp(uk) });
+  }
+
+  // HUD
+  const hudOn = t > 4.3 && t < 24.2;
+  css(hud, { opacity: E.outExpo(P(t, 4.3, 4.9)) * (1 - P(t, 23.9, 24.2)) }); vis(hud, hudOn);
+  const sceneN = t < 7.5 ? 1 : t < 11.5 ? 2 : t < 15 ? 3 : t < 18 ? 4 : t < 21.5 ? 5 : 0;
+  hudR.textContent = sceneN ? `0${sceneN} / 05` : ''; css(hudR, { opacity: hud.style.opacity }); vis(hudR, hudOn);
+  vis(hudBar, hudOn); css(hudBar, { opacity: hud.style.opacity });
+  hudFill.style.transform = `scaleX(${clamp((t - 4) / (21.5 - 4))})`;
+  grain(frame);
+}
+function placeCal(t) {
+  const ink = E.outExpo(P(t, 11.3, 12.0));
+  const sc = lerp(1, 1.04, E.inOutCubic(P(t, 12, 15)));
+  const outK = E.inOutCubic(P(t, 14.55, 15.0));
+  place(pCal, { x: 33, y: 230, sc, r: 48, o: 1, clip: `inset(0 round 48px)` }); css(pCal, { width: '1014px', transformOrigin: '540px 400px' });
+  D(pCal).scrollingElement.scrollTop = 60;
+}
+
+// z-order fixes
+[morph, pill, slats].flat().forEach(e => { e.style.zIndex = 50; });
+[light, endLogo, endName, endLine, endNote, endUrl].forEach(e => e.style.zIndex = 80);
+[hud, hudR, hudBar].forEach(e => e.style.zIndex = 90);
+notif.style.zIndex = 60; underline.style.zIndex = 60; tap.style.zIndex = 60; loopSvg.style.zIndex = 40; built.style.zIndex = 40;
+
+window.ready = Promise.all(panels.map(p => new Promise(r => { if (p.f.contentDocument?.readyState === 'complete' && p.f.contentDocument.body?.children.length) r(); else p.f.onload = r; })))
+  .then(() => document.fonts.ready)
+  .then(() => Promise.all(panels.map(p => p.f.contentDocument.fonts.ready)))
+  .then(() => new Promise(r => setTimeout(r, 400)))
+  .then(() => { prepare(); seek(0); return true; });
+window.seek = seek; window.DUR = DUR; window.FPS = FPS;
+// preview mode: ?play
+if (location.search.includes('play')) window.ready.then(() => { const t0 = performance.now(); const loop = () => { const t = ((performance.now() - t0) / 1000) % DUR; seek(t); requestAnimationFrame(loop); }; loop(); });
+const m = location.search.match(/t=([\d.]+)/); if (m) window.ready.then(() => seek(parseFloat(m[1])));
+</script>
+</body>
+</html>
